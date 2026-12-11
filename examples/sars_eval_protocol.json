@@ -1,0 +1,261 @@
+{
+  "title": "SARS-CoV-1 benchmark against PERG labels (evaluation only)",
+  "version": 1,
+  "research_question": "What transmission, severity, seroprevalence, risk-factor, outbreak and mathematical-model evidence has been published for severe acute respiratory syndrome coronavirus (SARS-CoV, SARS-CoV-1), to support infectious disease modelling and outbreak response?",
+  "_source": "The criteria, glossary, extraction fields and policies of examples/lassa_eval_protocol.json, with the pathogen's name changed and nothing else: AgentSLR's screening prompts are one template for every pathogen, filled with a name, and its name for this one is 'Severe Acute Respiratory Syndrome coronavirus (SARS-CoV)' (github.com/OxRML/AgentSLR, src/screening/prompts.py), restated here as 'Severe acute respiratory syndrome coronavirus (SARS-CoV, SARS-CoV-1)'. The '-1' names the 2002-2004 virus PERG reviewed, which a model trained after 2020 could otherwise read as SARS-CoV-2. tests/evaluation/test_sars_eval.py holds the two files to that. None of this was tuned on a Kherad score for SARS; the Lassa file's own history is in lassa-evaluation-protocol.md. AgentSLR released parameter and transmission-model extraction labels for SARS and no outbreak labels; the outbreak group is kept so that the pipeline runs as it did on Lassa, and nothing it extracts is scored.",
+  "inclusion_criteria": [
+    "The study is about Severe acute respiratory syndrome coronavirus (SARS-CoV, SARS-CoV-1)",
+    "Written in English",
+    "Peer-reviewed original research",
+    "Human subjects, or animal studies only if they report transmission parameters (R0, Rt, Re, r, growth rate, mutation rate) or vector parameters (extrinsic incubation period, vector reproduction numbers, vector competence, mosquito delays)",
+    "Contains at least one of: quantitative details of a concluded or ongoing human outbreak (size, year, location, duration, spatial scale); a mathematical or statistical model of disease transmission; transmission parameters (R, R0, Rt, r, Re, growth rate, doubling time); timing parameters (generation time, serial interval, incubation period, latent period, infectious period); severity measures (CFR, IFR, hospitalisation rate, mortality rate, attack rate); genetic evolution rates (mutation, substitution or evolutionary rate); overdispersion or superspreading measures; seroprevalence data or serological surveys; risk factors for infection, severe disease, death or hospitalisation with statistical measures; vector parameters or relative transmission contributions",
+    "Contains extractable mathematical models, transmission models or quantitative parameter estimates, with values or ranges, usable for disease modelling"
+  ],
+  "exclusion_criteria": [
+    "Not about Severe acute respiratory syndrome coronavirus (SARS-CoV, SARS-CoV-1)",
+    "Not in English",
+    "Conference proceedings, abstract-only publications, posters or correspondence",
+    "Literature reviews or meta-analyses",
+    "In-vitro studies only, with no human or animal component",
+    "Solely animal studies that report no transmission parameters",
+    "Case studies or case reports with fewer than 10 human cases",
+    "Accidental laboratory outbreaks rather than natural disease transmission"
+  ],
+  "glossary": [
+    "screening an abstract: abstracts are concise summaries, so some interpretation is necessary. A study that does not fully align with the primary focus but may provide relevant data deserves thoughtful consideration. Screen inclusively, filtering out what is clearly irrelevant, and include where uncertainty persists."
+  ],
+  "fulltext_only_criteria": [
+    "Contains extractable mathematical models, transmission models or quantitative parameter estimates, with values or ranges, usable for disease modelling",
+    "Literature reviews or meta-analyses",
+    "Case studies or case reports with fewer than 10 human cases"
+  ],
+  "risk_of_bias_policy": {
+    "default": "observational"
+  },
+  "outcomes": [
+    "Epidemiological parameter estimates",
+    "Mathematical models of transmission",
+    "Outbreak size, place and timing"
+  ],
+  "search_sources": [
+    "agentslr"
+  ],
+  "search_strategy": {},
+  "screening_policy": {
+    "number_of_agents": 3,
+    "automated_search": false,
+    "deliberation": true,
+    "models": [
+      "muse-glimmer-spec:latest",
+      "muse-glimmer-spec:latest",
+      "muse-glimmer-spec:latest"
+    ],
+    "eligibility_models": [
+      "muse-glimmer-spec:latest",
+      "muse-glimmer-spec:latest",
+      "muse-glimmer-spec:latest"
+    ],
+    "extraction_model": "muse-glimmer-spec:latest",
+    "risk_bias_model": "muse-glimmer-spec:latest",
+    "synthesis_model": "muse-glimmer-spec:latest"
+  },
+  "extraction_schema": {
+    "fields": [
+      "Study design",
+      "Parameter type",
+      "Parameter value",
+      "Power of ten",
+      "Parameter range",
+      "Parameter unit",
+      "Uncertainty interval",
+      "Numerator and denominator of a fatality rate",
+      "Population group",
+      "Sample size",
+      "Parameter class",
+      "Unit category",
+      "Value type",
+      "Fatality rate method",
+      "Uncertainty interval type",
+      "Single uncertainty type",
+      "Population sex",
+      "Population sample type",
+      "Country",
+      "Study start and end year",
+      "Transmission model type",
+      "Compartmental structure",
+      "Stochastic or deterministic",
+      "Transmission route",
+      "Outbreak country",
+      "Outbreak start and end date",
+      "Confirmed cases",
+      "Suspected cases",
+      "Deaths"
+    ],
+    "definitions": {
+      "Parameter type": "The type of an epidemiological parameter the report estimates from, or fits to, its own data, in one of PERG's parameter classes: attack rate, doubling time, growth rate, human delay (such as an incubation period or the time from onset to death), mutations, overdispersion, relative contribution, reproduction number, risk factors, seroprevalence, severity (such as a case fatality ratio), or another transmission parameter. Null when the report only takes values from other studies, or chooses them, for a theoretical model.",
+      "Transmission model type": "The type of a dynamic transmission model of infectious disease the report builds or fits: compartmental (SIR, SEIR and the like), agent- or individual-based, branching process, or network. Null for a purely statistical or regression analysis, time-series forecasting without mechanistic transmission, a risk-factor analysis without transmission dynamics, or a seroprevalence study without modelling.",
+      "Outbreak country": "The country of a concluded, real-world outbreak the report describes with all of a specific location, a defined time period and case counts: an outbreak investigation, or a case series of two or more cases from one outbreak. Null for an ongoing outbreak, a modelled, simulated or forecast outbreak, routine surveillance or annual disease burden ('X cases per year'), a seroprevalence or risk-factor study without outbreak context, or a single case report; the country a study was done in is not an outbreak country.",
+      "Parameter class": "PERG's class of the parameter this row gives. Severity: a case or infection fatality ratio, or the proportion of infections with or without symptoms. Seroprevalence: the proportion of a sample with antibodies. Human delay: a time between two events in a person, such as an incubation period, a serial interval, or the time from onset to admission or to death. Mutations: an evolutionary, substitution or mutation rate. Reproduction number: a basic or effective reproduction number. Relative contribution: the share of transmission that is human to human or from animals to humans. Attack rate, Growth rate, Doubling time and Overdispersion are as named. Risk factors: an association between a characteristic and infection, serology, severe disease or death, such as an odds ratio. Other transmission parameters: any other.",
+      "Unit category": "The unit of the Parameter value, from PERG's list. 'Percentage (%)' for a proportion or percentage; 'No units' for a number that has none, such as a reproduction number; 'Unspecified' where the report gives a value and does not make its unit clear. Null for a risk factor.",
+      "Value type": "What kind of statistic the Parameter value is. 'Mean' or 'Median' where the report calls it one; where it gives several measures of the centre of one parameter, 'Mean' when a standard deviation, variance or confidence interval comes with it and 'Median' when only an interquartile range or credible interval does. 'Shape' for the shape of a fitted distribution. 'Unspecified' where the report does not say what kind of statistic the value is, which is usual for a percentage calculated from counts, such as a case fatality ratio or a seroprevalence. Null for a row with no Parameter value.",
+      "Fatality rate method": "How a case or infection fatality ratio was calculated; only for a row of class Severity that gives one. 'Naive': deaths divided by all cases or infections, whether or not their final outcome was known. 'Adjusted': the calculation accounts for cases whose final outcome is unknown, such as deaths divided by deaths plus recoveries, or a model that does. 'Unspecified': the report does not say enough to tell. Null for every other row.",
+      "Uncertainty interval type": "The kind of interval the report gives around the Parameter value of this row, as a lower and an upper number: a 95% or 90% confidence interval (CI), a 95% or 90% credible interval (CrI), a 95% highest posterior density interval (HPDI 95%), an interquartile range (IQR), or a range. Only an interval around the value itself: null for a row with no Parameter value, for a row whose value has no interval, and for a range of several separate estimates.",
+      "Single uncertainty type": "The kind of single number the report gives for the spread or precision of the Parameter value of this row, where it gives one and not an interval: a standard deviation, a standard error, a variance, or a maximum. Null where the report gives an interval, or nothing.",
+      "Population sex": "The sex of the people this row's value was measured in. 'Both' when they include males and females, however unequal the numbers; 'Female' or 'Male' when all were; 'Unspecified' when the report does not say.",
+      "Population group": "Who this row's value was measured in, from PERG's list. 'Persons under investigation': people tested or treated because they were suspected or confirmed cases, such as patients admitted with the disease. 'General population': people sampled from a community regardless of illness. 'Healthcare workers', 'Pregnant women', 'Children' and the other named groups when the sample was only that group. 'Mixed groups' for a sample of several of these groups together, 'Other' for a group not in the list, 'Unspecified' when the report does not say.",
+      "Population sample type": "How and where the people this row's value was measured in were found. 'Hospital based': patients or staff of hospitals or other health facilities. 'Community based': people sampled in villages, towns or neighbourhoods. 'Population based': a whole population's data, such as national or regional surveillance and case reporting. 'Household based', 'School based', 'Contact based' (contacts of cases), 'Travel based' and 'Trade / business based' as named. 'Mixed settings' for several of these together, 'Other' for a setting not in the list, 'Unspecified' when the report does not say.",
+      "Parameters": "One row for each parameter the report estimates from its own data, in the population it was estimated in. Give the central estimate of each: the one for the whole sample, as the report states it. Where the report also gives that parameter for three or more subgroups that are not places -- age bands, sexes, periods, clinical groups, methods -- give no row for the subgroups: the overall row stands for them. Where it gives three or more such subgroup values and no overall value, give one row for them together, with no Parameter value and their lowest and highest in Parameter range. One or two subgroups are a row each. Estimates for different places, down to a state or district, are always a row each. Never calculate a value: where the report gives a numerator and a denominator and no percentage, give those and leave Parameter value empty. Give no row for a value the report takes from another study.",
+      "Parameter value": "The central estimate of this row as the report prints it, one number. Where the report prints it with a power of ten, such as 7.8 x 10^-4, give the number before the power, 7.8, and give the power in Power of ten. Null where the row stands for several subgroup estimates with no overall value.",
+      "Power of ten": "The power of ten the report prints the Parameter value with: -4 for 7.8 x 10^-4. Null where it prints none. The Uncertainty interval of the row is given at the same power.",
+      "Parameter range": "The lowest and the highest of the separate estimates this row stands for, as 'lowest - highest', where the report gives the parameter for three or more subgroups that are not places. With an overall value, that is the Parameter value; with none, Parameter value is null and this range is all the row gives. Null for a row that is one estimate. Not the confidence or credible interval of one estimate, which is the Uncertainty interval."
+    },
+    "groups": {
+      "Parameters": [
+        "Parameter type",
+        "Parameter value",
+        "Power of ten",
+        "Parameter range",
+        "Parameter unit",
+        "Uncertainty interval",
+        "Numerator and denominator of a fatality rate",
+        "Population group",
+        "Sample size",
+        "Parameter class",
+        "Unit category",
+        "Value type",
+        "Fatality rate method",
+        "Uncertainty interval type",
+        "Single uncertainty type",
+        "Population sex",
+        "Population sample type"
+      ],
+      "Transmission models": [
+        "Transmission model type",
+        "Compartmental structure",
+        "Stochastic or deterministic",
+        "Transmission route"
+      ],
+      "Outbreaks": [
+        "Outbreak country",
+        "Outbreak start and end date",
+        "Confirmed cases",
+        "Suspected cases",
+        "Deaths"
+      ]
+    },
+    "choices": {
+      "Parameter class": [
+        "Attack rate",
+        "Doubling time",
+        "Growth rate",
+        "Human delay",
+        "Mutations",
+        "Overdispersion",
+        "Relative contribution",
+        "Reproduction number",
+        "Risk factors",
+        "Seroprevalence",
+        "Severity",
+        "Other transmission parameters"
+      ],
+      "Unit category": [
+        "Percentage (%)",
+        "Days",
+        "Hours",
+        "Weeks",
+        "Per day",
+        "Per hour",
+        "Per week",
+        "Per year",
+        "Per 1,000 births",
+        "Per 10,000 population",
+        "Per 100,000 population",
+        "Substitutions/site/year",
+        "Mutations/site/generation (mu)",
+        "Mutations/genome/generation (U)",
+        "Mutations/year",
+        "No units",
+        "Unspecified"
+      ],
+      "Value type": [
+        "Mean",
+        "Median",
+        "Mode",
+        "Central",
+        "Maximum likelihood",
+        "Shape",
+        "Standard Deviation",
+        "Other",
+        "Unspecified"
+      ],
+      "Fatality rate method": [
+        "Naive",
+        "Adjusted",
+        "Unspecified"
+      ],
+      "Uncertainty interval type": [
+        "95% CI",
+        "90% CI",
+        "95% CrI",
+        "90% CrI",
+        "HPDI 95%",
+        "IQR",
+        "Range",
+        "Other",
+        "Unspecified"
+      ],
+      "Single uncertainty type": [
+        "Standard Deviation",
+        "Standard Error",
+        "Variance",
+        "Maximum",
+        "Other"
+      ],
+      "Population sex": [
+        "Both",
+        "Female",
+        "Male",
+        "Unspecified"
+      ],
+      "Population group": [
+        "General population",
+        "Persons under investigation",
+        "Healthcare workers",
+        "Household contacts of survivors",
+        "Pregnant women",
+        "Children",
+        "Animal workers",
+        "Outdoor workers",
+        "Blood donors",
+        "Butchers",
+        "Mixed groups",
+        "Other",
+        "Unspecified"
+      ],
+      "Population sample type": [
+        "Community based",
+        "Hospital based",
+        "Household based",
+        "Housing estate based",
+        "Population based",
+        "School based",
+        "Travel based",
+        "Trade / business based",
+        "Contact based",
+        "Mixed settings",
+        "Other",
+        "Unspecified"
+      ]
+    }
+  },
+  "synthesis_strategy": {
+    "method": "descriptive",
+    "allow_meta_analysis": false
+  },
+  "human_approval_gates": [
+    "final"
+  ],
+  "completion_criteria": {
+    "require_prisma": true
+  }
+}

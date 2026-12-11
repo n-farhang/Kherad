@@ -1,0 +1,58 @@
+{
+  "body": {
+    "records": [
+      {
+        "doi": "10.1000/demo.3",
+        "eligibility": null,
+        "extraction": null,
+        "has_abstract": true,
+        "pmid": null,
+        "record_id": "10.1000/demo.3",
+        "retrieval": null,
+        "risk_of_bias": null,
+        "screening": {
+          "agreement": "3/3 agreement",
+          "ai_recommendation": "exclude",
+          "decided_by": "human",
+          "decision": "exclude",
+          "human_decision": "exclude",
+          "reason": "wrong_population",
+          "reviewer": "demo-reviewer",
+          "status": "human_decided"
+        },
+        "source": "openalex",
+        "stage": "screening",
+        "title": "Readmission prediction in a murine sepsis model",
+        "year": "2021"
+      },
+      {
+        "doi": "10.1000/demo.4",
+        "eligibility": null,
+        "extraction": null,
+        "has_abstract": false,
+        "pmid": null,
+        "record_id": "10.1000/demo.4",
+        "retrieval": null,
+        "risk_of_bias": null,
+        "screening": {
+          "agreement": "3/3 agreement",
+          "ai_recommendation": "uncertain",
+          "decided_by": "human",
+          "decision": "exclude",
+          "human_decision": "exclude",
+          "reason": "wrong_publication_type",
+          "reviewer": "demo-reviewer",
+          "status": "human_decided"
+        },
+        "source": "crossref",
+        "stage": "screening",
+        "title": "Protocol: AI-based readmission risk tools in primary care",
+        "year": "2024"
+      }
+    ],
+    "total": 4
+  },
+  "content_type": "application/json",
+  "route": "/api/records?stage=screening",
+  "status": 200
+}

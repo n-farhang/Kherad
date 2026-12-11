@@ -1,0 +1,114 @@
+[build-system]
+# 77 is the first to read an SPDX `license` string and `license-files`.
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kherad"
+version = "0.4.0"
+description = "Kherad: an evidence-grounded agentic framework for human-in-the-loop systematic reviews"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "n-farhang" }]
+keywords = ["systematic review", "PRISMA 2020", "evidence synthesis", "large language models",
+            "human-in-the-loop", "provenance"]
+# No license classifier: the SPDX `license` above replaces it, and setuptools
+# refuses both together.
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+# What the agentic package itself needs. It is stdlib plus five: requests for
+# the two sites that talk to the network, pymupdf4llm to turn a PDF into the
+# Markdown every downstream agent reads, and openai for the evaluators, which
+# is imported lazily so a review with no credentials never loads it. anthropic
+# is the same for the Claude models a review may name; also imported lazily.
+# pyyaml reads the *.prompt.yaml files the models' prompts live in
+# and the configuration.
+dependencies = [
+    "requests",
+    "pymupdf4llm>=0.0.20",
+    "openai",
+    "anthropic",
+    "pyyaml",
+    # The contracts that cross every boundary and land in the ledger --
+    # Action, Observation, HumanDecision -- are validated models. Added in
+    # phase 2.8; it was already present transitively through openai.
+    "pydantic>=2",
+]
+
+[project.urls]
+Homepage = "https://github.com/n-farhang/Kherad"
+Repository = "https://github.com/n-farhang/Kherad"
+Issues = "https://github.com/n-farhang/Kherad/issues"
+Changelog = "https://github.com/n-farhang/Kherad/blob/main/docs/CHANGELOG.md"
+
+[project.scripts]
+kherad = "kherad.interfaces.cli:main"
+
+[project.optional-dependencies]
+# KHERAD_OCR=mistral needs `ocr`; KHERAD_OCR=paddle needs `paddle`. ocr.py calls
+# the PaddleOCR 2.x API, which 3.x removed. paddlepaddle is the CPU build; swap in
+# a CUDA-matched paddlepaddle-gpu by hand if you want it on the GPU.
+ocr = ["mistralai"]
+paddle = ["paddlepaddle>=2.6,<3", "paddleocr>=2.9,<3", "setuptools"]
+# httpx is imported directly by tests/interfaces/test_model_providers.py; it also arrives
+# through openai and anthropic, but a test should not depend on another
+# package's dependencies. (tests/interfaces/test_posture.py reads the compose file with
+# pyyaml, which the package itself declares.)
+dev = ["ruff", "mypy", "pytest", "coverage", "httpx"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["kherad*"]
+
+# The prompts the models are sent are *.prompt.yaml files beside the code that
+# sends them, and what is configured is one validated file;
+# an installed package without them cannot be imported.
+[tool.setuptools.package-data]
+kherad = ["**/*.prompt.yaml", "infrastructure/config/defaults.yaml"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# Deliberately narrow to start: pyflakes (real errors -- unused imports,
+# undefined names, shadowed definitions) and import ordering. Style rules come
+# with the phases that touch the code, not as one repository-wide diff.
+select = ["F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src", "agentic", "kherad"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/kherad"]
+ignore_missing_imports = true
+check_untyped_defs = false
+warn_unused_ignores = true
+
+# Strict where the types are load-bearing and the code is small enough to hold
+# to it: the state document and the contracts that cross every boundary and
+# land in the ledger. `mypy --strict` is run on exactly these
+# paths. The rest of the package is checked loosely; a phase that types a module
+# properly adds it to that command and to this list.
+[[tool.mypy.overrides]]
+module = ["kherad.domain.state.*", "kherad.domain.contracts"]
+disallow_untyped_defs = true
+disallow_any_generics = true
+warn_return_any = true
+strict_equality = true
+
+[tool.ruff.lint.per-file-ignores]
+# A package's __init__ exists to re-export. Ruff cannot tell a re-export from
+# a forgotten import without an __all__, and adding one to seven packages is a
+# change to the public surface, not a lint fix.
+"__init__.py" = ["F401"]

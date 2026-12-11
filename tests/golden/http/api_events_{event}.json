@@ -1,0 +1,149 @@
+{
+  "body": {
+    "action": "review_created",
+    "agent": null,
+    "confidence": null,
+    "decision_json": null,
+    "event_id": "<id>",
+    "human_review_json": null,
+    "input": {},
+    "model_version": null,
+    "output": {
+      "schema_version": 1,
+      "state_update": {
+        "criteria": {
+          "exclusion": [
+            "Animal or synthetic-only data",
+            "No readmission outcome",
+            "Protocol or abstract without results"
+          ],
+          "inclusion": [
+            "Human adult participants",
+            "Machine-learning prediction model",
+            "Reports a readmission outcome"
+          ]
+        },
+        "criteria_approved": false,
+        "exclusion_criteria": [
+          "Animal or synthetic-only data",
+          "No readmission outcome",
+          "Protocol or abstract without results"
+        ],
+        "extraction": {},
+        "fulltext_eligibility": {},
+        "inclusion_criteria": [
+          "Human adult participants",
+          "Machine-learning prediction model",
+          "Reports a readmission outcome"
+        ],
+        "prisma": {},
+        "records": {},
+        "retrieval": {},
+        "review_config": {
+          "comparator": null,
+          "completion_criteria": {
+            "require_prisma": true
+          },
+          "exclusion_criteria": [
+            "Animal or synthetic-only data",
+            "No readmission outcome",
+            "Protocol or abstract without results"
+          ],
+          "extraction_schema": {
+            "fields": [
+              "Population",
+              "Sample size",
+              "Model",
+              "Outcome",
+              "AUROC",
+              "AUROC_se",
+              "Study design"
+            ]
+          },
+          "glossary": [],
+          "human_approval_gates": [
+            "criteria",
+            "search",
+            "screening",
+            "eligibility",
+            "extraction",
+            "risk_bias",
+            "synthesis",
+            "reporting",
+            "final"
+          ],
+          "inclusion_criteria": [
+            "Human adult participants",
+            "Machine-learning prediction model",
+            "Reports a readmission outcome"
+          ],
+          "intervention": null,
+          "outcomes": [],
+          "population": null,
+          "prompt_overrides": {},
+          "research_question": "Among adults, how accurate are machine-learning models for predicting hospital readmission?",
+          "review_id": "demo-readmission-review",
+          "reviewers": [],
+          "risk_of_bias_framework": "ai_prediction",
+          "screening_policy": {
+            "allow_heuristic_evaluators": true,
+            "human_required": true,
+            "number_of_agents": 3
+          },
+          "search_policy": {},
+          "search_sources": [
+            "pubmed",
+            "openalex"
+          ],
+          "search_strategy": {},
+          "study_designs": [
+            "prediction_model"
+          ],
+          "synthesis_strategy": {
+            "allow_meta_analysis": false,
+            "method": "descriptive",
+            "pooled_field": "AUROC"
+          },
+          "title": "Machine-learning prediction of hospital readmission (demo)",
+          "validation": {},
+          "version": 1
+        },
+        "review_id": "demo-readmission-review",
+        "risk_of_bias": {},
+        "screening": {},
+        "status": "running",
+        "workflow_version": 1
+      }
+    },
+    "parent_event": null,
+    "prompt_version": null,
+    "review_id": "demo-readmission-review",
+    "sequence": 1,
+    "source_references": [],
+    "summary": {
+      "action": "review_created",
+      "agent": null,
+      "confidence": null,
+      "decision": null,
+      "event_id": "<id>",
+      "human": null,
+      "kind": "system",
+      "model_version": null,
+      "parent_event": null,
+      "prompt_version": null,
+      "sequence": 1,
+      "stage": null,
+      "status_after": "running",
+      "target_id": null,
+      "timestamp": "<timestamp>",
+      "tool": null,
+      "uncertainty": null
+    },
+    "timestamp": "<timestamp>",
+    "tool": null,
+    "uncertainty": null
+  },
+  "content_type": "application/json",
+  "route": "/api/events/{event}",
+  "status": 200
+}

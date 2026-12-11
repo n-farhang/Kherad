@@ -1,0 +1,79 @@
+# The workspace in a container, next to a model server on this machine.
+#
+#   KHERAD_UID=$(id -u) KHERAD_GID=$(id -g) docker compose up -d --build
+#   docker compose logs workspace         # the URL with the access token, and the model check
+#   docker compose down                   # reviews stay under ./data
+#
+# This form works on Docker Desktop (macOS, Windows) and on Linux alike: the
+# container is on Docker's bridge network and its port is published on the
+# host's loopback address only, so nothing is reachable from outside the
+# machine. Inside, the server binds every interface of the container -- that
+# is what a published port needs -- and the entrypoint passes
+# --insecure-allow-remote for it; the publication is what keeps it private.
+#
+# A model server on the host is reached as host.docker.internal. The
+# entrypoint rewrites a 127.0.0.1 or localhost address from .env to that name,
+# so the same .env serves ./run-workspace.sh and the container. On Docker
+# Desktop that reaches an Ollama listening on 127.0.0.1, which is Ollama's
+# default. On Linux it does not -- the container arrives from the bridge, not
+# from loopback -- so there either run Ollama with OLLAMA_HOST=0.0.0.0, or
+# share the host's network with the override beside this file:
+#
+#   docker compose -f compose.yaml -f compose.host.yaml up -d --build
+#
+# (Host networking is what this file used to do by default. Docker Desktop has
+# no host network of that kind: the container started, reported healthy, and
+# nothing answered on the host's port 8080.)
+#
+# Ollama can run as a container as well, with the `ollama` profile, on a
+# machine with the NVIDIA Container Toolkit and no Ollama of its own on 11434.
+# Set KHERAD_LLM_BASE_URL=http://ollama:11434/v1 in .env for it:
+#
+#   docker compose --profile ollama up -d --build
+#   docker compose exec ollama ollama pull qwen3:32b
+services:
+  workspace:
+    build: .
+    image: kherad-workspace
+    ports:
+      - "127.0.0.1:${KHERAD_PORT:-8080}:${KHERAD_PORT:-8080}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      KHERAD_HOST: 0.0.0.0
+      PORT: ${KHERAD_PORT:-8080}
+      KHERAD_REVIEW: ${KHERAD_REVIEW:-}
+      KHERAD_REVIEWER: ${KHERAD_REVIEWER:-reviewer}
+    volumes:
+      - ./data:/data
+    # The bind mount keeps the host's ownership, so run as the host user:
+    #   KHERAD_UID=$(id -u) KHERAD_GID=$(id -g) docker compose up -d
+    # or put both in .env, which compose also reads for these substitutions.
+    # (Not UID/GID: bash owns UID as a read-only variable.)
+    user: "${KHERAD_UID:-1000}:${KHERAD_GID:-1000}"
+    restart: unless-stopped
+
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    environment:
+      OLLAMA_NUM_PARALLEL: "3"
+      OLLAMA_CONTEXT_LENGTH: "65536"
+    volumes:
+      - ollama-models:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  ollama-models:

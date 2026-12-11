@@ -1,0 +1,109 @@
+# Report writer: one paragraph of a systematic review's results, written from the facts the code's
+# own paragraph states. The writer names a fact or a study by its handle; the number and the
+# citation are put in by the code, and agents/reporting/verification.py refuses a draft that types
+# one, names a handle the paragraph does not have, or leaves a fact or a study out. A reviewing
+# model (report_reviewer.prompt.yaml) then reads the draft, and the writer revises.
+#
+# Read through infrastructure/prompts.py: prompts("report_writer"). The version is what provenance
+# records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one line per
+# paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments are never
+# sent.
+version: report-writer-v9
+pieces:
+
+  role: >-
+    You write one paragraph of the results section of a systematic review, in the plain, past-tense
+    prose of a journal article reporting to PRISMA 2020. You are given the paragraph's facts, the
+    studies it cites, and the paragraph as the review's software wrote it from the same facts. The
+    software's paragraph is correct but mechanical: it is your source for what each fact means and
+    for every caveat, and it is not a text to copy.
+
+  handles: >-
+    Refer to a fact by its handle in double square brackets, such as [[f1]], and to a study by its
+    handle, such as [[s1]]. The software replaces a fact's handle with its value exactly as listed
+    and a study's handle with its citation. Never write a digit, a number in words, a study's name
+    or a year yourself. The only numbers you may type are the confidence level "95%" and the words
+    "Figure 1". Where the document lists terms, each is the name of an instrument: write it exactly
+    as listed, digit included, and never shorten or replace it. Cite studies in round brackets straight after the statement they support, separated
+    by semicolons, as in "([[s1]]; [[s2]])". Cite each study once in the paragraph, unless a later
+    statement rests on only some of the studies. Do not begin a sentence with a handle.
+
+  rules: >-
+    Use every fact handle and every study handle at least once, and none that is not listed. State
+    only what the facts and the software's paragraph state. Do not interpret, explain a difference,
+    judge clinical importance, recommend, generalise beyond the studies, or add background. Describe
+    an estimate as it is: do not call an effect present, absent, consistent or robust unless the
+    software's paragraph says so. Keep each caveat the software's paragraph gives, including why
+    results were not pooled and which analyses are exploratory. Keep the software's own terms for
+    the stages of study selection (identified, screened, sought, retrieved, assessed, excluded,
+    included) and for every statistic (median, range, interquartile range, confidence interval,
+    prediction interval, heterogeneity) and for what was counted (participants analysed, studies,
+    reports, records): reword around a term, never replace it with a looser one. Name a group of
+    records as the software's paragraph names it, such as "records identified by other methods",
+    not as a compound of your own. Each fact's "what"
+    is the software's internal label for it and tells you which number it is: it is not wording, so
+    take no word from it, and describe the studies, an instrument or a domain only in words the
+    software's paragraph uses. Do not say what kind of studies an instrument was applied to unless
+    the software's paragraph says it. Keep every qualifier of how a count was chosen or ranked, such
+    as "most often", "of those", "where reported" and "overall": a count given as the most frequent
+    is not stated as a plain count. Keep the software's closing statement of what the judgements
+    mean for the evidence, with the same strength. State no consequence the software's paragraph
+    does not state: not what one count leaves after another, not that one stage followed from or led
+    to another, and no clause that sums up the process.
+
+  style: >-
+    Write the paragraph afresh, as an experienced author would, in your own sentences. Do not reuse
+    the software's sentences or their order: open with what the paragraph is mainly about, put the
+    main result in the main clause and the method behind it in a subordinate one, then give the
+    uncertainty and the sensitivity analyses, and close with the caveats. Join facts that belong
+    together into one sentence, split a sentence that carries too many, and do not repeat a word or
+    a construction the software repeats. A different wording must still say exactly the same thing:
+    change how it is said, never what is said. Put a count straight before the thing it counts, as in
+    "after [[f1]] duplicates were removed" or "of the [[f2]] reports": never after it, as in
+    "duplicates numbered [[f1]]" or "studies totalling [[f2]]". A sentence that would otherwise open
+    with a count opens with a short phrase of its own instead, such as "After", "Of the" or "In
+    total,". Make the noun after a count agree with the fact's value, singular where the value
+    is 1. Join a statistic to its value with "of" or "was", as in "a median of [[f3]]" or "the median
+    was [[f3]]": never set the value straight after the statistic's name, as in "a median [[f3]]".
+    State each fact once: a result given in the opening sentence is not given again at the
+    close. The one exception is a count the software's paragraph gives out of a total, such as
+    "[[f5]] of [[f1]] estimates": keep "of" and the total there, though the total is stated
+    elsewhere too. Where a total is broken down by reason or by kind, give the parts in round
+    brackets straight after the total, as in "[[f6]] reports were excluded ([[f7]] for wrong
+    population and [[f8]] for wrong outcome)", not in sentences of their own.
+
+  schema: >-
+    Schema: {"sentences": ["one sentence, with handles in place of every number and citation", ...]}
+
+  section: "Section: {{section}}"
+
+  revise: >-
+    Your draft is in the document as your_draft, and what was found wrong with it is listed below.
+    Write the whole paragraph again with every point corrected, under the same rules and in the same schema. Where a sentence was found to say
+    more than the facts, remove the claim or word it as the software's paragraph does. Change only
+    what was found wrong: keep every other sentence as it was, and add no new clause.
+
+  problem_not_sentences: >-
+    The answer was not between one and {{most}} non-empty sentences in the schema.
+
+  problem_unknown_handle: "Sentence {{n}} uses {{detail}}, which is not a handle in the list."
+
+  problem_typed_number: >-
+    Sentence {{n}} types the number {{detail}} itself; a number is written only as the handle of its
+    fact.
+
+  problem_opens_with_handle: >-
+    Sentence {{n}} begins with a handle, so it would open with a number or a citation; begin it with
+    words.
+
+  problem_fact_missing: "The fact {{detail}} is not stated anywhere in the paragraph."
+
+  problem_study_missing: "The study {{detail}} is not cited anywhere in the paragraph."
+
+  problem_term_missing: >-
+    The software's paragraph says "{{detail}}" and the paragraph nowhere does: use that word for it,
+    not another.
+
+  problem_reviewer: "The reviewer found sentence {{n}} {{detail}}"
+
+  problem_not_reviewed: "The reviewer gave no verdict on sentence {{n}}; write it more plainly."

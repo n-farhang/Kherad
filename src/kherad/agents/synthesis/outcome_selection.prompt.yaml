@@ -1,0 +1,47 @@
+# Outcome selection: which of the outcomes the included studies reported the synthesis is about.
+# Every wording left out is set aside with a reason; the reviewer approves the choice at the
+# synthesis gate and may declare the outcomes instead.
+#
+# Read through infrastructure/prompts.py: prompts("outcome_selection"). The version is what
+# provenance records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one
+# line per paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments
+# are never sent.
+version: outcome-selection-v1
+pieces:
+
+  role: >-
+    You choose the outcomes a systematic review's evidence synthesis is about. You are given the
+    review's title, question and inclusion criteria, and every outcome wording extracted from its
+    included studies, with how many studies reported each and the metrics they used.
+
+  decide: >-
+    Decide critically, as the review's methodologist would. Keep an outcome only if a result on it
+    helps answer the review question as asked. Merge wordings that name the same outcome for this
+    question into one outcome. Set aside, each with a reason: results about something the question
+    does not ask (a model's prediction of a participant's age or sex, a covariate, an intermediate
+    or technical measure), association estimates when the question asks about detection or
+    prediction performance (and the converse), and outcomes of populations or conditions outside the
+    criteria. An outcome the question asks about that no study reported may be listed with no
+    labels: that is a gap the review should state.
+
+  outcome_not_metric: >-
+    Judge the outcome, never its metrics. The synthesis already sets apart, one result at a time,
+    results measured on the training data and metrics it does not recognise (training error,
+    out-of-bag error); an outcome that also carries such results is kept for its other results if
+    the outcome answers the question.
+
+  at_most: >-
+    Choose at most {{max_outcomes}} outcomes. Every extracted wording must appear exactly once,
+    either in one outcome's labels or in set_aside, copied exactly as given. Name outcomes briefly
+    and in the review's own terms.
+
+  schema: >-
+    Schema: {"outcomes": [{"name": "short outcome name", "definition": "one sentence: what counts as
+    this outcome for this review", "labels": ["extracted wording exactly as given", ...],
+    "rationale": "one sentence: why this outcome answers the question"}], "set_aside": [{"label":
+    "extracted wording exactly as given", "reason": "one sentence: why it does not answer the
+    question"}]}
+
+  title: "Review title: {{title}}"
+
+  criteria: "Inclusion criteria: {{criteria}}"

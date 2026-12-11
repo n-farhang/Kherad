@@ -1,0 +1,71 @@
+cff-version: 1.2.0
+message: >-
+  If you use Kherad, please cite it as below. The evaluation scripts read the
+  AgentSLR dataset; if you use them, please cite that work too (see
+  references).
+title: >-
+  Kherad: An Evidence-Grounded Agentic Framework for Human-in-the-Loop
+  Systematic Reviews
+type: software
+license: MIT
+authors:
+  - alias: n-farhang
+version: 0.4.0
+repository-code: "https://github.com/n-farhang/Kherad"
+abstract: >-
+  Kherad is an open-source, local agentic framework that automates systematic
+  reviews from literature search to meta-analysis and evidence synthesis. It
+  supports both proprietary and local models, allows researchers to place
+  human-in-the-loop approval gates at any stage, and grounds every decision in
+  verified source quotations.
+keywords:
+  - systematic review
+  - PRISMA 2020
+  - evidence synthesis
+  - large language models
+  - human-in-the-loop
+  - provenance
+references:
+  - type: article
+    title: >-
+      Evaluating AI-based Scientific Knowledge Synthesis with Epidemiological
+      Systematic Reviews
+    authors:
+      - family-names: Padarha
+        given-names: Shreyansh
+      - family-names: Kearns
+        given-names: Ryan Othniel
+      - family-names: Naidoo
+        given-names: Tristan
+      - family-names: Yang
+        given-names: Lingyi
+      - family-names: Borchmann
+        given-names: Łukasz
+      - family-names: Błaszczyk
+        given-names: Piotr
+      - family-names: Morgenstern
+        given-names: Christian
+      - family-names: McCabe
+        given-names: Ruth
+      - family-names: Bhatia
+        given-names: Sangeeta
+      - family-names: Torr
+        given-names: Philip H.
+      - family-names: Foerster
+        given-names: Jakob
+      - family-names: Hale
+        given-names: Scott A.
+      - family-names: Rawson
+        given-names: Thomas
+      - family-names: Cori
+        given-names: Anne
+      - family-names: Semenova
+        given-names: Elizaveta
+      - family-names: Mahdi
+        given-names: Adam
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2603.22327"
+    url: "https://arxiv.org/abs/2603.22327"
+    repository-code: "https://github.com/OxRML/AgentSLR"

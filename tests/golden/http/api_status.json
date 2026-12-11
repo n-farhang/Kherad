@@ -1,0 +1,33 @@
+{
+  "body": {
+    "agent_running": false,
+    "dashboard": {
+      "eligibility": {
+        "pending": 0,
+        "total": 2
+      },
+      "extraction": {
+        "pending": 0,
+        "total": 2
+      },
+      "risk_of_bias": {
+        "pending": 0,
+        "total": 2
+      },
+      "screening": {
+        "pending": 0,
+        "total": 4
+      },
+      "synthesis": {
+        "status": "complete"
+      }
+    },
+    "pending_gate": null,
+    "review_id": "demo-readmission-review",
+    "status": "completed",
+    "workflow_version": 1
+  },
+  "content_type": "application/json",
+  "route": "/api/status",
+  "status": 200
+}

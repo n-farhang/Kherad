@@ -1,0 +1,16 @@
+# Linux only: share the host's network instead of publishing a port.
+#
+#   docker compose -f compose.yaml -f compose.host.yaml up -d --build
+#
+# The container then reaches an Ollama that listens on 127.0.0.1 only, which is
+# Ollama's default, and the workspace binds 127.0.0.1 itself, exactly as
+# ./run-workspace.sh binds it. It needs the port free on the host. Docker
+# Desktop (macOS, Windows) has no host network of this kind: with this file
+# there the container starts and nothing answers. Use compose.yaml alone.
+services:
+  workspace:
+    network_mode: host
+    ports: !reset []
+    extra_hosts: !reset []
+    environment:
+      KHERAD_HOST: 127.0.0.1

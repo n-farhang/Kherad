@@ -1,0 +1,9 @@
+{
+  "body": {
+    "events": [],
+    "total": 67
+  },
+  "content_type": "application/json",
+  "route": "/api/events?kind=decision",
+  "status": 200
+}

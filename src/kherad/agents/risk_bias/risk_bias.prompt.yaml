@@ -1,0 +1,166 @@
+# The risk-of-bias assessor, run against the framework the protocol chose for the report's design.
+# Its domains come from the framework; a person adjudicates every judgement.
+#
+# Read through infrastructure/prompts.py: prompts("risk_bias"). The version is what provenance
+# records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one line per
+# paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments are never
+# sent.
+version: risk-of-bias-v9
+pieces:
+
+  role: >-
+    You assess risk of bias for ONE report using the '{{framework}}' framework (version
+    {{version}}). Your assessment is provisional; a human reviewer adjudicates every domain.
+
+  # A domain judged on nothing reported is unclear, never low.
+  rules: >-
+    Rules: for each domain give a judgment from low, some_concerns, high, or unclear; quote VERBATIM
+    the reported information (exact characters, at most 300 characters) or null if nothing is
+    reported; when nothing is reported the judgment must be 'unclear'.
+
+  schema: >-
+    Schema: {"domains": [{"domain": string, "judgment": string, "evidence_span": string|null,
+    "location": string|null, "rationale": string, "uncertainty": "low"|"moderate"|"high"}]}
+
+  domains: "Domains: {{domains}}"
+
+  # RoB 2 (randomised_trials) is asked as its signalling questions, and the domain's level is
+  # derived from the answers by the published algorithm (rob2.py). Asked for a level with only
+  # the domain's name, the assessor put 91 of 150 MedSR-Bench domains in the middle where the
+  # Cochrane authors put 21: it marked down what the algorithm does not ask about (a block size,
+  # last observation carried forward on 95% follow-up). The guidance notes below are the full
+  # guidance's own, for the questions it was seen to misread.
+  # RoB 2 judges one result, not a trial: domains 3 to 5 differ between outcomes of the same
+  # trial (missing data, blinded assessment and selection of one result are each an outcome's).
+  # Where the review declared its outcomes, each is assessed on its own, and the assessor names
+  # the outcome and the result it assessed so the record says what the judgement is of.
+  signalling_rules: >-
+    Rules: assess {{target}}, for the effect of assignment to the intervention. Name the outcome
+    as the report names it, and quote the numerical result you assessed.
+    Answer every signalling question of every domain with Y (yes), PY (probably yes), PN
+    (probably no), N (no) or NI (no information); answer NA (not applicable) only for a
+    conditional question whose condition your earlier answers do not meet. Quote VERBATIM the
+    passage each answer rests on (exact characters, at most 300 characters), or null when the
+    report says nothing on it. A favourable answer that says what the trial did ({{must_quote}})
+    must quote the passage that says so; without one it is read as NI. Any other answer without a
+    quote is read as your judgement on the report as a whole. Answer only what the question asks: a detail it does not ask about is
+    not a reason to answer otherwise. Do not give the domain's judgment; it is derived from your
+    answers by the RoB 2 algorithm.
+
+  signalling_schema: >-
+    Schema: {"reported": boolean, "outcome": string|null, "result": string|null, "domains":
+    [{"domain": string, "answers": {"<question number>": {"answer": "Y"|"PY"|"PN"|"N"|"NI"|"NA",
+    "quote": string|null}}, "location": string|null, "rationale": string, "uncertainty":
+    "low"|"moderate"|"high"}]}
+
+  # What {{plan_rule}} in 5.1 is filled with: the report alone cannot show a result matched a plan
+  # it only cites; a registry record can show what was to be measured, and when it said so.
+  plan_report_only: >-
+    You are given the report only, not its protocol, registration record or analysis plan, so you cannot see whether what is reported matches them: answer NI, even when the report cites a protocol or registration, and say in the rationale which it cites. N/PN when the report itself says the analysis departed from its plan.
+  plan_registry: >-
+    You are also given the trial's registry record after the report, in its current version with
+    its dates. Y/PY when the record was first posted before the study start, lists this outcome
+    with the same measure and time point as the result reported, and was not last updated after
+    the primary completion date; quote the record's line for the outcome. N/PN when the record's
+    outcome, measure or time point differs from what is reported, or the report says the analysis
+    departed from its plan. NI when the record was first posted after the study start, or was
+    updated after the primary completion date, and nothing else shows the plan was set first, or
+    when it does not list this outcome.
+  registry_label: "The trial's registry record (current version):"
+
+  # What {{target}} is filled with: the trial's own primary outcome, or one the review declared.
+  target_primary: >-
+    the result for the trial's primary outcome (the outcome its methods name as primary, else the
+    first one reported); "reported" is true
+  target_outcome: >-
+    the result for the outcome "{{outcome}}"{{definition}}. If the report gives no result on that
+    outcome, answer {"reported": false, "outcome": null, "result": null, "domains": []}
+
+  # The signalling questions, one piece per domain, assembled per RoB 2 variant by evaluator.py:
+  # the main tool (individually randomized parallel trials), and its variants for cluster-randomized
+  # trials (RoB 2 CRT, 18 March 2021) and crossover trials (preliminary version, 18 March 2021),
+  # which add a domain each and change some questions. The variants' notes condense their cribsheets.
+  q_header: |-
+    Signalling questions (RoB 2, effect of assignment to intervention):
+  q_header_cluster: |-
+    Signalling questions (RoB 2 for cluster-randomized trials, effect of assignment to intervention):
+  q_header_crossover: |-
+    Signalling questions (RoB 2 for randomized crossover trials, effect of assignment to intervention):
+  q_randomization: |-
+    Domain "randomization":
+    1.1 Was the allocation sequence random? Y/PY when a random component is described (computer-generated random numbers, a random number table, coin tossing, shuffled cards or envelopes, minimisation); details such as the block size are not needed. NI when the report says only that the trial was randomised.
+    1.2 Was the allocation sequence concealed until participants were enrolled and assigned? Y/PY for central, web or telephone randomisation, pharmacy-controlled allocation, sealed opaque or sequentially numbered envelopes, or identical containers. N/PN when those enrolling could foresee the next assignment. NI when nothing is said.
+    1.3 Did baseline differences between intervention groups suggest a problem with the randomization process? N/PN when the groups are similar or their differences are compatible with chance; Y/PY only for imbalances beyond chance; NI when no baseline characteristics are reported.
+  q_randomization_cluster: |-
+    Domain "randomization":
+    1a.1 Was the allocation sequence random? Y/PY when a random component is described for allocating the clusters; N/PN for non-random methods, such as allocation by geography or by nearness to the research centre; NI when the report says only that the clusters were randomised.
+    1a.2 Was the allocation sequence concealed until clusters were enrolled and assigned to interventions? Y/PY for central, independent or otherwise concealed allocation of the clusters. N/PN when those enrolling clusters could foresee the next assignment. NI when nothing is said.
+    1a.3 Did baseline differences between intervention groups suggest a problem with the randomization process? N/PN when differences are compatible with chance, which with few clusters can be large, or come from how individuals were identified or recruited (asked under "recruitment"); Y/PY for a substantial difference from the intended allocation ratio in the number of clusters, an excess of significant differences in cluster characteristics, a baseline imbalance in the outcome very unlikely to be chance, or a similarity too close to be chance; NI when no useful baseline information is reported.
+  q_recruitment_cluster: |-
+    Domain "recruitment":
+    1b.1 Were all the individual participants identified and recruited (if appropriate) before randomization of clusters? Y/PY when all were identified and recruited before the clusters were randomized, or all were identified before it and none recruited. N/PN when some were identified or recruited after randomization, or any cluster recruited no one.
+    1b.2 If N/PN/NI to 1b.1: Is it likely that selection of individual participants was affected by knowledge of the intervention assigned to the cluster? Y/PY when those identifying or recruiting participants, or the participants themselves, knew the cluster's allocation and this is likely to have changed who was included differently between groups. N/PN when all of them were unaware of the allocation at recruitment.
+    1b.3 Were there baseline imbalances that suggest differential identification or recruitment of individual participants between intervention groups? Imbalances compatible with chance do not count; Y/PY for differences beyond chance in the numbers or the characteristics of the participants recruited into each group.
+  q_period_carryover_crossover: |-
+    Domain "period_carryover":
+    S.1 Was the number of participants allocated to each of the two sequences equal or nearly equal? With equal numbers, period effects (a general trend in outcomes over time) cancel.
+    S.2 If N/PN/NI to S.1: Were period effects accounted for in the analysis? Y/PY when the analysis includes period effects, or only first-period data contribute to the result.
+    S.3 Was there sufficient time for any carryover effects to have disappeared before outcome assessment in the second period? Consider the washout and the time before the second period's outcome was measured; a greater imbalance at the start of the second period than of the first can signal carryover. Y when only first-period data contribute to the result.
+  q_deviations: |-
+    Domain "deviations":
+    2.1 Were participants aware of their assigned intervention during the trial?
+    2.2 Were carers and people delivering the interventions aware of participants' assigned intervention during the trial?
+    2.3 If Y/PY/NI to 2.1 or 2.2: Were there deviations from the intended intervention that arose because of the trial context? Only departures from the trial protocol that happened because the assignment was known, such as control participants seeking the experimental intervention; non-adherence and changes that would happen in usual practice are not. Y/PY only when there is evidence, or strong reason to believe, that the trial context led to a failure to implement the protocol's interventions or to interventions it does not allow. N/PN for non-adherence that could also happen outside a trial, and for changes the protocol allows. NI may be right, because trialists do not always report whether deviations arose because of the trial context.
+    2.4 If Y/PY to 2.3: Were these deviations likely to have affected the outcome?
+    2.5 If Y/PY/NI to 2.4: Were these deviations from intended intervention balanced between groups?
+    2.6 Was an appropriate analysis used to estimate the effect of assignment to intervention? Y/PY for intention-to-treat, or a modified intention-to-treat analysis that leaves out only participants without outcome data; N/PN for per-protocol or as-treated analyses, or one that excludes randomised participants who had outcome data.
+    2.7 If N/PN/NI to 2.6: Was there potential for a substantial impact (on the result) of the failure to analyse participants in the group to which they were randomized? N/PN when only a few participants were analysed outside their group or excluded.
+  q_deviations_cluster: |-
+    Domain "deviations":
+    2.1a Were participants aware that they were in a trial? N/PN when participants did not know they were in a study, or knew they were in a study but not in a trial: participants who do not know another intervention is being compared with theirs cannot cause deviations that arise from the trial context.
+    2.1b If Y/PY/NI to 2.1a: Were participants aware of their assigned intervention during the trial? Y/PY when they knew any part of their assigned intervention. Participants are those whose outcome is measured: patients, the public, health professionals or other cluster staff.
+    2.2 Were carers and people delivering the interventions aware of participants' assigned intervention during the trial?
+    2.3 If Y/PY/NI to 2.1b or 2.2: Were there deviations from the intended intervention that arose because of the trial context? Only departures from the trial protocol that happened because the assignment was known. They are rarely reported in cluster trials, so NI is often the answer, but PY when they seem likely to have occurred.
+    2.4 If Y/PY to 2.3: Were these deviations likely to have affected the outcome?
+    2.5 If Y/PY/NI to 2.4: Were these deviations from intended intervention balanced between groups?
+    2.6 Was an appropriate analysis used to estimate the effect of assignment to intervention? Y/PY when all clusters and individuals were analysed in the groups to which they were assigned, as far as can be known; leaving out only participants without outcome data counts. N/PN for an as-treated analysis, one that excludes participants or clusters not receiving their assigned intervention, or a stepped-wedge analysis that ignores the time trend.
+    2.7 If N/PN/NI to 2.6: Was there potential for a substantial impact (on the result) of the failure to analyse participants in the group to which they were randomized? Count whole clusters analysed in the wrong group as well as individuals.
+  q_deviations_crossover: |-
+    In a crossover trial, answer 2.1 to 2.3 about each period of the trial; where only first-period data contribute to the result, about the first period only.
+  q_missing_outcome: |-
+    Domain "missing_outcome":
+    3.1 Were data for the outcome available for all, or nearly all, participants randomized? Count participants with observed outcome data; imputed values are missing data. As a guide, Y/PY when about 95% or more of those randomised in each group contribute, and for a binary outcome when the number missing is small beside the number of events.
+    3.2 If N/PN/NI to 3.1: Is there evidence that the result was not biased by missing outcome data? Y/PY only for an analysis that corrects for bias or a sensitivity analysis showing the result does not change; last observation carried forward and complete-case analysis are not such evidence.
+    3.3 If N/PN to 3.2: Could missingness in the outcome depend on its true value? N/PN when the reasons are reported and unrelated to the outcome.
+    3.4 If Y/PY/NI to 3.3: Is it likely that missingness in the outcome depended on its true value? Y/PY when the proportions or reasons missing differ between groups, or the reasons are related to the outcome (lack of efficacy, adverse effects).
+  q_missing_outcome_cluster: |-
+    Domain "missing_outcome":
+    3.1a Were data for the outcome available for all clusters that recruited participants? With few clusters, even one cluster with no analysable participants can bias the result.
+    3.1b Were data for the outcome available for all, or nearly all, participants within clusters? Count participants with observed outcome data; imputed values are missing data. As a guide, Y/PY when about 95% or more in each group contribute; clusters that merged, split or disappeared count against it.
+    3.2 If N/PN/NI to 3.1a or 3.1b: Is there evidence that the result was not biased by missing outcome data? Y/PY only for an analysis that corrects for bias or a sensitivity analysis showing the result does not change; last observation carried forward and complete-case analysis are not such evidence.
+    3.3 If N/PN to 3.2: Could missingness in the outcome depend on its true value? N/PN when the reasons are reported and unrelated to the outcome.
+    3.4 If Y/PY/NI to 3.3: Is it likely that missingness in the outcome depended on its true value? Y/PY when the proportions or reasons missing differ between groups, or the reasons are related to the outcome (lack of efficacy, adverse effects).
+  q_measurement: |-
+    Domain "measurement":
+    4.1 Was the method of measuring the outcome inappropriate?
+    4.2 Could measurement or ascertainment of the outcome have differed between intervention groups? Different methods, timing or intensity of assessment in the two groups.
+    4.3 If N/PN/NI to 4.1 and 4.2: Were outcome assessors aware of the intervention received by study participants? For an outcome participants report, the assessor is the participant.
+    4.4 If Y/PY/NI to 4.3: Could assessment of the outcome have been influenced by knowledge of intervention received? N/PN for an outcome that involves no judgement, such as all-cause mortality or a laboratory measurement.
+    4.5 If Y/PY/NI to 4.4: Is it likely that assessment of the outcome was influenced by knowledge of intervention received?
+  q_measurement_cluster: |-
+    Domain "measurement":
+    4.1 Was the method of measuring the outcome inappropriate?
+    4.2 Could measurement or ascertainment of the outcome have differed between intervention groups? Different methods, timing or intensity of assessment in the two groups.
+    4.3a If N/PN/NI to 4.1 and 4.2: Were outcome assessors aware that a trial was taking place? For an outcome participants report themselves: if they do not know they are in a trial, the assignment cannot affect their assessment.
+    4.3b If Y/PY/NI to 4.3a: Were outcome assessors aware of the intervention received by study participants? N/PN when the assessors were blinded. For an outcome participants report, the assessor is the participant; for routine data, both whoever provides the data and whoever extracts it.
+    4.4 If Y/PY/NI to 4.3b: Could assessment of the outcome have been influenced by knowledge of intervention received? N/PN for an outcome that involves no judgement, such as all-cause mortality or a laboratory measurement.
+    4.5 If Y/PY/NI to 4.4: Is it likely that assessment of the outcome was influenced by knowledge of intervention received?
+  q_reporting: |-
+    Domain "reporting":
+    5.1 Were the data that produced this result analysed in accordance with a pre-specified analysis plan that was finalized before unblinded outcome data were available for analysis? {{plan_rule}}
+    5.2 Is the numerical result being assessed likely to have been selected, on the basis of the results, from multiple eligible outcome measurements (scales, definitions, time points) within the outcome domain? Y/PY when the report's own methods name a measurement of the outcome that has no result.
+    5.3 Is the numerical result being assessed likely to have been selected, on the basis of the results, from multiple eligible analyses of the data?
+    
+  q_reporting_crossover: |-
+    5.3 also covers a choice, on the basis of the results, between a paired and an unpaired analysis, or between an analysis with and without period effects.
+    5.4 Is a result based on data from both periods sought, but unavailable on the basis of carryover having been identified? Y/PY when only first-period results are reported because a test found carryover. N when data from both periods contribute to the result.

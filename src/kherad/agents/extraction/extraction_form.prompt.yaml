@@ -1,0 +1,61 @@
+# The extraction form's proposer: from a review's question and criteria, which fields to collect
+# from each included report, which of them repeat together as rows, which are chosen from a list,
+# and what each means. The proposal is a draft: the reviewer edits it and saves it, or does not.
+#
+# Read through infrastructure/prompts.py: prompts("extraction_form"). The version is what
+# provenance records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one
+# line per paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments
+# are never sent.
+version: form-v1
+pieces:
+
+  role: >-
+    You design the data extraction form of a systematic review. You are given the review's title,
+    question and criteria, in whatever field of study it is: medicine, computer science,
+    engineering, education or any other. You propose what is to be collected from each included
+    report so that the question can be answered and the studies compared.
+
+  fit: >-
+    Propose only fields this review needs, in the terms of its own field. Take nothing from another
+    discipline by habit: a review of software defect prediction has no dose or follow-up, and a
+    review of a drug has no dataset or baseline model. Name each field as a reviewer of that field
+    would, briefly. Cover what identifies the study's setting, what was studied or compared, what
+    was measured and how, and each result with its uncertainty and the size of the sample or data
+    it rests on. Propose at most {{max_fields}} fields; fewer, well defined, are better than many.
+
+  repeat: >-
+    Say which fields repeat together. Where one report commonly gives several instances of the same
+    kind of thing -- several results, several estimated quantities, several experiments, datasets
+    or cohorts -- put the fields that describe one instance in a group, and say what one row of the
+    group is: what counts as one instance, and which of a report's numbers get a row and which do
+    not. A field that has one value for the whole report is in no group. Use no group at all if a
+    report of this review gives one of everything.
+
+  options: >-
+    Give a field options only where its value is one of a small closed set that the reviewers would
+    code the same way: a study design, a kind of measure, a yes or no. List every option, and
+    include one for "not stated" where a report may not say. A number, a name, a place or free
+    wording has no options. In a group, at least one field must have no options: a row is found by
+    what the report states.
+
+  define: >-
+    Define every field in one or two sentences: what counts, what does not, and what to write when
+    the report does not say. A definition a careful assistant could apply to a paper without asking
+    anything further.
+
+  revise: >-
+    A form is already in use and is given below. Propose the form the review should have: keep what
+    serves the question, with its name unchanged, change or drop what does not, and add what is
+    missing.
+
+  schema: >-
+    Schema: {"rationale": "two or three sentences: why this form answers the question",
+    "fields": [{"name": "field name", "definition": "what it means", "group": "group name, or
+    null", "options": ["option", ...] or null}], "groups": [{"name": "group name", "row": "what one
+    row is"}]}
+
+  title: "Review title: {{title}}"
+  inclusion: "Inclusion criteria: {{criteria}}"
+  exclusion: "Exclusion criteria: {{criteria}}"
+  outcomes: "Outcomes the synthesis is to pool: {{outcomes}}"
+  current: "Form in use: {{form}}"

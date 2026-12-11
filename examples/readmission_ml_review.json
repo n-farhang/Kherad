@@ -1,0 +1,95 @@
+{
+  "review_id": "readmission-ml-demo",
+  "version": 1,
+  "title": "Machine-learning prediction of hospital readmission (demo)",
+  "research_question": "Among adults, how accurate are machine-learning models for predicting hospital readmission?",
+  "inclusion_criteria": [
+    "Human adult participants",
+    "Machine-learning prediction model",
+    "Reports a readmission outcome"
+  ],
+  "exclusion_criteria": [
+    "Animal or synthetic-only data",
+    "No readmission outcome",
+    "Protocol or abstract without results"
+  ],
+  "glossary": [
+    "readmission: an unplanned return to hospital within a stated window after discharge, as the paper defines it",
+    "machine-learning prediction model: a model fitted to data to predict readmission for individual patients; a scoring rule derived by hand is not one"
+  ],
+  "study_designs": [
+    "prediction_model"
+  ],
+  "population": "Adults aged 18 years or older discharged from hospital",
+  "intervention": null,
+  "comparator": null,
+  "outcomes": [
+    "Discrimination of the model for readmission (AUROC or C-statistic)"
+  ],
+  "search_sources": [
+    "pubmed",
+    "openalex"
+  ],
+  "search_strategy": {
+    "concepts": {
+      "population": [
+        "adult",
+        "patient"
+      ],
+      "method": [
+        "machine learning",
+        "artificial intelligence",
+        "deep learning"
+      ],
+      "outcome": [
+        "readmission",
+        "rehospitalization"
+      ]
+    },
+    "database_queries": {
+      "pubmed": "(\"Patient Readmission\"[MeSH Terms] OR readmission*[Title/Abstract] OR rehospitali*[Title/Abstract]) AND (\"Machine Learning\"[MeSH Terms] OR \"machine learning\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract] OR \"deep learning\"[Title/Abstract]) AND (predict*[Title/Abstract])",
+      "openalex": "readmission machine learning prediction adult"
+    },
+    "_comment": "database_queries is run verbatim, one string per database in that database's own syntax; concepts is used only for a database with no query"
+  },
+  "screening_policy": {
+    "number_of_agents": 3,
+    "human_required": true,
+    "reviewer": "local-reviewer"
+  },
+  "extraction_schema": {
+    "fields": [
+      "Population",
+      "Sample size",
+      "Model",
+      "Outcome",
+      "AUROC",
+      "AUROC_se",
+      "Study design"
+    ]
+  },
+  "risk_of_bias_framework": "ai_prediction",
+  "synthesis_strategy": {
+    "method": "descriptive",
+    "pooled_field": "AUROC",
+    "allow_meta_analysis": false
+  },
+  "human_approval_gates": [
+    "criteria",
+    "search",
+    "screening",
+    "eligibility",
+    "extraction",
+    "risk_bias",
+    "synthesis",
+    "reporting",
+    "final"
+  ],
+  "completion_criteria": {
+    "require_prisma": true
+  },
+  "validation": {
+    "known_relevant": [],
+    "_comment": "DOIs or PMIDs of records already known to belong in this review — from a prior review, a key paper's references, or hand searching. Declare them before screening: they are traced through the pipeline afterwards to measure what the search and the screening missed. Without them the review makes no claim about its own recall."
+  }
+}

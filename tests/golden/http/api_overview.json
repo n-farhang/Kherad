@@ -1,0 +1,1153 @@
+{
+  "body": {
+    "active_stage": null,
+    "activity": "Review is complete and approved.",
+    "agent_run_error": null,
+    "agent_running": false,
+    "automated_approvals": [],
+    "capabilities": {
+      "metadata_search": true,
+      "model_version": "heuristic-placeholder (no LLM credentials configured)",
+      "orchestrator": true,
+      "prompt_version": "heuristic",
+      "sources": [
+        "pubmed"
+      ]
+    },
+    "config": {
+      "comparator": null,
+      "completion_criteria": {
+        "require_prisma": true
+      },
+      "exclusion_criteria": [
+        "Animal or synthetic-only data",
+        "No readmission outcome",
+        "Protocol or abstract without results"
+      ],
+      "extraction_schema": {
+        "fields": [
+          "Population",
+          "Sample size",
+          "Model",
+          "Outcome",
+          "AUROC",
+          "AUROC_se",
+          "Study design"
+        ]
+      },
+      "glossary": [],
+      "human_approval_gates": [
+        "criteria",
+        "search",
+        "screening",
+        "eligibility",
+        "extraction",
+        "risk_bias",
+        "synthesis",
+        "reporting",
+        "final"
+      ],
+      "inclusion_criteria": [
+        "Human adult participants",
+        "Machine-learning prediction model",
+        "Reports a readmission outcome"
+      ],
+      "intervention": null,
+      "outcomes": [],
+      "population": null,
+      "prompt_overrides": {},
+      "research_question": "Among adults, how accurate are machine-learning models for predicting hospital readmission?",
+      "review_id": "demo-readmission-review",
+      "reviewers": [],
+      "risk_of_bias_framework": "ai_prediction",
+      "screening_policy": {
+        "allow_heuristic_evaluators": true,
+        "human_required": true,
+        "number_of_agents": 3
+      },
+      "search_policy": {},
+      "search_sources": [
+        "pubmed",
+        "openalex"
+      ],
+      "search_strategy": {},
+      "study_designs": [
+        "prediction_model"
+      ],
+      "synthesis_strategy": {
+        "allow_meta_analysis": false,
+        "method": "descriptive",
+        "pooled_field": "AUROC"
+      },
+      "title": "Machine-learning prediction of hospital readmission (demo)",
+      "validation": {},
+      "version": 1
+    },
+    "counts": {
+      "awaiting_human": 0,
+      "duplicates_removed": 1,
+      "eligible_reports": 2,
+      "excluded_full_text": 0,
+      "excluded_title_abstract": 2,
+      "extraction_done": 2,
+      "extraction_total": 2,
+      "full_texts_missing": 0,
+      "full_texts_obtained": 2,
+      "included_title_abstract": 2,
+      "records_identified": 5,
+      "risk_of_bias_done": 2,
+      "risk_of_bias_total": 2,
+      "screened_by_human": 4,
+      "synthesis_status": "completed",
+      "unique_records": 4
+    },
+    "criteria_approved": true,
+    "event_count": 67,
+    "exclusion_reasons": [
+      "wrong_population",
+      "wrong_intervention",
+      "wrong_outcome",
+      "wrong_study_design",
+      "wrong_data_source",
+      "wrong_publication_type",
+      "insufficient_information",
+      "full_text_unavailable",
+      "duplicate",
+      "other"
+    ],
+    "last_agent_event": {
+      "action": "human_review_requested",
+      "agent": "production_review_orchestrator",
+      "confidence": null,
+      "decision": null,
+      "event_id": "<id>",
+      "human": null,
+      "kind": "checkpoint",
+      "model_version": null,
+      "parent_event": "<id>",
+      "prompt_version": null,
+      "sequence": 65,
+      "stage": "completion",
+      "status_after": "awaiting_human",
+      "target_id": null,
+      "timestamp": "<timestamp>",
+      "tool": null,
+      "uncertainty": null
+    },
+    "last_error": null,
+    "last_event": {
+      "action": "human_decision_applied",
+      "agent": "human",
+      "confidence": null,
+      "decision": {
+        "approved": true,
+        "decision": null
+      },
+      "event_id": "<id>",
+      "human": {
+        "approved": true,
+        "automated": false,
+        "note": "Review complete",
+        "reviewer": "demo-reviewer"
+      },
+      "kind": "human",
+      "model_version": null,
+      "parent_event": "<id>",
+      "prompt_version": null,
+      "sequence": 67,
+      "stage": "completion",
+      "status_after": "completed",
+      "target_id": null,
+      "timestamp": "<timestamp>",
+      "tool": null,
+      "uncertainty": null
+    },
+    "named_reviewers": [],
+    "pending_actions": [],
+    "pending_gate": null,
+    "prisma": {
+      "counts": {
+        "duplicate_occurrences": 1,
+        "identified_from_databases": 5,
+        "identified_from_hand_search": 0,
+        "other_records_screened": 0,
+        "other_reports_assessed": 0,
+        "other_reports_awaiting_classification": 0,
+        "other_reports_excluded": 0,
+        "other_reports_included": 0,
+        "other_reports_not_retrieved": 0,
+        "other_reports_sought": 0,
+        "other_title_abstract_excluded": 0,
+        "records_awaiting_screening": 0,
+        "records_identified": 5,
+        "records_requiring_full_text": 2,
+        "records_screened": 4,
+        "reports_assessed": 2,
+        "reports_awaiting_assessment": 0,
+        "reports_awaiting_classification": 0,
+        "reports_excluded": 0,
+        "reports_included": 2,
+        "reports_not_retrieved": 0,
+        "studies_included": 2,
+        "title_abstract_excluded": 2,
+        "unique_from_databases": 4,
+        "unique_from_hand_search": 0,
+        "unique_records": 4
+      },
+      "full_text_exclusion_reasons": {},
+      "other_full_text_exclusion_reasons": {},
+      "other_title_abstract_exclusion_reasons": {},
+      "reconciliation_errors": [],
+      "search": {
+        "dates": {
+          "from": "2020-01-01",
+          "to": "2024-12-31"
+        },
+        "last_query": "(machine learning OR artificial intelligence) AND readmission",
+        "sources": [
+          "pubmed"
+        ]
+      },
+      "stored_counts": {
+        "duplicate_occurrences": 1,
+        "identified_from_databases": 5,
+        "identified_from_hand_search": 0,
+        "records_identified": 5,
+        "records_requiring_full_text": 2,
+        "records_screened": 4,
+        "reports_assessed": 2,
+        "reports_awaiting_classification": 0,
+        "reports_excluded": 0,
+        "reports_included": 2,
+        "reports_not_retrieved": 0,
+        "retrieval_attempts": 2,
+        "studies_included": 2,
+        "title_abstract_excluded": 2,
+        "unique_by_source": {
+          "crossref": 1,
+          "openalex": 2,
+          "pubmed": 2
+        },
+        "unique_from_databases": 4,
+        "unique_from_hand_search": 0,
+        "unique_records": 4
+      },
+      "title_abstract_exclusion_reasons": {
+        "wrong_population": 1,
+        "wrong_publication_type": 1
+      }
+    },
+    "recent_events": [
+      {
+        "action": "human_decision_applied",
+        "agent": "human",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "Review complete",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 67,
+        "stage": "completion",
+        "status_after": "completed",
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "complete_review",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": null,
+          "free_text_reason": null,
+          "note": "Review complete",
+          "standardized_reason": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "Review complete",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 66,
+        "stage": "completion",
+        "status_after": null,
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "human_review_requested",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "checkpoint",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 65,
+        "stage": "completion",
+        "status_after": "awaiting_human",
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "human_decision_applied",
+        "agent": "human",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "PRISMA counts reconcile",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 64,
+        "stage": "reporting",
+        "status_after": "running",
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "report_complete",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": null,
+          "free_text_reason": null,
+          "note": "PRISMA counts reconcile",
+          "standardized_reason": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "PRISMA counts reconcile",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 63,
+        "stage": "reporting",
+        "status_after": null,
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "human_review_requested",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "checkpoint",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 62,
+        "stage": "reporting",
+        "status_after": "awaiting_human",
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "generate_prisma_report",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "agent",
+        "model_version": "heuristic-placeholder (no LLM credentials configured)",
+        "parent_event": "<id>",
+        "prompt_version": "heuristic",
+        "sequence": 61,
+        "stage": "reporting",
+        "status_after": null,
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": "prisma_reporting",
+        "uncertainty": null
+      },
+      {
+        "action": "human_decision_applied",
+        "agent": "human",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "Descriptive synthesis appropriate; pooling not authorised",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 60,
+        "stage": "synthesis",
+        "status_after": "running",
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "synthesis_complete",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": null,
+          "free_text_reason": null,
+          "note": "Descriptive synthesis appropriate; pooling not authorised",
+          "standardized_reason": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "Descriptive synthesis appropriate; pooling not authorised",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 59,
+        "stage": "synthesis",
+        "status_after": null,
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "human_review_requested",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "checkpoint",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 58,
+        "stage": "synthesis",
+        "status_after": "awaiting_human_synthesis_approval",
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "synthesize_evidence",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "agent",
+        "model_version": "heuristic-placeholder (no LLM credentials configured)",
+        "parent_event": "<id>",
+        "prompt_version": "heuristic",
+        "sequence": 57,
+        "stage": "synthesis",
+        "status_after": null,
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": "evidence_synthesis",
+        "uncertainty": null
+      },
+      {
+        "action": "human_decision_applied",
+        "agent": "human",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "Risk of bias reviewed",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 56,
+        "stage": "risk_of_bias",
+        "status_after": "running",
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      }
+    ],
+    "research_question": "Among adults, how accurate are machine-learning models for predicting hospital readmission?",
+    "retry_counts": {},
+    "review_id": "demo-readmission-review",
+    "reviewer": "demo-reviewer",
+    "reviewer_chosen": false,
+    "reviewers": [
+      "demo-reviewer"
+    ],
+    "risk_frameworks": [
+      {
+        "adaptation": "",
+        "adapted": false,
+        "citation": "Sterne JAC, Savovic J, Page MJ, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. BMJ 2019;366:l4898.",
+        "designs": [
+          "randomized",
+          "randomised",
+          "rct"
+        ],
+        "domains": [
+          "randomization",
+          "deviations",
+          "missing_outcome",
+          "measurement",
+          "reporting"
+        ],
+        "instrument": "RoB 2",
+        "label": "RoB 2 \u2014 randomised trials",
+        "name": "randomized_trials",
+        "summary": "Randomised trials. Judges how the allocation was generated and concealed, departures from the intended intervention, outcome data that went missing, how the outcome was measured, and selective reporting of results."
+      },
+      {
+        "adaptation": "",
+        "adapted": false,
+        "citation": "Higgins JPT, Altman DG, Gotzsche PC, et al. The Cochrane Collaboration's tool for assessing risk of bias in randomised trials. BMJ 2011;343:d5928.",
+        "designs": [
+          "randomized",
+          "randomised",
+          "rct"
+        ],
+        "domains": [
+          "sequence_generation",
+          "allocation_concealment",
+          "blinding_participants_personnel",
+          "blinding_outcome_assessment",
+          "incomplete_outcome_data",
+          "selective_reporting",
+          "other_bias"
+        ],
+        "instrument": "RoB 1.0",
+        "label": "Cochrane RoB 1.0 \u2014 randomised trials",
+        "name": "randomized_trials_rob1",
+        "summary": "Randomised trials, with the earlier Cochrane tool most published Cochrane reviews used. Judges sequence generation, allocation concealment, blinding of participants and personnel, blinding of outcome assessment, incomplete outcome data, selective reporting and other bias, each low, high or unclear by the Handbook's criteria."
+      },
+      {
+        "adaptation": "five domains for ROBINS-I's seven (no classification of interventions or deviations from intended interventions), judged low, some concerns, high or unclear on each domain's name, without its signalling questions or algorithm, and not on ROBINS-I's scale of low, moderate, serious and critical",
+        "adapted": true,
+        "citation": "Sterne JA, Hernan MA, Reeves BC, et al. ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions. BMJ 2016;355:i4919.",
+        "designs": [
+          "cohort",
+          "case-control",
+          "observational",
+          "cross-sectional",
+          "non-randomised",
+          "quasi-experimental"
+        ],
+        "domains": [
+          "confounding",
+          "selection",
+          "measurement",
+          "missing_data",
+          "reporting"
+        ],
+        "instrument": "ROBINS-I",
+        "label": "Adapted from ROBINS-I \u2014 non-randomised studies",
+        "name": "observational",
+        "summary": "Cohort, case-control and cross-sectional studies. Judges confounding, how participants came to be in the study, measurement of exposure and outcome, missing data, and selective reporting."
+      },
+      {
+        "adaptation": "",
+        "adapted": false,
+        "citation": "Whiting PF, Rutjes AWS, Westwood ME, et al. QUADAS-2: a revised tool for the quality assessment of diagnostic accuracy studies. Ann Intern Med 2011;155(8):529-536.",
+        "designs": [
+          "diagnostic accuracy",
+          "diagnostic test",
+          "test accuracy",
+          "diagnostic study"
+        ],
+        "domains": [
+          "patient_selection",
+          "index_test",
+          "reference_standard",
+          "flow_timing"
+        ],
+        "instrument": "QUADAS-2",
+        "label": "QUADAS-2 \u2014 diagnostic accuracy",
+        "name": "diagnostic_prediction",
+        "summary": "Diagnostic accuracy studies. Answers QUADAS-2's signalling questions on patient selection, the index test, the reference standard, and flow and timing; each domain's risk of bias follows from the answers (all yes: low; any no: high; otherwise unclear). Concerns about applicability to the review question are judged for the first three."
+      },
+      {
+        "adaptation": "four domains of its own (search, selection, synthesis, reporting) for ROBIS's phase-2 domains (eligibility criteria, identification and selection of studies, data collection and appraisal, synthesis and findings), judged low, some concerns, high or unclear on each domain's name, without its signalling questions or algorithm",
+        "adapted": true,
+        "citation": "Whiting P, Savovic J, Higgins JPT, et al. ROBIS: a new tool to assess risk of bias in systematic reviews was developed. J Clin Epidemiol 2016;69:225-234.",
+        "designs": [
+          "systematic review",
+          "meta-analysis"
+        ],
+        "domains": [
+          "search",
+          "selection",
+          "synthesis",
+          "reporting"
+        ],
+        "instrument": "ROBIS",
+        "label": "Adapted from ROBIS \u2014 systematic reviews",
+        "name": "systematic_reviews",
+        "summary": "Systematic reviews and meta-analyses. Judges the search, the study selection, the synthesis and how findings were reported."
+      },
+      {
+        "adaptation": "seven domains of its own (data leakage, validation, overfitting, outcome definition, calibration, generalisability, reporting) for PROBAST's four (participants, predictors, outcome, analysis), judged low, some concerns, high or unclear on each domain's name, without its signalling questions or algorithm, and without its applicability judgements",
+        "adapted": true,
+        "citation": "Wolff RF, Moons KGM, Riley RD, et al. PROBAST: a tool to assess the risk of bias and applicability of prediction model studies. Ann Intern Med 2019;170(1):51-58; Collins GS, Dhiman P, Andaur Navarro CL, et al. Protocol for PROBAST-AI. BMJ Open 2021;11(7):e048008.",
+        "designs": [
+          "ai",
+          "artificial intelligence",
+          "machine learning",
+          "deep learning",
+          "prediction model",
+          "prediction",
+          "prognostic model"
+        ],
+        "domains": [
+          "data_leakage",
+          "validation",
+          "overfitting",
+          "outcome_definition",
+          "calibration",
+          "generalizability",
+          "reporting"
+        ],
+        "instrument": "PROBAST",
+        "label": "Adapted from PROBAST / PROBAST-AI \u2014 prediction models",
+        "name": "ai_prediction",
+        "summary": "Machine-learning prediction models. Judges the failure modes specific to learned models: leakage between training and test data, the validation strategy, overfitting, how the outcome was defined, calibration, generalisability beyond the development setting, and reporting."
+      }
+    ],
+    "risk_judgments": [
+      "low",
+      "some_concerns",
+      "high",
+      "unclear"
+    ],
+    "run_state": {
+      "key": "completed",
+      "label": "Completed"
+    },
+    "stages": [
+      {
+        "key": "planning",
+        "label": "Protocol & criteria",
+        "metrics": {
+          "exclusion_criteria": 3,
+          "inclusion_criteria": 3,
+          "sources": 2
+        },
+        "status": "completed",
+        "warnings": []
+      },
+      {
+        "key": "search",
+        "label": "Search",
+        "metrics": {
+          "history": [
+            {
+              "batch_id": "<id>",
+              "known_records": 0,
+              "method": "api",
+              "new_records": 4,
+              "pages": 1,
+              "query": "((machine learning OR artificial intelligence) AND readmission) AND (2020/01/01[dp] : 2024/12/31[dp])",
+              "retrieved": 5,
+              "run_id": "<id>",
+              "searched_at": "<timestamp>",
+              "source": "pubmed",
+              "total_available": 5,
+              "truncated": false
+            }
+          ],
+          "last_query": "(machine learning OR artificial intelligence) AND readmission",
+          "last_query_version": null,
+          "last_yield": null,
+          "records_identified": 5,
+          "rounds": 0,
+          "search_dates": {
+            "from": "2020-01-01",
+            "to": "2024-12-31"
+          },
+          "sources": [
+            "pubmed"
+          ],
+          "sources_searched": 1,
+          "sufficiency_basis": "human_approval",
+          "unique_records": 4
+        },
+        "status": "completed",
+        "warnings": []
+      },
+      {
+        "key": "deduplication",
+        "label": "Deduplication",
+        "metrics": {
+          "ambiguous_candidates": 0,
+          "duplicates_removed": 1,
+          "method": "repository_identifier_occurrences",
+          "unique_records": 4
+        },
+        "status": "completed",
+        "warnings": []
+      },
+      {
+        "key": "screening",
+        "label": "Title/abstract screening",
+        "metrics": {
+          "agreement": {
+            "disagreement": 0,
+            "majority": 0,
+            "unanimous": 4,
+            "unknown": 0
+          },
+          "assessed": 4,
+          "automated_decided": 0,
+          "awaiting_human": 0,
+          "excluded": 2,
+          "human_decided": 4,
+          "human_overrides": 1,
+          "included": 2,
+          "non_independent": 4,
+          "not_retrieved": 0,
+          "records": 4,
+          "uncertain": 0,
+          "ungrounded_evidence": 0
+        },
+        "status": "completed_with_warnings",
+        "warnings": [
+          "4 record(s) were screened by one model three times (three viewpoints from one model); their agreement is not evidence from independent assessors."
+        ]
+      },
+      {
+        "key": "retrieval",
+        "label": "Full-text retrieval",
+        "metrics": {
+          "attempted": 2,
+          "awaiting_read": 0,
+          "awaiting_screening": 0,
+          "details_missing": 0,
+          "mismatched": 0,
+          "missing": 0,
+          "obtained": 2,
+          "required": 2,
+          "unverified": 2
+        },
+        "status": "completed",
+        "warnings": [
+          "2 full text(s) could not be confirmed to be the record they are filed under; check the document before deciding eligibility on it."
+        ]
+      },
+      {
+        "key": "eligibility",
+        "label": "Full-text eligibility",
+        "metrics": {
+          "agreement": {
+            "disagreement": 0,
+            "majority": 0,
+            "unanimous": 2,
+            "unknown": 0
+          },
+          "assessed": 2,
+          "automated_decided": 0,
+          "awaiting_human": 0,
+          "excluded": 0,
+          "human_decided": 2,
+          "human_overrides": 0,
+          "included": 2,
+          "non_independent": 2,
+          "not_retrieved": 0,
+          "uncertain": 0,
+          "ungrounded_evidence": 0
+        },
+        "status": "completed",
+        "warnings": [
+          "2 report(s) were assessed by one model three times (three viewpoints from one model); their agreement is not evidence from independent assessors."
+        ]
+      },
+      {
+        "key": "extraction",
+        "label": "Data extraction",
+        "metrics": {
+          "eligible_reports": 2,
+          "extracted": 2,
+          "fields": 14,
+          "reports_with_rows": 0,
+          "rows": 0,
+          "with_conflicts": 0
+        },
+        "status": "completed",
+        "warnings": []
+      },
+      {
+        "key": "risk_of_bias",
+        "label": "Risk of bias",
+        "metrics": {
+          "assessed": 2,
+          "assessments": [
+            {
+              "adjudicated": false,
+              "domains": 7,
+              "framework": "ai_prediction",
+              "frameworks": [
+                "ai_prediction"
+              ],
+              "not_applicable": [],
+              "report_id": "10.1000/demo.1",
+              "uncertain_domains": 2
+            },
+            {
+              "adjudicated": false,
+              "domains": 7,
+              "framework": "ai_prediction",
+              "frameworks": [
+                "ai_prediction"
+              ],
+              "not_applicable": [],
+              "report_id": "10.1000/demo.2",
+              "uncertain_domains": 4
+            }
+          ],
+          "auto_adjudicated": 0,
+          "eligible_reports": 2,
+          "frameworks": [
+            "ai_prediction"
+          ],
+          "human_adjudicated": 2,
+          "not_assessed": null,
+          "with_uncertain_domains": 2
+        },
+        "status": "completed",
+        "warnings": []
+      },
+      {
+        "key": "synthesis",
+        "label": "Synthesis",
+        "metrics": {
+          "comparable_groups": 0,
+          "decision_rationale": "No synthesis outcomes were declared, so every outcome the studies reported forms groups. Each group is one outcome measured with one metric, after harmonising how studies named them. Results measured on training data, or with a metric the synthesis does not recognise, are listed apart. A group is pooled when meta-analysis is authorised, the metric does not depend on prevalence, and at least two independent studies give an estimate with a standard error and a verified quote; otherwise it is described.",
+          "dimensioned_groups": 2,
+          "group_detail": [
+            {
+              "comparable": false,
+              "descriptive": {
+                "k": 1,
+                "max": 0.74,
+                "median": 0.74,
+                "min": 0.74
+              },
+              "dimensions": {
+                "metric": "auroc",
+                "outcome": "30-day readmission",
+                "time_horizon": "not reported"
+              },
+              "excluded": 0,
+              "group_id": "group-1",
+              "metric_label": "AUROC / c-statistic",
+              "notes": [],
+              "null": 0.5,
+              "outcome_labels": [
+                "30-day readmission"
+              ],
+              "poolable": 1,
+              "pooling_scale": "logit",
+              "rationale": "meta-analysis is not authorised in the synthesis strategy",
+              "reason": "meta-analysis is not authorised in the synthesis strategy",
+              "reports": 1,
+              "rows": [
+                {
+                  "interval": [
+                    0.6770747625000021,
+                    0.7943872055077996
+                  ],
+                  "label": "Okafor, 2022",
+                  "se_source": "reported, delta method",
+                  "study_id": "10.1000/demo.2",
+                  "url": "https://doi.org/10.1000/demo.2",
+                  "value": 0.74,
+                  "weight": null
+                }
+              ],
+              "status": "described",
+              "studies": 1
+            },
+            {
+              "comparable": false,
+              "descriptive": {
+                "k": 1,
+                "max": 0.81,
+                "median": 0.81,
+                "min": 0.81
+              },
+              "dimensions": {
+                "metric": "auroc",
+                "outcome": "30-day unplanned readmission",
+                "time_horizon": "not reported"
+              },
+              "excluded": 0,
+              "group_id": "group-2",
+              "metric_label": "AUROC / c-statistic",
+              "notes": [],
+              "null": 0.5,
+              "outcome_labels": [
+                "30-day unplanned readmission"
+              ],
+              "poolable": 1,
+              "pooling_scale": "logit",
+              "rationale": "meta-analysis is not authorised in the synthesis strategy",
+              "reason": "meta-analysis is not authorised in the synthesis strategy",
+              "reports": 1,
+              "rows": [
+                {
+                  "interval": [
+                    0.7676883388253197,
+                    0.8461497135058045
+                  ],
+                  "label": "Alvarez et al., 2023",
+                  "se_source": "reported, delta method",
+                  "study_id": "10.1000/demo.1",
+                  "url": "https://doi.org/10.1000/demo.1",
+                  "value": 0.81,
+                  "weight": null
+                }
+              ],
+              "status": "described",
+              "studies": 1
+            }
+          ],
+          "groups": 2,
+          "harmonisation": {
+            "merged": {},
+            "method": "lexical",
+            "model_version": "lexical-harmoniser-v1",
+            "notes": []
+          },
+          "measures": [
+            {
+              "assumptions": [
+                "a reported standard error carried to the logit scale by the delta method"
+              ],
+              "derived": true,
+              "interval": null,
+              "metric": "auroc",
+              "metric_label": "AUROC / c-statistic",
+              "not_poolable": [],
+              "outcome": "30-day unplanned readmission",
+              "pooling_scale": "logit",
+              "report_id": "10.1000/demo.1",
+              "standard_error": 0.12995451591942825,
+              "value": 0.81
+            },
+            {
+              "assumptions": [
+                "a reported standard error carried to the logit scale by the delta method"
+              ],
+              "derived": true,
+              "interval": null,
+              "metric": "auroc",
+              "metric_label": "AUROC / c-statistic",
+              "not_poolable": [],
+              "outcome": "30-day readmission",
+              "pooling_scale": "logit",
+              "report_id": "10.1000/demo.2",
+              "standard_error": 0.1559251559251559,
+              "value": 0.74
+            }
+          ],
+          "measures_total": 2,
+          "method": "descriptive_quantitative",
+          "outcome_sections": [
+            {
+              "declared": false,
+              "definition": "",
+              "duplicate_pairs": 0,
+              "narrative": 0,
+              "outcome": "30-day readmission",
+              "pairs": [],
+              "pairs_total": 0,
+              "plotted": [],
+              "studies": 1,
+              "tabulated": [
+                {
+                  "descriptive": {
+                    "k": 1,
+                    "max": 0.74,
+                    "median": 0.74,
+                    "min": 0.74
+                  },
+                  "group_id": "group-1",
+                  "metric": "auroc",
+                  "metric_label": "AUROC / c-statistic",
+                  "pooled": null,
+                  "reason": "meta-analysis is not authorised in the synthesis strategy",
+                  "status": "described",
+                  "studies": 1
+                }
+              ],
+              "unpaired": {}
+            },
+            {
+              "declared": false,
+              "definition": "",
+              "duplicate_pairs": 0,
+              "narrative": 0,
+              "outcome": "30-day unplanned readmission",
+              "pairs": [],
+              "pairs_total": 0,
+              "plotted": [],
+              "studies": 1,
+              "tabulated": [
+                {
+                  "descriptive": {
+                    "k": 1,
+                    "max": 0.81,
+                    "median": 0.81,
+                    "min": 0.81
+                  },
+                  "group_id": "group-2",
+                  "metric": "auroc",
+                  "metric_label": "AUROC / c-statistic",
+                  "pooled": null,
+                  "reason": "meta-analysis is not authorised in the synthesis strategy",
+                  "status": "described",
+                  "studies": 1
+                }
+              ],
+              "unpaired": {}
+            }
+          ],
+          "outcome_selection": {
+            "by": "none",
+            "reason": "no model is configured to choose the outcomes, so every outcome reported forms groups"
+          },
+          "pooled": 2,
+          "pooling_settings": {
+            "authorised": false,
+            "hksj": true,
+            "min_studies": 2,
+            "pool_prevalence_dependent": false,
+            "random_effects": true,
+            "subgroups": [
+              "population"
+            ],
+            "tau2_estimator": "REML"
+          },
+          "validation_issues": 0
+        },
+        "status": "completed",
+        "warnings": [
+          "Nothing chose the outcomes this synthesis is about: no model is configured to choose the outcomes, so every outcome reported forms groups. Let the agent choose them, or declare them, on the Synthesis page, and re-run the synthesis."
+        ]
+      },
+      {
+        "key": "reporting",
+        "label": "PRISMA report",
+        "metrics": {
+          "generated": true,
+          "reconciliation_errors": 0
+        },
+        "status": "completed",
+        "warnings": []
+      },
+      {
+        "key": "completion",
+        "label": "Final approval",
+        "metrics": {
+          "final_approval": true
+        },
+        "status": "completed",
+        "warnings": []
+      }
+    ],
+    "status": "completed",
+    "status_label": "Completed",
+    "supervisor": null,
+    "title": "Machine-learning prediction of hospital readmission (demo)",
+    "warnings": [
+      {
+        "label": "Title/abstract screening",
+        "message": "4 record(s) were screened by one model three times (three viewpoints from one model); their agreement is not evidence from independent assessors.",
+        "stage": "screening"
+      },
+      {
+        "label": "Full-text retrieval",
+        "message": "2 full text(s) could not be confirmed to be the record they are filed under; check the document before deciding eligibility on it.",
+        "stage": "retrieval"
+      },
+      {
+        "label": "Full-text eligibility",
+        "message": "2 report(s) were assessed by one model three times (three viewpoints from one model); their agreement is not evidence from independent assessors.",
+        "stage": "eligibility"
+      },
+      {
+        "label": "Synthesis",
+        "message": "Nothing chose the outcomes this synthesis is about: no model is configured to choose the outcomes, so every outcome reported forms groups. Let the agent choose them, or declare them, on the Synthesis page, and re-run the synthesis.",
+        "stage": "synthesis"
+      }
+    ],
+    "workflow_version": 1,
+    "working_stage": null
+  },
+  "content_type": "application/json",
+  "route": "/api/overview",
+  "status": 200
+}

@@ -1,0 +1,59 @@
+# QUADAS-2, the assessor's rules, the tool's signalling questions and its applicability judgements.
+# The assessor's role is risk_bias.prompt.yaml's; this file holds what QUADAS-2 asks, so its version
+# moves when QUADAS-2's text does and the other instruments' do not.
+#
+# Read through infrastructure/prompts.py: prompts("risk_bias_quadas2"). '>-' pieces are wrapped for
+# reading and sent as one line per paragraph; '|-' pieces are sent as written. {{name}} is filled by
+# the code. Comments are never sent.
+version: quadas2-v1
+pieces:
+  # QUADAS-2 (Whiting et al. 2011). The model answers the tool's questions; a domain's risk of bias is
+  # derived from the answers in code (quadas2.judge): every yes is low, any no is high, else unclear.
+  # A "yes" says what the study did, so it must be quoted; without a quote it is read as unclear.
+  rules: >-
+    Rules: answer every signalling question of every domain with yes, no or unclear; answer 'unclear'
+    when the report does not give enough to say, never as a guess between yes and no. Quote VERBATIM
+    the passage each answer rests on (exact characters, at most 300 characters), or null when the
+    report says nothing on it. A 'yes' must quote the passage that says so; without one it is read
+    as unclear. Do not give a risk-of-bias level for a domain: it is derived from your answers.
+    Then, for patient selection, the index test and the reference standard, judge the concern about
+    applicability to the review question as low, high or unclear, quoting what the judgement rests on.
+
+  # The tool's own signalling questions, in its numbering.
+  questions: |-
+    Signalling questions (QUADAS-2), by domain:
+    patient_selection
+    1.1 Was a consecutive or random sample of patients enrolled?
+    1.2 Was a case-control design avoided?
+    1.3 Did the study avoid inappropriate exclusions?
+    index_test
+    2.1 Were the index test results interpreted without knowledge of the results of the reference standard?
+    2.2 If a threshold was used, was it pre-specified? (answer 'na' only where no threshold was used)
+    reference_standard
+    3.1 Is the reference standard likely to correctly classify the target condition?
+    3.2 Were the reference standard results interpreted without knowledge of the results of the index test?
+    flow_timing
+    4.1 Was there an appropriate interval between the index test and the reference standard?
+    4.2 Did all patients receive a reference standard?
+    4.3 Did all patients receive the same reference standard?
+    4.4 Were all patients included in the analysis?
+
+  applicability: |-
+    Concerns about applicability (QUADAS-2), each low, high or unclear:
+    applicability_patient_selection -- are there concerns that the included patients and setting do not match the review question?
+    applicability_index_test -- are there concerns that the index test, its conduct or its interpretation differ from the review question?
+    applicability_reference_standard -- are there concerns that the target condition as defined by the reference standard does not match the review question?
+
+  # Applicability is judged against the review question, so the assessor is given it.
+  review_question: "Review question: {{question}}"
+
+  # Without one there is nothing to judge applicability against.
+  no_review_question: >-
+    No review question was given: judge every concern about applicability 'unclear'.
+
+  schema: >-
+    Schema: {"domains": [{"domain": string, "answers": {"<question number>": {"answer":
+    "yes"|"no"|"unclear"|"na", "quote": string|null}}, "location": string|null, "rationale": string,
+    "uncertainty": "low"|"moderate"|"high"}], "applicability": [{"domain": string, "judgment":
+    "low"|"high"|"unclear", "evidence_span": string|null, "location": string|null, "rationale":
+    string, "uncertainty": "low"|"moderate"|"high"}]}

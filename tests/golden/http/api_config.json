@@ -1,0 +1,74 @@
+{
+  "body": {
+    "comparator": null,
+    "completion_criteria": {
+      "require_prisma": true
+    },
+    "exclusion_criteria": [
+      "Animal or synthetic-only data",
+      "No readmission outcome",
+      "Protocol or abstract without results"
+    ],
+    "extraction_schema": {
+      "fields": [
+        "Population",
+        "Sample size",
+        "Model",
+        "Outcome",
+        "AUROC",
+        "AUROC_se",
+        "Study design"
+      ]
+    },
+    "glossary": [],
+    "human_approval_gates": [
+      "criteria",
+      "search",
+      "screening",
+      "eligibility",
+      "extraction",
+      "risk_bias",
+      "synthesis",
+      "reporting",
+      "final"
+    ],
+    "inclusion_criteria": [
+      "Human adult participants",
+      "Machine-learning prediction model",
+      "Reports a readmission outcome"
+    ],
+    "intervention": null,
+    "outcomes": [],
+    "population": null,
+    "prompt_overrides": {},
+    "research_question": "Among adults, how accurate are machine-learning models for predicting hospital readmission?",
+    "review_id": "demo-readmission-review",
+    "reviewers": [],
+    "risk_of_bias_framework": "ai_prediction",
+    "screening_policy": {
+      "allow_heuristic_evaluators": true,
+      "human_required": true,
+      "number_of_agents": 3
+    },
+    "search_policy": {},
+    "search_sources": [
+      "pubmed",
+      "openalex"
+    ],
+    "search_strategy": {},
+    "study_designs": [
+      "prediction_model"
+    ],
+    "synthesis_strategy": {
+      "allow_meta_analysis": false,
+      "method": "descriptive",
+      "pooled_field": "AUROC"
+    },
+    "title": "Machine-learning prediction of hospital readmission (demo)",
+    "validation": {},
+    "version": 1
+  },
+  "content_type": "application/json",
+  "route": "/api/config",
+  "status": 200
+}

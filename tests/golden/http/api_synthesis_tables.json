@@ -1,0 +1,708 @@
+{
+  "body": {
+    "flags": {
+      "not_reported": "not reported in the paper",
+      "not_unified": "shown as reported: it could not be put on the column's scale",
+      "unverified": "the quote behind this value was not found in the document"
+    },
+    "review_id": "demo-readmission-review",
+    "studies": 2,
+    "tables": [
+      {
+        "columns": [
+          {
+            "key": "study",
+            "label": "Study"
+          },
+          {
+            "key": "title",
+            "label": "Title"
+          },
+          {
+            "key": "Population",
+            "label": "Population"
+          },
+          {
+            "key": "Sample size",
+            "label": "Sample size"
+          },
+          {
+            "key": "Model",
+            "label": "Model"
+          },
+          {
+            "key": "Outcome",
+            "label": "Outcome"
+          },
+          {
+            "key": "AUROC",
+            "label": "AUROC (AUROC / c-statistic, 0-1)"
+          },
+          {
+            "key": "AUROC_se",
+            "label": "AUROC se"
+          },
+          {
+            "key": "Study design",
+            "label": "Study design"
+          },
+          {
+            "download_only": true,
+            "key": "reports",
+            "label": "Report ID(s)"
+          },
+          {
+            "download_only": true,
+            "key": "link",
+            "label": "Link"
+          }
+        ],
+        "description": "One row per included study; every field of the extraction schema, with the quote it was taken from. A column that is a metric (AUROC, accuracy, sensitivity...) shows every value on that metric's own scale -- a percentage becomes a proportion -- with the value as reported kept beside it; a value that cannot be put on the scale is shown as reported and marked.",
+        "key": "studies",
+        "rows": [
+          {
+            "evidence": {
+              "AUROC": {
+                "assumptions": [],
+                "confidence": 0.8,
+                "location": "text",
+                "reported": 0.81,
+                "span": "AUROC: 0.81",
+                "transformation": "as reported",
+                "verified": true
+              },
+              "AUROC_se": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "AUROC_se: 0.02",
+                "verified": true
+              },
+              "Model": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "Model: gradient boosting",
+                "verified": true
+              },
+              "Outcome": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "Outcome: 30-day unplanned readmission",
+                "verified": true
+              },
+              "Population": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "Population: adults admitted to three tertiary hospitals",
+                "verified": true
+              },
+              "Sample size": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "Sample size: 41000",
+                "verified": true
+              },
+              "Study design": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "Study design: prediction model",
+                "verified": true
+              },
+              "study": {
+                "href": "https://doi.org/10.1000/demo.1",
+                "id": "10.1000/demo.1",
+                "reports": [
+                  "10.1000/demo.1"
+                ]
+              }
+            },
+            "flags": {},
+            "id": "10.1000/demo.1",
+            "values": {
+              "AUROC": 0.81,
+              "AUROC_se": 0.02,
+              "Model": "gradient boosting",
+              "Outcome": "30-day unplanned readmission",
+              "Population": "adults admitted to three tertiary hospitals",
+              "Sample size": 41000.0,
+              "Study design": "prediction model",
+              "link": "https://doi.org/10.1000/demo.1",
+              "reports": "10.1000/demo.1",
+              "study": "Alvarez et al., 2023",
+              "title": "Machine learning prediction of 30-day hospital readmission in adults"
+            }
+          },
+          {
+            "evidence": {
+              "AUROC": {
+                "assumptions": [],
+                "confidence": 0.8,
+                "location": "text",
+                "reported": 0.74,
+                "span": "AUROC: 0.74",
+                "transformation": "as reported",
+                "verified": true
+              },
+              "AUROC_se": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "AUROC_se: 0.03",
+                "verified": true
+              },
+              "Model": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "Model: recurrent neural network",
+                "verified": true
+              },
+              "Outcome": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "Outcome: 30-day readmission",
+                "verified": true
+              },
+              "Population": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "Population: adults with heart failure",
+                "verified": true
+              },
+              "Sample size": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "Sample size: 9800",
+                "verified": true
+              },
+              "Study design": {
+                "confidence": 0.8,
+                "location": "text",
+                "span": "Study design: prediction model",
+                "verified": true
+              },
+              "study": {
+                "href": "https://doi.org/10.1000/demo.2",
+                "id": "10.1000/demo.2",
+                "reports": [
+                  "10.1000/demo.2"
+                ]
+              }
+            },
+            "flags": {},
+            "id": "10.1000/demo.2",
+            "values": {
+              "AUROC": 0.74,
+              "AUROC_se": 0.03,
+              "Model": "recurrent neural network",
+              "Outcome": "30-day readmission",
+              "Population": "adults with heart failure",
+              "Sample size": 9800.0,
+              "Study design": "prediction model",
+              "link": "https://doi.org/10.1000/demo.2",
+              "reports": "10.1000/demo.2",
+              "study": "Okafor, 2022",
+              "title": "Deep learning for readmission risk after heart failure hospitalisation"
+            }
+          }
+        ],
+        "title": "Study characteristics"
+      },
+      {
+        "columns": [
+          {
+            "key": "study",
+            "label": "Study"
+          },
+          {
+            "key": "report",
+            "label": "Report"
+          },
+          {
+            "key": "outcome",
+            "label": "Outcome"
+          },
+          {
+            "key": "comparison",
+            "label": "Comparison / arm"
+          },
+          {
+            "key": "timepoint",
+            "label": "Timepoint"
+          },
+          {
+            "key": "metric",
+            "label": "Effect measure"
+          },
+          {
+            "key": "value",
+            "label": "Estimate"
+          },
+          {
+            "key": "ci",
+            "label": "95% CI"
+          },
+          {
+            "key": "se",
+            "label": "Standard error"
+          },
+          {
+            "key": "p",
+            "label": "p value"
+          },
+          {
+            "key": "n",
+            "label": "N analysed"
+          },
+          {
+            "key": "events",
+            "label": "Events"
+          }
+        ],
+        "description": "One row per study, outcome and comparison: the estimate, its interval and precision, and the numbers behind it.",
+        "key": "results",
+        "rows": [
+          {
+            "evidence": {},
+            "flags": {
+              "ci": "not_reported",
+              "comparison": "not_reported",
+              "events": "not_reported",
+              "metric": "not_reported",
+              "n": "not_reported",
+              "outcome": "not_reported",
+              "p": "not_reported",
+              "se": "not_reported",
+              "timepoint": "not_reported",
+              "value": "not_reported"
+            },
+            "id": "10.1000/demo.1:10.1000/demo.1",
+            "values": {
+              "ci": null,
+              "comparison": null,
+              "events": null,
+              "metric": null,
+              "n": null,
+              "outcome": null,
+              "p": null,
+              "report": "10.1000/demo.1",
+              "se": null,
+              "study": "10.1000/demo.1",
+              "timepoint": null,
+              "value": null
+            }
+          },
+          {
+            "evidence": {},
+            "flags": {
+              "ci": "not_reported",
+              "comparison": "not_reported",
+              "events": "not_reported",
+              "metric": "not_reported",
+              "n": "not_reported",
+              "outcome": "not_reported",
+              "p": "not_reported",
+              "se": "not_reported",
+              "timepoint": "not_reported",
+              "value": "not_reported"
+            },
+            "id": "10.1000/demo.2:10.1000/demo.2",
+            "values": {
+              "ci": null,
+              "comparison": null,
+              "events": null,
+              "metric": null,
+              "n": null,
+              "outcome": null,
+              "p": null,
+              "report": "10.1000/demo.2",
+              "se": null,
+              "study": "10.1000/demo.2",
+              "timepoint": null,
+              "value": null
+            }
+          }
+        ],
+        "title": "Results by study and outcome"
+      },
+      {
+        "columns": [
+          {
+            "key": "study",
+            "label": "Study"
+          },
+          {
+            "key": "report",
+            "label": "Report"
+          },
+          {
+            "key": "overall",
+            "label": "Overall"
+          },
+          {
+            "key": "adjudicated_by",
+            "label": "Adjudicated by"
+          },
+          {
+            "key": "note",
+            "label": "Adjudication note"
+          },
+          {
+            "key": "data_leakage",
+            "label": "data leakage"
+          },
+          {
+            "key": "validation",
+            "label": "validation"
+          },
+          {
+            "key": "overfitting",
+            "label": "overfitting"
+          },
+          {
+            "key": "outcome_definition",
+            "label": "outcome definition"
+          },
+          {
+            "key": "calibration",
+            "label": "calibration"
+          },
+          {
+            "key": "generalizability",
+            "label": "generalizability"
+          },
+          {
+            "key": "reporting",
+            "label": "reporting"
+          }
+        ],
+        "description": "One row per assessed report, one column per domain of this instrument; the overall judgement is the reviewer's where one adjudicated, else the worst domain. A report not assessed under this instrument (its design is not one the instrument is for, or a reviewer chose another) is marked not applicable. Adapted from PROBAST, not the published tool: seven domains of its own (data leakage, validation, overfitting, outcome definition, calibration, generalisability, reporting) for PROBAST's four (participants, predictors, outcome, analysis), judged low, some concerns, high or unclear on each domain's name, without its signalling questions or algorithm, and without its applicability judgements. Wolff RF, Moons KGM, Riley RD, et al. PROBAST: a tool to assess the risk of bias and applicability of prediction model studies. Ann Intern Med 2019;170(1):51-58; Collins GS, Dhiman P, Andaur Navarro CL, et al. Protocol for PROBAST-AI. BMJ Open 2021;11(7):e048008.",
+        "key": "risk_of_bias_ai_prediction",
+        "rows": [
+          {
+            "evidence": {
+              "calibration": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                "span": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "verified": true
+              },
+              "data_leakage": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions data leakage; a reviewer must judge adequacy.",
+                "span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+                "verified": true
+              },
+              "generalizability": {
+                "adjudicated": false,
+                "location": null,
+                "rationale": "generalizability was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "outcome_definition": {
+                "adjudicated": false,
+                "location": null,
+                "rationale": "outcome definition was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "overfitting": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions overfitting; a reviewer must judge adequacy.",
+                "span": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "verified": true
+              },
+              "reporting": {
+                "adjudicated": true,
+                "location": "full text",
+                "rationale": "The report mentions reporting; a reviewer must judge adequacy.",
+                "span": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "verified": true
+              },
+              "validation": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                "span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+                "verified": true
+              }
+            },
+            "flags": {},
+            "id": "10.1000/demo.1",
+            "values": {
+              "adjudicated_by": "demo-reviewer",
+              "calibration": "some_concerns",
+              "data_leakage": "some_concerns",
+              "generalizability": "unclear",
+              "note": "Adjudicated",
+              "outcome_definition": "unclear",
+              "overall": "some_concerns",
+              "overfitting": "some_concerns",
+              "report": "10.1000/demo.1",
+              "reporting": "low",
+              "study": "10.1000/demo.1",
+              "validation": "some_concerns"
+            }
+          },
+          {
+            "evidence": {
+              "calibration": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                "span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "verified": true
+              },
+              "data_leakage": {
+                "adjudicated": false,
+                "location": null,
+                "rationale": "data leakage was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "generalizability": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions generalizability; a reviewer must judge adequacy.",
+                "span": "nternal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "verified": true
+              },
+              "outcome_definition": {
+                "adjudicated": false,
+                "location": null,
+                "rationale": "outcome definition was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "overfitting": {
+                "adjudicated": false,
+                "location": null,
+                "rationale": "overfitting was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "reporting": {
+                "adjudicated": true,
+                "location": null,
+                "rationale": "reporting was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "validation": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                "span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "verified": true
+              }
+            },
+            "flags": {},
+            "id": "10.1000/demo.2",
+            "values": {
+              "adjudicated_by": "demo-reviewer",
+              "calibration": "some_concerns",
+              "data_leakage": "unclear",
+              "generalizability": "some_concerns",
+              "note": "Adjudicated",
+              "outcome_definition": "unclear",
+              "overall": "some_concerns",
+              "overfitting": "unclear",
+              "report": "10.1000/demo.2",
+              "reporting": "low",
+              "study": "10.1000/demo.2",
+              "validation": "some_concerns"
+            }
+          }
+        ],
+        "title": "Risk of bias \u2014 Adapted from PROBAST / PROBAST-AI \u2014 prediction models"
+      },
+      {
+        "columns": [
+          {
+            "key": "group",
+            "label": "Group"
+          },
+          {
+            "key": "studies",
+            "label": "Studies"
+          },
+          {
+            "key": "reports",
+            "label": "Reports"
+          },
+          {
+            "key": "population",
+            "label": "Population"
+          },
+          {
+            "key": "outcome",
+            "label": "Outcome"
+          },
+          {
+            "key": "outcome_labels",
+            "label": "Outcome as reported"
+          },
+          {
+            "key": "metric",
+            "label": "Metric"
+          },
+          {
+            "key": "time_horizon",
+            "label": "Time horizon"
+          },
+          {
+            "key": "comparable",
+            "label": "Pooled"
+          },
+          {
+            "key": "n_measures",
+            "label": "Measures"
+          },
+          {
+            "key": "k",
+            "label": "Studies pooled"
+          },
+          {
+            "key": "estimate",
+            "label": "Pooled estimate"
+          },
+          {
+            "key": "ci",
+            "label": "95% CI"
+          },
+          {
+            "key": "prediction_interval",
+            "label": "95% prediction interval"
+          },
+          {
+            "key": "i2",
+            "label": "I\u00b2 (%)"
+          },
+          {
+            "key": "tau2",
+            "label": "\u03c4\u00b2"
+          },
+          {
+            "key": "model",
+            "label": "Model"
+          },
+          {
+            "key": "subgroup_test",
+            "label": "Subgroup differences"
+          },
+          {
+            "key": "min",
+            "label": "Min"
+          },
+          {
+            "key": "median",
+            "label": "Median"
+          },
+          {
+            "key": "max",
+            "label": "Max"
+          },
+          {
+            "key": "rationale",
+            "label": "Rationale"
+          },
+          {
+            "key": "high_risk_ai_prediction",
+            "label": "High risk of bias \u2014 PROBAST (adapted)"
+          }
+        ],
+        "description": "Method: descriptive_quantitative. One row per comparability group -- one outcome measured with one metric: the studies in it, the pooled estimate on the metric's own scale with its intervals and heterogeneity where it was pooled, and the spread of the studies' estimates.",
+        "key": "synthesis",
+        "rows": [
+          {
+            "evidence": {},
+            "flags": {
+              "ci": "not_reported",
+              "estimate": "not_reported",
+              "i2": "not_reported",
+              "k": "not_reported",
+              "model": "not_reported",
+              "population": "not_reported",
+              "prediction_interval": "not_reported",
+              "subgroup_test": "not_reported",
+              "tau2": "not_reported",
+              "time_horizon": "not_reported"
+            },
+            "id": "group-1",
+            "values": {
+              "ci": null,
+              "comparable": "no",
+              "estimate": null,
+              "group": "group-1",
+              "high_risk_ai_prediction": "0 of 1",
+              "i2": null,
+              "k": null,
+              "max": 0.74,
+              "median": 0.74,
+              "metric": "AUROC / c-statistic",
+              "min": 0.74,
+              "model": null,
+              "n_measures": 1,
+              "outcome": "30-day readmission",
+              "outcome_labels": "30-day readmission",
+              "population": null,
+              "prediction_interval": null,
+              "rationale": "meta-analysis is not authorised in the synthesis strategy",
+              "reports": "10.1000/demo.2",
+              "studies": "10.1000/demo.2",
+              "subgroup_test": null,
+              "tau2": null,
+              "time_horizon": null
+            }
+          },
+          {
+            "evidence": {},
+            "flags": {
+              "ci": "not_reported",
+              "estimate": "not_reported",
+              "i2": "not_reported",
+              "k": "not_reported",
+              "model": "not_reported",
+              "population": "not_reported",
+              "prediction_interval": "not_reported",
+              "subgroup_test": "not_reported",
+              "tau2": "not_reported",
+              "time_horizon": "not_reported"
+            },
+            "id": "group-2",
+            "values": {
+              "ci": null,
+              "comparable": "no",
+              "estimate": null,
+              "group": "group-2",
+              "high_risk_ai_prediction": "0 of 1",
+              "i2": null,
+              "k": null,
+              "max": 0.81,
+              "median": 0.81,
+              "metric": "AUROC / c-statistic",
+              "min": 0.81,
+              "model": null,
+              "n_measures": 1,
+              "outcome": "30-day unplanned readmission",
+              "outcome_labels": "30-day unplanned readmission",
+              "population": null,
+              "prediction_interval": null,
+              "rationale": "meta-analysis is not authorised in the synthesis strategy",
+              "reports": "10.1000/demo.1",
+              "studies": "10.1000/demo.1",
+              "subgroup_test": null,
+              "tau2": null,
+              "time_horizon": null
+            }
+          }
+        ],
+        "title": "Synthesis by group"
+      }
+    ]
+  },
+  "content_type": "application/json",
+  "route": "/api/synthesis/tables",
+  "status": 200
+}

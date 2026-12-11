@@ -1,0 +1,61 @@
+{
+  "body": {
+    "batches": [
+      {
+        "already_known": 1,
+        "assessed_at_fulltext": 2,
+        "awaiting_screening": 0,
+        "batch_id": "<id>",
+        "config": {
+          "max_pages": null,
+          "max_records_per_source": null,
+          "page_size": null,
+          "pages": 1,
+          "prompt_version": "heuristic",
+          "truncated": false,
+          "workflow_version": 1
+        },
+        "created_at": "<timestamp>",
+        "date_from": "2020-01-01",
+        "date_to": "2024-12-31",
+        "decided": 4,
+        "error": null,
+        "included_studies": 2,
+        "introduced": 4,
+        "kind": "systematic",
+        "method": "api",
+        "new_records": 4,
+        "note": null,
+        "occurrences": 5,
+        "query": "((machine learning OR artificial intelligence) AND readmission) AND (2020/01/01[dp] : 2024/12/31[dp])",
+        "retrieved": 5,
+        "run_id": "<id>",
+        "screened_in": 2,
+        "searched_at": "<timestamp>",
+        "seq": 1,
+        "source": "pubmed",
+        "status": "completed",
+        "updates_batch": null
+      }
+    ],
+    "evidence_base_changed": {
+      "at": "<timestamp>",
+      "batch_ids": [
+        "<id>"
+      ],
+      "by": "demo-reviewer",
+      "new_records": 4,
+      "note": "4 record(s) entered the review after a new search; the synthesis and the PRISMA report describe the evidence base as it was before",
+      "requiring_screening": 4
+    },
+    "kinds": {
+      "manual": "hand search or citation chasing",
+      "systematic": "database search"
+    },
+    "records": 4,
+    "search_confirmed": true
+  },
+  "content_type": "application/json",
+  "route": "/api/search-batches",
+  "status": 200
+}

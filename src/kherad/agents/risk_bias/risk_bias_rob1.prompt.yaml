@@ -1,0 +1,26 @@
+# Cochrane RoB 1.0, the assessor's rules and the Handbook's criteria for it. The rest of the
+# assessor's prompt (its role, the domains line, the schema) is risk_bias.prompt.yaml's; this file
+# holds only what RoB 1.0 adds, so its version moves when RoB 1.0's text does and RoB 2's does not.
+#
+# Read through infrastructure/prompts.py: prompts("risk_bias_rob1"). '>-' pieces are wrapped for
+# reading and sent as one line per paragraph; '|-' pieces are sent as written. Comments are never sent.
+version: rob1-v1
+pieces:
+  # Cochrane RoB 1.0 (Higgins et al. 2011; Handbook 5.1, Table 8.5.d), applied where a protocol selects
+  # it: most published Cochrane reviews judged their trials with it, so a judgement made with it can be
+  # set beside theirs without mapping one tool onto another. Its levels are low, high and unclear.
+  rules: >-
+    Rules: judge each domain low, high or unclear risk of bias by the Cochrane Handbook's criteria
+    below, and use only those three levels. Quote VERBATIM the reported information the judgement rests on
+    (exact characters, at most 300 characters), or null if nothing is reported; when the report
+    gives too little to apply the criteria, the judgement is 'unclear'.
+
+  criteria: |-
+    Criteria (Cochrane Handbook 5.1, Table 8.5.d):
+    sequence_generation -- low: a random component in generating the sequence (random number table or computer generator, coin tossing, shuffling cards or envelopes, throwing dice, drawing lots, minimisation); high: a non-random component (odd or even date of birth, date of admission, record number, the clinician's or participant's judgement, availability of the intervention); unclear: too little information.
+    allocation_concealment -- low: participants and enrolling investigators could not foresee assignment (central allocation by telephone, web or pharmacy; sequentially numbered drug containers of identical appearance; sequentially numbered, opaque, sealed envelopes); high: they could (an open random allocation schedule, envelopes without safeguards, alternation or rotation, date of birth, record number); unclear: the method is not described in enough detail.
+    blinding_participants_personnel -- low: no or incomplete blinding but the outcome is not likely to be influenced by its lack, or blinding of participants and key personnel ensured and unlikely to have been broken; high: no or incomplete blinding and the outcome is likely to be influenced, or blinding attempted but likely broken; unclear: too little information, or the study did not address it.
+    blinding_outcome_assessment -- low: no blinding of outcome assessment but the measurement is not likely to be influenced by its lack, or blinding of assessors ensured and unlikely to have been broken; high: no blinding and the measurement is likely to be influenced, or blinding likely broken; unclear: too little information, or the study did not address it.
+    incomplete_outcome_data -- low: no missing outcome data, or reasons unlikely to be related to the true outcome, or missing data balanced in numbers and reasons across groups, or too few to have a clinically relevant effect, or imputed by appropriate methods; high: reasons likely related to the true outcome with imbalance across groups, or enough missing to induce clinically relevant bias, an as-treated analysis with substantial departure from the allocation, or inappropriate simple imputation; unclear: attrition or exclusions not reported well enough to judge.
+    selective_reporting -- low: the protocol is available and every pre-specified outcome of interest is reported in the pre-specified way, or no protocol but every expected outcome, including pre-specified ones, is reported; high: a pre-specified primary outcome is not reported, or is reported with measurements, analyses or subsets that were not pre-specified, or an outcome of interest is reported too incompletely to enter a meta-analysis, or a key expected outcome is missing; unclear: too little information.
+    other_bias -- low: the study appears free of other sources of bias; high: at least one important other risk (a source of bias related to the design, a claim of fraud, or another problem); unclear: there may be a risk, but too little information or rationale to judge.

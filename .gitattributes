@@ -1,0 +1,9 @@
+# Every text file is checked out with LF endings on every machine; git detects
+# binaries (the logo, a PDF fixture) and leaves them alone.
+#
+# Git for Windows converts to CRLF by default, and two things here break on it.
+# A shell script whose first line ends in a carriage return makes the kernel
+# look for an interpreter named "sh\r": the container exits with "no such file
+# or directory". And the golden fixtures record the served files byte for byte,
+# so a converted stylesheet is a failed test.
+* text=auto eol=lf

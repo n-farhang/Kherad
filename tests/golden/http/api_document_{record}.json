@@ -1,0 +1,16 @@
+{
+  "body": {
+    "available": true,
+    "chars": 408,
+    "converted": false,
+    "hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+    "path": "10.1000_demo.1.txt",
+    "record_id": "10.1000/demo.1",
+    "text": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+    "text_path": "10.1000_demo.1.txt",
+    "truncated": false
+  },
+  "content_type": "application/json",
+  "route": "/api/document/{record}",
+  "status": 200
+}

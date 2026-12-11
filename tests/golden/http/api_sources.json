@@ -1,0 +1,40 @@
+{
+  "body": {
+    "formats": [
+      "auto",
+      "ris",
+      "bibtex",
+      "delimited"
+    ],
+    "notes": null,
+    "sources": [
+      {
+        "configured": true,
+        "key": null,
+        "label": "PubMed",
+        "live": true,
+        "name": "pubmed",
+        "protocol_date": null,
+        "query": null,
+        "ready": true,
+        "records": 4,
+        "runs": 1
+      },
+      {
+        "configured": false,
+        "key": null,
+        "label": "OpenAlex",
+        "live": true,
+        "name": "openalex",
+        "protocol_date": null,
+        "query": null,
+        "ready": true,
+        "records": 0,
+        "runs": 0
+      }
+    ]
+  },
+  "content_type": "application/json",
+  "route": "/api/sources",
+  "status": 200
+}

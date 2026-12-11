@@ -1,0 +1,85 @@
+{
+  "review_id": "my-ai-health-review",
+  "version": 1,
+  "title": "Machine-learning prediction of hospital readmission",
+  "research_question": "Among adults, how accurate are machine-learning models for predicting hospital readmission?",
+  "inclusion_criteria": [
+    "Human adult participants",
+    "Machine-learning prediction model",
+    "Reports a readmission outcome"
+  ],
+  "exclusion_criteria": [
+    "Animal or synthetic-only data",
+    "No readmission outcome",
+    "Editorial, protocol, or conference abstract without results"
+  ],
+  "glossary": [
+    "readmission: an unplanned return to hospital within a stated window after discharge, as the paper defines it",
+    "machine-learning prediction model: a model fitted to data to predict readmission for individual patients; a scoring rule derived by hand is not one"
+  ],
+  "study_designs": [
+    "observational",
+    "prediction_model"
+  ],
+  "search_sources": [
+    "pubmed",
+    "openalex"
+  ],
+  "search_strategy": {
+    "concepts": {
+      "population": [
+        "adult",
+        "patient"
+      ],
+      "method": [
+        "machine learning",
+        "artificial intelligence"
+      ],
+      "outcome": [
+        "readmission",
+        "rehospitalization"
+      ]
+    },
+    "database_queries": {
+      "pubmed": "(readmission OR rehospitalization) AND (\"machine learning\" OR \"artificial intelligence\" OR \"deep learning\") AND adult",
+      "openalex": "readmission machine learning prediction adult"
+    },
+    "_comment": "database_queries is run verbatim, one string per database in that database's own syntax; concepts is used only for a database with no query"
+  },
+  "screening_policy": {
+    "number_of_agents": 3,
+    "human_required": true,
+    "reviewer": "local-reviewer",
+    "_comment": "human_required: true keeps every screening and eligibility decision with a person; the execution mode and checkpoints are set under Protocol > Run settings once the review exists"
+  },
+  "extraction_schema": {
+    "fields": [
+      "population",
+      "sample_size",
+      "model",
+      "outcome",
+      "auroc"
+    ]
+  },
+  "risk_of_bias_framework": "ai_prediction",
+  "synthesis_strategy": {
+    "method": "narrative"
+  },
+  "human_approval_gates": [
+    "criteria",
+    "screening",
+    "eligibility",
+    "extraction",
+    "risk_bias",
+    "synthesis",
+    "reporting",
+    "final"
+  ],
+  "completion_criteria": {
+    "require_prisma": true
+  },
+  "validation": {
+    "known_relevant": [],
+    "_comment": "DOIs or PMIDs of records already known to belong in this review — from a prior review, a key paper's references, or hand searching. Declare them before screening: they are traced through the pipeline afterwards to measure what the search and the screening missed. Without them the review makes no claim about its own recall."
+  }
+}

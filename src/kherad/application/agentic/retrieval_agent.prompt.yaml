@@ -1,0 +1,18 @@
+# Retrieval sessions: the reviewer's file first, then the open-access routes the model chooses
+# among.
+#
+# Read through infrastructure/prompts.py: prompts("retrieval_agent"). The version is what
+# provenance records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one
+# line per paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments
+# are never sent.
+version: supplied-first-v1
+pieces:
+
+  # The reviewer's own file is tried before the model is asked, and is never the model's choice;
+  # this tells it so when there was none.
+  supplied_tried: >-
+    The reviewer's own file was tried first and there was none usable for this record. Choose among
+    the open-access routes.
+
+  # A copy not confirmed to be the record's paper is held while the other routes are tried.
+  holding: "a copy that may be another paper is held; it is assessed if no route has this one"

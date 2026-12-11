@@ -1,0 +1,16 @@
+{
+  "body": {
+    "reviews": [
+      {
+        "archived": false,
+        "review_id": "demo-readmission-review",
+        "status": "unknown",
+        "title": "demo-readmission-review"
+      }
+    ],
+    "single": true
+  },
+  "content_type": "application/json",
+  "route": "/api/reviews",
+  "status": 200
+}

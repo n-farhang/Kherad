@@ -1,0 +1,102 @@
+# Harmonisation: which descriptions extracted from the included studies name the same thing, so a
+# meta-analysis compares like with like. A judgement, recorded with its rationale, and approved by
+# the reviewer at the synthesis gate.
+#
+# Read through infrastructure/prompts.py: prompts("harmonisation"). The version is what provenance
+# records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one line per
+# paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments are never
+# sent.
+version: harmonisation-v7
+pieces:
+
+  role: >-
+    You harmonise the descriptions extracted from the studies of ONE systematic review so that a
+    meta-analysis compares like with like. For each dimension, partition the given values into
+    categories.
+
+  # A wrong merge makes a pooled estimate meaningless; a wrong split only leaves two groups.
+  rules: >-
+    Rules: two values share a category only if a careful reviewer would treat them as the SAME
+    construct for this review's synthesis -- the same condition or outcome, the same definition, the
+    same kind of population. A different disease, a different outcome definition, a different
+    prediction target or a different comparison is a different category. Different wording of one
+    construct is not. When in doubt, keep values apart: a wrong merge makes a pooled estimate
+    meaningless, a wrong split only leaves two groups. For a time dimension, the same duration in
+    different units is one category, and different durations are different categories unless the
+    reviewer's categories define bands.
+
+  # A reviewer's category is defined once and reported in the studies' own words: 'other:' was
+  # taking "VAS pain score" away from a declared overall pain outcome whose definition names VAS.
+  reviewer_categories: >-
+    Where the reviewer has named categories for a dimension, use exactly those names. A study's own
+    wording of a reviewer's category belongs to it: another instrument or scale for the same
+    construct, one time point of an outcome the reviewer defined over time points, or the study's
+    own names for the arms of a reviewer's comparison. A value gets its own category named 'other:
+    <short name>' only when it could not be any reviewer category; keeping values apart when in
+    doubt is for values no reviewer category covers. Where the reviewer has defined a category, a
+    value belongs to it only if it meets that definition: a model's result on a covariate, or an
+    association estimate, is not a diagnostic or prognostic outcome because it names the same
+    disease. A value that names the condition or event of a reviewer's category without stating a
+    threshold, grade or severity the definition gives belongs to that category: a review takes each
+    study's own definition of it.
+
+  every_value: "Every value must appear in exactly one category, copied exactly as given."
+
+  # A value that could be two reviewer categories went to 'other:', and so to neither: a trial's one
+  # result that a review counts under two of its outcomes was missing from both analyses.
+  also: >-
+    A value that meets the definitions of two or more reviewer categories of one dimension -- a
+    'myocardial infarction' result where the reviewer has both cardiovascular events and serious
+    adverse events, say -- goes under the category it fits best and is listed under "also" with the
+    other reviewer categories it meets, because a review counts one result under every outcome it
+    meets. List a category there only if the value meets its definition as fully as the one it was
+    placed under; when in doubt, do not list it. List only values exactly as given and the
+    reviewer's names exactly as given.
+
+  # A review may analyse one comparison or one outcome twice under two names -- stratified another
+  # way, or abbreviated in a later table. A value was placed under one of the two and every analysis
+  # under the other lost it: 43 extracted numbers of one MedSR review were in the wrong twin's group.
+  same: >-
+    Two of the reviewer's categories of one dimension may be the SAME thing, which the review only
+    analyses twice: the same outcome under two names or an abbreviation, or the same two
+    interventions compared, split again by another characteristic of the studies. Where that is so,
+    place each value under either name and list the pair under "same". Two categories are the same
+    only if every result that belongs to one belongs to the other. A category that is a part of
+    another is NOT the same: one dose, one severity or grade, one time, one patient group or
+    setting of a broader category, or a different comparator. When in doubt, do not list a pair.
+    List only the reviewer's names, exactly as given.
+
+  schema: >-
+    Schema: {"dimensions": {"<dimension>": [{"category": "short name", "members": ["value exactly as
+    given", ...], "rationale": "one sentence: why these are the same construct"}]}, "same":
+    {"<dimension>": [{"categories": ["reviewer category", "reviewer category"], "rationale": "one
+    sentence: why the review means one thing by both"}]}, "also": {"<dimension>": [{"value": "value
+    exactly as given", "categories": ["reviewer category", ...], "rationale": "one sentence: why it
+    meets each"}]}}. "same" is {} when no two reviewer categories are the same thing, and "also" is
+    {} when no value meets two.
+
+  categories: "Reviewer-named categories: {{categories}}"
+
+  aliases: "Their other names: {{aliases}}"
+
+  definitions: "Their definitions: {{definitions}}"
+
+  # A comparison is named by its arms' labels, and a trial that calls them "Intervention group" and
+  # "Control group" names nothing by them: told what the reviewer's comparison means, the model set
+  # such a value apart as not meeting it, and five MedSR runs lost two of twelve matching groups.
+  # What each arm was given is in the extraction; this is where it reaches the grouping.
+  described: >-
+    What the reports say of some values beyond their names, each value with what is said of it. Use
+    it to decide which category a value belongs to: a value belongs to a reviewer's category when
+    what is said of it meets the category's meaning, whatever its name. Where reports say different
+    things of one value, place it by what most of them say. Members are still the values exactly as
+    given above, never these descriptions.
+
+  # Asked once when an answer placed none of a dimension's values. A MedSR run's synthesis came back
+  # with every outcome and comparison unplaced, from inputs another synthesis had placed in full, and
+  # grouping by words alone kept every differently worded description apart.
+  repair: >-
+    Your previous answer placed none of the values of {{dimensions}}. Partition every value of every
+    dimension given, as the rules say. Your previous answer was:
+
+  repair_again: "Answer again, as one JSON object in the schema, with every dimension that was given."

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kherad Review Workspace</title>
+<link rel="icon" type="image/gif" href="/static/kherad.gif">
+<script>try { var t = localStorage.getItem("kherad.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-text">
+        <span class="brand">Kherad</span>
+        <span class="brand-sub">Review workspace</span>
+      </span>
+      <button class="nav-close" id="navClose" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="nav" id="tabs" role="tablist" aria-label="Views">
+      <a href="#overview" data-view="overview" role="tab">
+        <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg>
+        <span class="nav-label">Review summary</span></a>
+      <a href="#records" data-view="records" role="tab">
+        <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5"/><path d="M2 6h12M6 6v8"/></svg>
+        <span class="nav-label">All records</span></a>
+      <a href="#activity" data-view="activity" role="tab">
+        <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h3l1.8-4.5L9.4 12l1.6-4h3.5"/></svg>
+        <span class="nav-label">Audit trail</span></a>
+    </nav>
+
+    <div class="rail-head">
+      <span>Review stages</span>
+      <span class="rail-progress" id="railProgress"></span>
+    </div>
+    <ol class="rail" id="workflow" aria-label="Review stages"></ol>
+
+    <div class="sidebar-foot" id="sidebarFoot"></div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar" id="topbar" role="banner">
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+      </button>
+      <div class="topbar-left">
+        <button class="btn-sm" id="backToProjects" hidden>&larr; All reviews</button>
+        <h1 class="review-title" id="reviewTitle">Loading review…</h1>
+        <div class="review-meta" id="reviewMeta"></div>
+      </div>
+      <div class="topbar-right" id="topbarRight"></div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark" title="Switch between light and dark">
+        <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>
+        <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9L13 13M13 3l-1.1 1.1M4.1 11.9L3 13"/></svg>
+      </button>
+    </header>
+
+    <main id="main" class="main" role="main" aria-live="polite">
+      <div class="loading-block"><span class="spinner"></span> Loading review…</div>
+    </main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="assertive" hidden></div>
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

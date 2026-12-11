@@ -1,0 +1,205 @@
+{
+  "body": {
+    "review_id": "demo-readmission-review",
+    "tables": [
+      {
+        "columns": [
+          {
+            "key": "study",
+            "label": "Study"
+          },
+          {
+            "key": "report",
+            "label": "Report"
+          },
+          {
+            "key": "overall",
+            "label": "Overall"
+          },
+          {
+            "key": "adjudicated_by",
+            "label": "Adjudicated by"
+          },
+          {
+            "key": "note",
+            "label": "Adjudication note"
+          },
+          {
+            "key": "data_leakage",
+            "label": "data leakage"
+          },
+          {
+            "key": "validation",
+            "label": "validation"
+          },
+          {
+            "key": "overfitting",
+            "label": "overfitting"
+          },
+          {
+            "key": "outcome_definition",
+            "label": "outcome definition"
+          },
+          {
+            "key": "calibration",
+            "label": "calibration"
+          },
+          {
+            "key": "generalizability",
+            "label": "generalizability"
+          },
+          {
+            "key": "reporting",
+            "label": "reporting"
+          }
+        ],
+        "description": "One row per assessed report, one column per domain of this instrument; the overall judgement is the reviewer's where one adjudicated, else the worst domain. A report not assessed under this instrument (its design is not one the instrument is for, or a reviewer chose another) is marked not applicable. Adapted from PROBAST, not the published tool: seven domains of its own (data leakage, validation, overfitting, outcome definition, calibration, generalisability, reporting) for PROBAST's four (participants, predictors, outcome, analysis), judged low, some concerns, high or unclear on each domain's name, without its signalling questions or algorithm, and without its applicability judgements. Wolff RF, Moons KGM, Riley RD, et al. PROBAST: a tool to assess the risk of bias and applicability of prediction model studies. Ann Intern Med 2019;170(1):51-58; Collins GS, Dhiman P, Andaur Navarro CL, et al. Protocol for PROBAST-AI. BMJ Open 2021;11(7):e048008.",
+        "key": "risk_of_bias_ai_prediction",
+        "rows": [
+          {
+            "evidence": {
+              "calibration": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                "span": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "verified": true
+              },
+              "data_leakage": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions data leakage; a reviewer must judge adequacy.",
+                "span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+                "verified": true
+              },
+              "generalizability": {
+                "adjudicated": false,
+                "location": null,
+                "rationale": "generalizability was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "outcome_definition": {
+                "adjudicated": false,
+                "location": null,
+                "rationale": "outcome definition was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "overfitting": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions overfitting; a reviewer must judge adequacy.",
+                "span": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "verified": true
+              },
+              "reporting": {
+                "adjudicated": true,
+                "location": "full text",
+                "rationale": "The report mentions reporting; a reviewer must judge adequacy.",
+                "span": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "verified": true
+              },
+              "validation": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                "span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+                "verified": true
+              }
+            },
+            "flags": {},
+            "id": "10.1000/demo.1",
+            "values": {
+              "adjudicated_by": "demo-reviewer",
+              "calibration": "some_concerns",
+              "data_leakage": "some_concerns",
+              "generalizability": "unclear",
+              "note": "Adjudicated",
+              "outcome_definition": "unclear",
+              "overall": "some_concerns",
+              "overfitting": "some_concerns",
+              "report": "10.1000/demo.1",
+              "reporting": "low",
+              "study": "10.1000/demo.1",
+              "validation": "some_concerns"
+            }
+          },
+          {
+            "evidence": {
+              "calibration": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                "span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "verified": true
+              },
+              "data_leakage": {
+                "adjudicated": false,
+                "location": null,
+                "rationale": "data leakage was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "generalizability": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions generalizability; a reviewer must judge adequacy.",
+                "span": "nternal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "verified": true
+              },
+              "outcome_definition": {
+                "adjudicated": false,
+                "location": null,
+                "rationale": "outcome definition was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "overfitting": {
+                "adjudicated": false,
+                "location": null,
+                "rationale": "overfitting was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "reporting": {
+                "adjudicated": true,
+                "location": null,
+                "rationale": "reporting was not reported.",
+                "span": null,
+                "verified": true
+              },
+              "validation": {
+                "adjudicated": false,
+                "location": "full text",
+                "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                "span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "verified": true
+              }
+            },
+            "flags": {},
+            "id": "10.1000/demo.2",
+            "values": {
+              "adjudicated_by": "demo-reviewer",
+              "calibration": "some_concerns",
+              "data_leakage": "unclear",
+              "generalizability": "some_concerns",
+              "note": "Adjudicated",
+              "outcome_definition": "unclear",
+              "overall": "some_concerns",
+              "overfitting": "unclear",
+              "report": "10.1000/demo.2",
+              "reporting": "low",
+              "study": "10.1000/demo.2",
+              "validation": "some_concerns"
+            }
+          }
+        ],
+        "title": "Risk of bias \u2014 Adapted from PROBAST / PROBAST-AI \u2014 prediction models"
+      }
+    ]
+  },
+  "content_type": "application/json",
+  "route": "/api/risk-of-bias/tables",
+  "status": 200
+}

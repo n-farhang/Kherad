@@ -1,0 +1,76 @@
+# The field extractor: the values a protocol's extraction schema asks for, each with its units and
+# a verbatim quote. Values are provisional until a person verifies them.
+#
+# Read through infrastructure/prompts.py: prompts("extraction"). The version is what provenance
+# records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one line per
+# paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments are never
+# sent.
+version: extraction-v7
+pieces:
+
+  role: >-
+    You extract structured data from ONE research report for a systematic review. Extracted values
+    are provisional until a human verifies them.
+
+  rules: >-
+    Rules: for each requested field give the value exactly as reported, its units if any, and a
+    VERBATIM quote (exact characters, at most 300 characters) that contains the value. Use null when
+    the field is not reported; never infer or compute values.
+
+  # Without this and the next, the reported precision was thrown away: a paper writing '0.930 +/-
+  # 0.050' was read as 0.93 and three fields 'not reported', and a paper reporting several models
+  # had one of them picked arbitrarily.
+  uncertainty_fields: >-
+    A field named X_se, X_ci_lower or X_ci_upper is the uncertainty of the field named X: X_ci_lower
+    and X_ci_upper are the two ends of its confidence interval, and X_se is its standard error ONLY
+    where the report calls it one (SE, s.e., SEM). A number after a +/- sign that the report calls a
+    standard deviation, or does not label -- as in '0.93 +/- 0.05' over cross-validation folds -- is
+    not a standard error: leave X_se null and keep the +/- in the quote. Fill these from the same
+    sentence or table row as X whenever it reports them; they are not separate findings.
+
+  units: >-
+    Give a value as the report prints it, with its units: '94%' is value 94 with units '%', not
+    0.94.
+
+  several_results: >-
+    Where a report gives a field for several models, analyses or subgroups, take the one it presents
+    as its primary or headline result, and say which in the quote. Never merge two results into one
+    value.
+
+  # Sent only when the review declared its synthesis outcomes. Without it a field about an outcome
+  # was filled with the paper's headline, which is often not one the review pools.
+  review_outcomes: >-
+    Review outcomes: the user message names the outcomes the review's synthesis is about. Where a
+    field asks about an outcome or its result, fill it for one of those when the report gives a
+    result for one, in preference to the headline, and say which in the quote. When it gives a
+    result for none of them, fill the field from the headline as before.
+
+  # Sent only when the protocol defined a field. A name alone was read loosely: "Outbreak country"
+  # was filled with the country a study was done in, which no outbreak field means.
+  field_definitions: >-
+    Field definitions: the user message says what some fields mean. Fill such a field only when the
+    report holds what its definition describes, and use null when it holds something else that
+    the field's name might also suggest.
+
+  # Sent only when the protocol gave a field options. Free text never agrees with a codebook:
+  # "febrile adult patients" and "Persons under investigation" are one population and two strings.
+  field_options: >-
+    Field options: the user message lists the options of some fields. For such a field give exactly
+    one of its options, copied as written, and never a value outside the list. Where the report does
+    not state what the field asks, use the option the list has for that (such as "Unspecified") if
+    it has one, and null otherwise.
+
+  schema: >-
+    Schema: {"fields": [{"field": string, "value": number|string|null, "units": string|null,
+    "evidence_span": "verbatim quote or null", "location": string|null, "confidence": number 0-1}],
+    "notes": string}
+
+  fields: "Fields to extract: {{fields}}"
+
+  definition_list: "What these fields mean: {{definitions}}"
+
+  # Read by the field extractor.
+  option_list: "The options of these fields: {{options}}"
+
+  # Read by both extractors.
+  outcome_list: "The review's outcomes, each with what it means: {{outcomes}}"

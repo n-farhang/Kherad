@@ -1,0 +1,28 @@
+# The document-details reader: a paper's own DOI, title, abstract and authors, read from its first
+# pages where the rules found none. Every value it returns is checked against the text; one the
+# model wrote rather than copied is discarded.
+#
+# Read through infrastructure/prompts.py: prompts("document_details"). The version is what
+# provenance records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one
+# line per paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments
+# are never sent.
+version: document-details-v2
+pieces:
+
+  role: >-
+    You read the first pages of a scientific paper and copy out what the paper states about itself.
+
+  # Never a cited paper's details, and never a summary: a title it wrote is not the paper's title.
+  copy_rules: >-
+    Copy each value VERBATIM from the text: the paper's own DOI, title, abstract, authors,
+    publication year, journal and PMID. Never those of a paper it cites, and never a summary you
+    write yourself. If the text does not state a value, answer null.
+
+  # {{fields}} is one "name": type entry per field asked for, from field_authors and field_text.
+  schema: "Schema: {{{fields}}}"
+
+  field_authors: "array of author names as printed, or null"
+
+  field_text: "string or null"
+
+  copy_out: "Copy out: {{fields}}."

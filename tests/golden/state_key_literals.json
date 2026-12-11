@@ -1,0 +1,132 @@
+{
+  "execution_control": {
+    "application/automation.py": 1,
+    "application/orchestration/table.py": 1
+  },
+  "extraction": {
+    "agents/extraction/evaluator.py": 1,
+    "agents/study/__init__.py": 1,
+    "application/orchestration/table.py": 1,
+    "application/service/queue.py": 4,
+    "application/service/views.py": 1,
+    "domain/audits.py": 1,
+    "domain/derivations/records.py": 2,
+    "domain/derivations/stages/__init__.py": 2,
+    "domain/derivations/stages/extraction.py": 3,
+    "domain/derivations/summary.py": 2,
+    "domain/derivations/timing.py": 1,
+    "domain/execution.py": 8,
+    "domain/state/policy.py": 3
+  },
+  "final_approval": {
+    "application/mock.py": 1,
+    "domain/state/policy.py": 1
+  },
+  "fulltext_eligibility": {
+    "agents/fulltext/agent.py": 1,
+    "agents/fulltext/tool.py": 1,
+    "application/composition.py": 1,
+    "application/orchestrator.py": 1,
+    "application/policy.py": 1,
+    "domain/derivations/stages/eligibility.py": 1,
+    "domain/derivations/summary.py": 2,
+    "domain/state/policy.py": 1
+  },
+  "pending_gate": {},
+  "prisma": {
+    "agents/fulltext/retrieval.py": 1,
+    "agents/planning/digest.py": 1,
+    "application/orchestration/table.py": 2,
+    "application/service/config.py": 1,
+    "application/service/controls.py": 1,
+    "application/service/queue.py": 1,
+    "domain/derivations/prisma.py": 1,
+    "domain/derivations/workflow.py": 1,
+    "domain/execution.py": 4,
+    "domain/state/policy.py": 1
+  },
+  "records": {
+    "agents/planning/digest.py": 1,
+    "agents/search/tool.py": 1,
+    "application/registry.py": 2,
+    "application/service/base.py": 1,
+    "application/service/config.py": 2,
+    "application/service/ingest.py": 5,
+    "application/service/views.py": 1,
+    "domain/derivations/prisma.py": 1,
+    "domain/derivations/stages/screening.py": 1,
+    "domain/derivations/stages/search.py": 1,
+    "domain/state/policy.py": 1
+  },
+  "report_study_links": {
+    "agents/synthesis/tool.py": 1
+  },
+  "retrieval": {
+    "application/orchestration/table.py": 1,
+    "application/policy.py": 1,
+    "application/service/config.py": 2,
+    "application/service/ingest.py": 1,
+    "application/service/queue.py": 1,
+    "application/service/views.py": 1,
+    "domain/derivations/records.py": 3,
+    "domain/derivations/stages/__init__.py": 2,
+    "domain/derivations/stages/retrieval.py": 2,
+    "domain/derivations/summary.py": 2,
+    "domain/derivations/timing.py": 1,
+    "domain/execution.py": 5
+  },
+  "risk_of_bias": {
+    "agents/reporting/tool.py": 1,
+    "agents/synthesis/agent.py": 1,
+    "application/orchestrator.py": 1,
+    "application/service/queue.py": 3,
+    "application/service/views.py": 1,
+    "domain/derivations/pending.py": 2,
+    "domain/derivations/records.py": 2,
+    "domain/derivations/stages/__init__.py": 2,
+    "domain/derivations/stages/risk_of_bias.py": 3,
+    "domain/derivations/summary.py": 4,
+    "domain/execution.py": 1,
+    "domain/state/policy.py": 1
+  },
+  "screening": {
+    "agents/fulltext/agent.py": 1,
+    "agents/planning/baseline.py": 3,
+    "agents/planning/digest.py": 1,
+    "agents/reporting/tool.py": 1,
+    "agents/screening/evaluator.py": 1,
+    "agents/screening/planner.py": 1,
+    "application/composition.py": 2,
+    "application/orchestration/table.py": 4,
+    "application/orchestrator.py": 1,
+    "application/policy.py": 4,
+    "application/registry.py": 1,
+    "application/service/__init__.py": 1,
+    "application/service/base.py": 2,
+    "application/service/config.py": 1,
+    "application/service/decisions.py": 1,
+    "application/service/ingest.py": 4,
+    "application/service/queue.py": 3,
+    "application/service/recount.py": 3,
+    "application/service/views.py": 3,
+    "domain/audits.py": 3,
+    "domain/consensus.py": 1,
+    "domain/derivations/pending.py": 3,
+    "domain/derivations/records.py": 6,
+    "domain/derivations/stages/__init__.py": 2,
+    "domain/derivations/stages/screening.py": 5,
+    "domain/derivations/summary.py": 8,
+    "domain/execution.py": 4,
+    "domain/state/__init__.py": 1,
+    "domain/state/policy.py": 6,
+    "interfaces/cli/__init__.py": 2,
+    "interfaces/cli/auto.py": 1,
+    "interfaces/cli/live.py": 1,
+    "interfaces/http/requests.py": 1
+  },
+  "screening_complete": {},
+  "workflow_version": {
+    "agents/planning/digest.py": 1,
+    "application/orchestrator.py": 3
+  }
+}

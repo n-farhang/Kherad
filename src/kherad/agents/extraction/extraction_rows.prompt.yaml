@@ -1,0 +1,43 @@
+# The row extractor: every instance of one kind of finding in a report, one row each, for a
+# protocol that declares a group of its fields as repeating (extraction_schema.groups). The flat
+# field extractor gives one value per field, so a paper estimating six parameters was recorded with
+# one of them.
+#
+# Read through infrastructure/prompts.py: prompts("extraction_rows"). The version is what
+# provenance records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one
+# line per paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments are
+# never sent.
+version: rows-v2
+pieces:
+
+  role: >-
+    You list every instance of one kind of finding in ONE research report for a systematic review,
+    one row per instance. Extracted values are provisional until a human verifies them.
+
+  # Without "every one", a model gave the headline estimate and stopped, which is what the flat
+  # form already did.
+  rules: >-
+    Rules: a row is one instance -- one value of each requested field for that instance. A report
+    often holds several: several estimates, outbreaks or models, or one quantity estimated in
+    several populations, periods, sites or analyses. Give a row for every one the report states, in
+    its text or its tables, and never merge two into one row. Copy each value exactly as reported,
+    with its units; never infer or compute one. Give each value a VERBATIM quote (exact characters,
+    at most 300 characters) that contains it. Use null for a field the report does not give for that
+    instance. Give no row for a value the report only takes from another study. Give an empty list
+    when the report holds none.
+
+  # Sent only when the protocol defined the group. What counts as one row is the review's rule:
+  # PERG records a fatality rate for the whole sample and notes its range across age bands, where
+  # "a row for every one" gave fifteen rows and PERG's reviewers one.
+  row_definition: >-
+    Row definition: the user message says what one row of this kind is in this review. Follow it
+    where it differs from the rules above: it decides which instances get a row of their own and
+    which are given together as one.
+
+  schema: >-
+    Schema: {"rows": [{"<field name>": {"value": number|string|null, "units": string|null,
+    "evidence_span": "verbatim quote or null"}}], "notes": string}
+
+  group: "Kind of row: {{group}}. Fields of each row: {{fields}}"
+
+  group_definition: "What one row is: {{definition}}"

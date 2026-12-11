@@ -1,0 +1,106 @@
+{
+  "body": {
+    "records": [
+      {
+        "doi": "10.1000/demo.1",
+        "eligibility": {
+          "agreement": "3/3 agreement",
+          "ai_recommendation": "include",
+          "decided_by": "human",
+          "decision": "include",
+          "human_decision": "include",
+          "reason": null,
+          "reviewer": "demo-reviewer",
+          "status": "human_decided"
+        },
+        "extraction": {
+          "conflicts": 0,
+          "fields": 7,
+          "rows": 0
+        },
+        "has_abstract": true,
+        "pmid": "1001",
+        "record_id": "10.1000/demo.1",
+        "retrieval": {
+          "available": true,
+          "failure_reason": null,
+          "source": "supplied_artifact",
+          "verification": "accepted as supplied by the reviewer, but only 408 characters of text, shorter than a full text usually is",
+          "verified": false
+        },
+        "risk_of_bias": {
+          "adjudicated": true,
+          "auto_adjudicated": false,
+          "framework": "ai_prediction",
+          "uncertain_domains": 2
+        },
+        "screening": {
+          "agreement": "3/3 agreement",
+          "ai_recommendation": "include",
+          "decided_by": "human",
+          "decision": "include",
+          "human_decision": "include",
+          "reason": null,
+          "reviewer": "demo-reviewer",
+          "status": "human_decided"
+        },
+        "source": "pubmed",
+        "stage": "risk_of_bias",
+        "title": "Machine learning prediction of 30-day hospital readmission in adults",
+        "year": "2023"
+      },
+      {
+        "doi": "10.1000/demo.2",
+        "eligibility": {
+          "agreement": "3/3 agreement",
+          "ai_recommendation": "include",
+          "decided_by": "human",
+          "decision": "include",
+          "human_decision": "include",
+          "reason": null,
+          "reviewer": "demo-reviewer",
+          "status": "human_decided"
+        },
+        "extraction": {
+          "conflicts": 0,
+          "fields": 7,
+          "rows": 0
+        },
+        "has_abstract": true,
+        "pmid": "1002",
+        "record_id": "10.1000/demo.2",
+        "retrieval": {
+          "available": true,
+          "failure_reason": null,
+          "source": "supplied_artifact",
+          "verification": "accepted as supplied by the reviewer, but only 272 characters of text, shorter than a full text usually is",
+          "verified": false
+        },
+        "risk_of_bias": {
+          "adjudicated": true,
+          "auto_adjudicated": false,
+          "framework": "ai_prediction",
+          "uncertain_domains": 4
+        },
+        "screening": {
+          "agreement": "3/3 agreement",
+          "ai_recommendation": "include",
+          "decided_by": "human",
+          "decision": "include",
+          "human_decision": "include",
+          "reason": null,
+          "reviewer": "demo-reviewer",
+          "status": "human_decided"
+        },
+        "source": "pubmed",
+        "stage": "risk_of_bias",
+        "title": "Deep learning for readmission risk after heart failure hospitalisation",
+        "year": "2022"
+      }
+    ],
+    "total": 4
+  },
+  "content_type": "application/json",
+  "route": "/api/records?decision=include",
+  "status": 200
+}

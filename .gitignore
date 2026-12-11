@@ -1,0 +1,41 @@
+__pycache__/
+*.pyc
+data/human_validation
+.DS_Store
+data
+log.log
+*.venv*
+.vscode
+# local API credentials used by the legacy CLI (--config-json)
+/config.json
+# the working protocol copy the README tells you to make; the templates it is
+# copied from live in examples/
+/my_review.json
+# the workspace access token: the only credential it has
+/.workspace-token
+/backups/
+# what run-workspace.sh writes: refusals, failures, start-up banners
+/logs/
+# local API credentials and settings; .env is the only copy, never committed
+/.env
+/.env.local
+/.env.*.local
+# build output: `uv build` and setup.py, and the install metadata of an
+# editable install (pip install -e . writes it under src/)
+/build/
+/dist/
+*.egg-info/
+# coverage and tool caches
+.coverage
+.coverage.*
+/htmlcov/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+# the TLS certificate and key the README has you generate at the repository
+# root for serving beyond loopback; a private key is never committed
+/*.pem
+# what `nohup` writes when a command it runs is not redirected
+nohup.out
+# local assistant settings
+/.claude/

@@ -1,0 +1,8 @@
+{
+  "body": {
+    "deleted": []
+  },
+  "content_type": "application/json",
+  "route": "/api/reviews/deleted",
+  "status": 200
+}

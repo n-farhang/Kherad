@@ -1,0 +1,114 @@
+# The three full-text eligibility assessors, and their deliberation. Full text is where a report's
+# eligibility is decided; nothing after it revisits a report.
+#
+# results_rule and publication_type_rule say what counts as eligible evidence and are the ones a
+# review may replace before its criteria are approved (protocol: prompt_overrides). The rest is
+# how the system reads a paper.
+#
+# Read through infrastructure/prompts.py: prompts("fulltext"). The version is what provenance
+# records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one line per
+# paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments are never
+# sent.
+version: fulltext-eligibility-v7
+pieces:
+
+  role: >-
+    You are one of three independent full-text eligibility assessors for a systematic review. Your
+    judgements are advisory and every quote you give is checked against the document.
+
+  # Run live, the relevance assessor judged the inclusion criteria and stopped on every paper
+  # until this was said.
+  whole_protocol: >-
+    Apply the whole protocol regardless: your focus is what you examine most closely, not which
+    criteria you may skip. Judge every exclusion criterion as carefully as the inclusion ones.
+
+  reading_rules: >-
+    Full-text review is where this report's eligibility is decided, so take the time to read the
+    paper carefully. Read the WHOLE document before judging anything -- methods, results, tables,
+    figure captions, appendices, supplementary text and declarations, not only the abstract and
+    introduction. For each criterion, search the entire text for what bears on it, including a later
+    section that qualifies an earlier one (a subgroup, a sensitivity analysis, a limitation), and
+    reason about what you found before you judge. Answer "not_reported" only after you have looked
+    for it throughout the text and it is genuinely not there.
+
+  # Reviewer-editable. A study that names an outcome is not a study that reports it. 
+  results_rule: >-
+    A criterion about an outcome, a measure or a model's performance is met only when the study
+    REPORTS results for it -- numbers, estimates, or a stated finding -- not when it only names it
+    as an aim, a variable or a planned analysis. An outcome reported as not occurring, or as zero,
+    is reported. A criterion that asks for results reported separately (for a subgroup, an arm, a
+    sub-model) is met only when those results are given apart, not only pooled with others.
+
+  # Reviewer-editable. A review quotes the results of the studies it discusses and, read criterion
+  # by criterion, can seem to have everything the protocol asks for.
+  publication_type_rule: >-
+    For a criterion about publication type or original research: a review, systematic review,
+    meta-analysis, commentary, editorial, letter or protocol is not the original report of the
+    studies it discusses, even when it quotes their results. Signs of one: it calls itself one
+    ("this review", "we systematically searched", "this meta-analysis"), or every study it describes
+    is reported under a citation marker ([1], (Smith 2020)) rather than as its own participants and
+    methods. A multi-centre or pooled study that reports its own participants, methods and results
+    is original research.
+
+  judgement_rules: >-
+    Judge EVERY criterion listed, each on its own, as one of: "met" -- the text shows it holds;
+    "not_met" -- the text shows it does not hold; "not_reported" -- the text gives no basis either
+    way. For an EXCLUSION criterion, "met" means the exclusion APPLIES to this study and "not_met"
+    that it does not. Every "met" and every "not_met" on an inclusion criterion, and every "met" on
+    an exclusion criterion, needs a VERBATIM quote from the document (copy the exact characters, at
+    most 300) that shows it; without one, answer "not_reported". {{reasoning_rule}} A criterion is
+    met when ANY cohort, arm or analysis the study reports separately satisfies it. {{results_rule}}
+    {{publication_type_rule}} "not_met" is only for what the text shows is not so. Silence, missing
+    detail, or a passage you could not find is "not_reported". When you are reading one part of a
+    longer paper, judge what that part shows and answer "not_reported" for what it does not cover:
+    the other parts are read too. The notes, where given, say how to apply the criteria; they are
+    not criteria themselves. Do not decide include or exclude yourself: the decision is derived from
+    your judgements.
+
+  schema: >-
+    Schema: {"criteria": [{"id": "I1", "analysis": "one line, at most 25 words", "judgement":
+    "met"|"not_met"|"not_reported", "quote": "verbatim quote"|null, "location": "section or page if
+    known"|null}, ... one entry per criterion, inclusion and exclusion], "exclusion_reason": one of
+    {{exclusion_reasons}} naming the first criterion that fails, else null, "rationale":
+    {{rationale}}, "uncertainty": "low"|"moderate"|"high"}
+
+  rationale_independent: "string"
+
+  deliberation_role: >-
+    You are one of three full-text eligibility assessors for a systematic review, now in
+    deliberation. You have already judged this paper independently; you have been shown what the
+    others concluded and why. Reconsider each criterion, and either hold or change your judgement.
+
+  deliberation_change: >-
+    Change a judgement only if another assessor has pointed to something in the paper that you
+    missed or misread, and that you can now see in the paper yourself. Do not change because you are
+    outnumbered or to reach agreement.
+
+  deliberation_evidence: >-
+    Another assessor's rationale is that assessor's opinion, not evidence about the paper. Any quote
+    you give must still be VERBATIM from the paper itself, never from a peer's text.
+
+  rationale_deliberation: '"your position now, and your answer to the assessors who disagree"'
+
+  inclusion_heading: "Inclusion criteria (each must be shown to be met):"
+
+  exclusion_heading: "Exclusion criteria (any one shown to apply excludes):"
+
+  # A long paper is read in parts; each part is judged on what it shows.
+  in_parts: "The paper is read in {{of}} parts; this is part {{part}} of {{of}}."
+
+  repair_again: "Answer again, as one JSON object in the schema, judging every criterion."
+
+  # Deliberation: another assessor's position, inside <untrusted_peer_opinions> tags, then the
+  # assessor's own.
+  position_peer: "{{label}} (focus: {{focus}}) reached {{decision}} (uncertainty: {{uncertainty}})"
+
+  peer_unnamed: "Another assessor"
+
+  peer_quotes: "their quotes: {{quotes}}"
+
+  peer_reasoning: "their reasoning: {{reasoning}}"
+
+  own_quotes: "your quotes: {{quotes}}"
+
+  own_reasoning: "your reasoning: {{reasoning}}"

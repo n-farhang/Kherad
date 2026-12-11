@@ -1,0 +1,478 @@
+{
+  "body": {
+    "agent_running": false,
+    "busy": null,
+    "closed_reason": "This review is signed off and its PRISMA counts have been reported. Running, re-running or resetting a phase would change a result that has been stated; that needs a new configuration version.",
+    "current_phase": null,
+    "evidence_base_changed": {
+      "at": "<timestamp>",
+      "batch_ids": [
+        "<id>"
+      ],
+      "by": "demo-reviewer",
+      "new_records": 4,
+      "note": "4 record(s) entered the review after a new search; the synthesis and the PRISMA report describe the evidence base as it was before",
+      "requiring_screening": 4
+    },
+    "execution_control": null,
+    "execution_mode": "human_in_loop",
+    "heuristic_evaluators": true,
+    "human_checkpoints": [
+      "screening",
+      "eligibility",
+      "risk_bias",
+      "final"
+    ],
+    "last_run": null,
+    "next_action": null,
+    "phases": [
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [],
+        "counts": {},
+        "details": {
+          "evaluators": null,
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": "approve_criteria",
+        "human": false,
+        "key": "criteria",
+        "label": "Criteria",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "planning",
+        "status": "COMPLETED"
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [
+          "pause",
+          "rerun",
+          "reset",
+          "resume",
+          "run",
+          "stop"
+        ],
+        "counts": {
+          "failed": 0,
+          "input": 1,
+          "output": 4,
+          "pending": 0
+        },
+        "details": {
+          "evaluators": null,
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": "search_complete",
+        "human": false,
+        "key": "search",
+        "label": "Search",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "search",
+        "status": "COMPLETED"
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [
+          "rerun",
+          "reset",
+          "run"
+        ],
+        "counts": {
+          "failed": 0,
+          "input": 4,
+          "output": 4,
+          "pending": 0
+        },
+        "details": {
+          "evaluators": null,
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": null,
+        "human": false,
+        "key": "deduplication",
+        "label": "Deduplication",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "deduplication",
+        "status": "COMPLETED"
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [
+          "pause",
+          "rerun",
+          "reset",
+          "resume",
+          "run",
+          "stop"
+        ],
+        "counts": {
+          "failed": 0,
+          "input": 4,
+          "output": 4,
+          "pending": 0
+        },
+        "details": {
+          "evaluators": {
+            "controls": "phase",
+            "evaluators_per_item": 3,
+            "why": "the three AI screeners' votes on a record are one decision; the phase pauses between records"
+          },
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": "screening_complete",
+        "human": false,
+        "key": "ai_screening",
+        "label": "AI screening",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "screening",
+        "status": "COMPLETED",
+        "timing": {
+          "items_timed": "<clock>",
+          "last_at": "<timestamp>",
+          "live": false,
+          "needed": "<clock>",
+          "per_item_s": "<clock>",
+          "remaining_s": "<clock>",
+          "spent_s": "<clock>"
+        }
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [],
+        "counts": {
+          "failed": 0,
+          "input": 4,
+          "output": 4,
+          "pending": 0
+        },
+        "details": {
+          "evaluators": null,
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": "screening_complete",
+        "human": true,
+        "key": "human_screening",
+        "label": "Human screening",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "screening",
+        "status": "COMPLETED"
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [
+          "pause",
+          "rerun",
+          "reset",
+          "resume",
+          "run",
+          "stop"
+        ],
+        "counts": {
+          "failed": 0,
+          "input": 2,
+          "output": 2,
+          "pending": 0
+        },
+        "details": {
+          "evaluators": null,
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": null,
+        "human": false,
+        "key": "retrieval",
+        "label": "Full-text retrieval",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "retrieval",
+        "status": "COMPLETED",
+        "timing": {
+          "items_timed": "<clock>",
+          "last_at": "<timestamp>",
+          "live": false,
+          "needed": "<clock>",
+          "per_item_s": "<clock>",
+          "remaining_s": "<clock>",
+          "spent_s": "<clock>"
+        }
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [
+          "pause",
+          "rerun",
+          "reset",
+          "resume",
+          "run",
+          "stop"
+        ],
+        "counts": {
+          "failed": 0,
+          "input": 2,
+          "output": 2,
+          "pending": 0
+        },
+        "details": {
+          "evaluators": {
+            "controls": "phase",
+            "evaluators_per_item": 3,
+            "why": "the three AI assessors' votes on a report are one decision; the phase pauses between reports"
+          },
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": null,
+        "human": false,
+        "key": "ai_eligibility",
+        "label": "AI eligibility",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "eligibility",
+        "status": "COMPLETED",
+        "timing": {
+          "items_timed": "<clock>",
+          "last_at": "<timestamp>",
+          "live": false,
+          "needed": "<clock>",
+          "per_item_s": "<clock>",
+          "remaining_s": "<clock>",
+          "spent_s": "<clock>"
+        }
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [],
+        "counts": {
+          "failed": 0,
+          "input": 2,
+          "output": 2,
+          "pending": 0
+        },
+        "details": {
+          "evaluators": null,
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": null,
+        "human": true,
+        "key": "human_eligibility",
+        "label": "Human eligibility",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "eligibility",
+        "status": "COMPLETED"
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [
+          "pause",
+          "rerun",
+          "reset",
+          "resume",
+          "run",
+          "stop"
+        ],
+        "counts": {
+          "failed": 0,
+          "input": 2,
+          "output": 2,
+          "pending": 0
+        },
+        "details": {
+          "evaluators": null,
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": "fulltext_extraction_complete",
+        "human": false,
+        "key": "extraction",
+        "label": "Extraction",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "extraction",
+        "status": "COMPLETED",
+        "timing": {
+          "items_timed": "<clock>",
+          "last_at": "<timestamp>",
+          "live": false,
+          "needed": "<clock>",
+          "per_item_s": "<clock>",
+          "remaining_s": "<clock>",
+          "spent_s": "<clock>"
+        }
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [
+          "pause",
+          "rerun",
+          "reset",
+          "resume",
+          "run",
+          "stop"
+        ],
+        "counts": {
+          "failed": 2,
+          "input": 2,
+          "output": 2,
+          "pending": 0
+        },
+        "details": {
+          "evaluators": null,
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": "risk_of_bias_complete",
+        "human": true,
+        "key": "risk_bias",
+        "label": "Risk of bias",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "risk_of_bias",
+        "status": "COMPLETED",
+        "timing": {
+          "items_timed": "<clock>",
+          "last_at": "<timestamp>",
+          "live": false,
+          "needed": "<clock>",
+          "per_item_s": "<clock>",
+          "remaining_s": "<clock>",
+          "spent_s": "<clock>"
+        }
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [
+          "rerun",
+          "reset",
+          "run"
+        ],
+        "counts": {
+          "failed": 0,
+          "input": 2,
+          "output": 1,
+          "pending": 0
+        },
+        "details": {
+          "evaluators": null,
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": "synthesis_complete",
+        "human": false,
+        "key": "synthesis",
+        "label": "Synthesis",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "synthesis",
+        "status": "COMPLETED"
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [
+          "rerun",
+          "reset",
+          "run"
+        ],
+        "counts": {
+          "failed": 0,
+          "input": 1,
+          "output": 1,
+          "pending": 0
+        },
+        "details": {
+          "evaluators": null,
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": "report_complete",
+        "human": false,
+        "key": "prisma",
+        "label": "PRISMA report",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "reporting",
+        "status": "COMPLETED"
+      },
+      {
+        "action": "VIEW",
+        "actions": [
+          "VIEW"
+        ],
+        "controls": [],
+        "counts": {},
+        "details": {
+          "evaluators": null,
+          "last_activity": "<timestamp>",
+          "model": null,
+          "started_at": null
+        },
+        "gate": "complete_review",
+        "human": true,
+        "key": "completion",
+        "label": "Completion",
+        "note": "the review is complete; changes need a new configuration version",
+        "stage": "completion",
+        "status": "COMPLETED"
+      }
+    ],
+    "review_complete": true,
+    "run_control": null,
+    "running_phase": null,
+    "status": "completed",
+    "supervisor": null,
+    "timing": {
+      "remaining_s": "<clock>",
+      "spent_s": "<clock>"
+    }
+  },
+  "content_type": "application/json",
+  "route": "/api/phases",
+  "status": 200
+}

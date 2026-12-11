@@ -1,0 +1,35 @@
+{
+  "body": {
+    "candidates": [],
+    "reports_included": 2,
+    "resolutions": {
+      "distinct": "these reports describe different studies",
+      "same_study": "these reports describe one study"
+    },
+    "studies": [
+      {
+        "reports": [
+          "10.1000/demo.1"
+        ],
+        "study_id": "10.1000/demo.1",
+        "titles": [
+          "Machine learning prediction of 30-day hospital readmission in adults"
+        ]
+      },
+      {
+        "reports": [
+          "10.1000/demo.2"
+        ],
+        "study_id": "10.1000/demo.2",
+        "titles": [
+          "Deep learning for readmission risk after heart failure hospitalisation"
+        ]
+      }
+    ],
+    "studies_included": 2,
+    "unresolved": []
+  },
+  "content_type": "application/json",
+  "route": "/api/study-links",
+  "status": 200
+}

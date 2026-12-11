@@ -1,0 +1,30 @@
+# What the image needs is pyproject.toml, README.md (pyproject names it),
+# src/, ui/, examples/ and docker/. Everything else is either a local
+# environment, local state, or a document the container never reads.
+.git
+.githooks
+.gitignore
+.venv*
+__pycache__
+**/__pycache__
+*.pyc
+.mypy_cache
+.ruff_cache
+.vscode
+data
+logs
+backups
+.env
+.env.*
+.workspace-token
+my_review.json
+tests
+docs
+assets
+scripts
+*.md
+!README.md
+TODO.md
+Dockerfile
+compose.yaml
+compose.host.yaml

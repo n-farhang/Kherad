@@ -1,0 +1,4 @@
+# The sdist carries the UI so a wheel built from it can package it (setup.py).
+graft ui
+# The disclaimer travels with the source, beside the LICENSE it qualifies.
+include DISCLAIMER.md

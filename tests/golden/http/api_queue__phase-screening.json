@@ -1,0 +1,812 @@
+{
+  "body": {
+    "actions": [],
+    "active_stage": null,
+    "active_stage_label": null,
+    "all_items": [
+      {
+        "decided_by": "human",
+        "decision_of_record": {
+          "approved": true,
+          "decision": "include",
+          "evidence_reference": null,
+          "free_text_reason": null,
+          "gate_id": "<uuid>",
+          "note": "demo reviewer decision",
+          "reviewer": "demo-reviewer",
+          "standardized_reason": null,
+          "workflow_version": 1
+        },
+        "independence": "replicated_single_evaluator",
+        "priority": 2.0,
+        "record": {
+          "abstract": "We trained gradient boosting models on electronic health records of 41,000 adult patients to predict 30-day readmission. The model achieved an AUROC of 0.81 in external validation.",
+          "authors": [
+            "Alvarez M",
+            "Chen L"
+          ],
+          "doi": "10.1000/demo.1",
+          "identifiers": {},
+          "journal": "J Med Inform",
+          "pmid": "1001",
+          "publication_date": "2023-04-01",
+          "source": "pubmed",
+          "title": "Machine learning prediction of 30-day hospital readmission in adults",
+          "url": null
+        },
+        "record_id": "10.1000/demo.1",
+        "review": {
+          "agent_decision_a": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population",
+              "outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "evidence_span": "We trained gradient boosting models on electronic health records of 41,000 adult patients to predict 30-day readmission.",
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "abstract describes the target population and outcome",
+            "record_key": "10.1000/demo.1",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "low",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "agent_decision_b": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population",
+              "outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "evidence_span": "We trained gradient boosting models on electronic health records of 41,000 adult patients to predict 30-day readmission.",
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "abstract describes the target population and outcome",
+            "record_key": "10.1000/demo.1",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "low",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "agent_decision_c": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population",
+              "outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "evidence_span": "We trained gradient boosting models on electronic health records of 41,000 adult patients to predict 30-day readmission.",
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "abstract describes the target population and outcome",
+            "record_key": "10.1000/demo.1",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "low",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "automated_consensus": {
+            "agreement": "3/3 agreement",
+            "dissenting_votes": [],
+            "independent": false,
+            "note": "One model made all three assessments (three viewpoints from one model); agreement is not independent evidence.",
+            "recommendation": "include",
+            "unanimous": true,
+            "votes": {
+              "exclude": 0,
+              "include": 3,
+              "uncertain": 0
+            }
+          },
+          "criteria_snapshot": {
+            "core": [],
+            "exclusion": [
+              "Animal or synthetic-only data",
+              "No readmission outcome",
+              "Protocol or abstract without results"
+            ],
+            "fulltext_only": [],
+            "inclusion": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ]
+          },
+          "evaluator_independence": "replicated_single_evaluator",
+          "human_final_decision": {
+            "approved": true,
+            "decision": "include",
+            "evidence_reference": null,
+            "free_text_reason": null,
+            "gate_id": "<uuid>",
+            "note": "demo reviewer decision",
+            "reviewer": "demo-reviewer",
+            "standardized_reason": null,
+            "workflow_version": 1
+          },
+          "record_key": "10.1000/demo.1",
+          "record_snapshot": {
+            "abstract": "We trained gradient boosting models on electronic health records of 41,000 adult patients to predict 30-day readmission. The model achieved an AUROC of 0.81 in external validation.",
+            "authors": [
+              "Alvarez M",
+              "Chen L"
+            ],
+            "doi": "10.1000/demo.1",
+            "identifiers": {},
+            "journal": "J Med Inform",
+            "pmid": "1001",
+            "publication_date": "2023-04-01",
+            "record_key": "10.1000/demo.1",
+            "source": "pubmed",
+            "title": "Machine learning prediction of 30-day hospital readmission in adults",
+            "url": null
+          },
+          "title_only": false
+        },
+        "status": "completed"
+      },
+      {
+        "decided_by": "human",
+        "decision_of_record": {
+          "approved": true,
+          "decision": "include",
+          "evidence_reference": null,
+          "free_text_reason": null,
+          "gate_id": "<uuid>",
+          "note": "demo reviewer decision",
+          "reviewer": "demo-reviewer",
+          "standardized_reason": null,
+          "workflow_version": 1
+        },
+        "independence": "replicated_single_evaluator",
+        "priority": 2.0,
+        "record": {
+          "abstract": "A recurrent neural network predicted readmission among 9,800 adults with heart failure; discrimination was moderate (AUROC 0.74) and calibration was not reported.",
+          "authors": [
+            "Okafor B"
+          ],
+          "doi": "10.1000/demo.2",
+          "identifiers": {},
+          "journal": "Cardiol Digital",
+          "pmid": "1002",
+          "publication_date": "2022-11-15",
+          "source": "pubmed",
+          "title": "Deep learning for readmission risk after heart failure hospitalisation",
+          "url": null
+        },
+        "record_id": "10.1000/demo.2",
+        "review": {
+          "agent_decision_a": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population",
+              "outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "evidence_span": "A recurrent neural network predicted readmission among 9,800 adults with heart failure; discrimination was moderate (AUR",
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "abstract describes the target population and outcome",
+            "record_key": "10.1000/demo.2",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "low",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "agent_decision_b": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population",
+              "outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "evidence_span": "A recurrent neural network predicted readmission among 9,800 adults with heart failure; discrimination was moderate (AUR",
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "abstract describes the target population and outcome",
+            "record_key": "10.1000/demo.2",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "low",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "agent_decision_c": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population",
+              "outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "evidence_span": "A recurrent neural network predicted readmission among 9,800 adults with heart failure; discrimination was moderate (AUR",
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "abstract describes the target population and outcome",
+            "record_key": "10.1000/demo.2",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "low",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "automated_consensus": {
+            "agreement": "3/3 agreement",
+            "dissenting_votes": [],
+            "independent": false,
+            "note": "One model made all three assessments (three viewpoints from one model); agreement is not independent evidence.",
+            "recommendation": "include",
+            "unanimous": true,
+            "votes": {
+              "exclude": 0,
+              "include": 3,
+              "uncertain": 0
+            }
+          },
+          "criteria_snapshot": {
+            "core": [],
+            "exclusion": [
+              "Animal or synthetic-only data",
+              "No readmission outcome",
+              "Protocol or abstract without results"
+            ],
+            "fulltext_only": [],
+            "inclusion": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ]
+          },
+          "evaluator_independence": "replicated_single_evaluator",
+          "human_final_decision": {
+            "approved": true,
+            "decision": "include",
+            "evidence_reference": null,
+            "free_text_reason": null,
+            "gate_id": "<uuid>",
+            "note": "demo reviewer decision",
+            "reviewer": "demo-reviewer",
+            "standardized_reason": null,
+            "workflow_version": 1
+          },
+          "record_key": "10.1000/demo.2",
+          "record_snapshot": {
+            "abstract": "A recurrent neural network predicted readmission among 9,800 adults with heart failure; discrimination was moderate (AUROC 0.74) and calibration was not reported.",
+            "authors": [
+              "Okafor B"
+            ],
+            "doi": "10.1000/demo.2",
+            "identifiers": {},
+            "journal": "Cardiol Digital",
+            "pmid": "1002",
+            "publication_date": "2022-11-15",
+            "record_key": "10.1000/demo.2",
+            "source": "pubmed",
+            "title": "Deep learning for readmission risk after heart failure hospitalisation",
+            "url": null
+          },
+          "title_only": false
+        },
+        "status": "completed"
+      },
+      {
+        "decided_by": "human",
+        "decision_of_record": {
+          "approved": true,
+          "decision": "exclude",
+          "evidence_reference": null,
+          "free_text_reason": null,
+          "gate_id": "<uuid>",
+          "note": "demo reviewer decision",
+          "reviewer": "demo-reviewer",
+          "standardized_reason": "wrong_population",
+          "workflow_version": 1
+        },
+        "independence": "replicated_single_evaluator",
+        "priority": -2.0,
+        "record": {
+          "abstract": "An animal model of sepsis was used to study recovery trajectories in mice.",
+          "authors": [
+            "Singh R"
+          ],
+          "doi": "10.1000/demo.3",
+          "identifiers": {},
+          "journal": "Lab Anim Sci",
+          "pmid": null,
+          "publication_date": "2021-06-01",
+          "source": "openalex",
+          "title": "Readmission prediction in a murine sepsis model",
+          "url": null
+        },
+        "record_id": "10.1000/demo.3",
+        "review": {
+          "agent_decision_a": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "exclude",
+            "evidence_span": "animal model",
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "population is not human",
+            "record_key": "10.1000/demo.3",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "low",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "agent_decision_b": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "exclude",
+            "evidence_span": "animal model",
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "population is not human",
+            "record_key": "10.1000/demo.3",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "low",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "agent_decision_c": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "exclude",
+            "evidence_span": "animal model",
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "population is not human",
+            "record_key": "10.1000/demo.3",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "low",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "automated_consensus": {
+            "agreement": "3/3 agreement",
+            "dissenting_votes": [],
+            "independent": false,
+            "note": "One model made all three assessments (three viewpoints from one model); agreement is not independent evidence.",
+            "recommendation": "exclude",
+            "unanimous": true,
+            "votes": {
+              "exclude": 3,
+              "include": 0,
+              "uncertain": 0
+            }
+          },
+          "criteria_snapshot": {
+            "core": [],
+            "exclusion": [
+              "Animal or synthetic-only data",
+              "No readmission outcome",
+              "Protocol or abstract without results"
+            ],
+            "fulltext_only": [],
+            "inclusion": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ]
+          },
+          "evaluator_independence": "replicated_single_evaluator",
+          "human_final_decision": {
+            "approved": true,
+            "decision": "exclude",
+            "evidence_reference": null,
+            "free_text_reason": null,
+            "gate_id": "<uuid>",
+            "note": "demo reviewer decision",
+            "reviewer": "demo-reviewer",
+            "standardized_reason": "wrong_population",
+            "workflow_version": 1
+          },
+          "record_key": "10.1000/demo.3",
+          "record_snapshot": {
+            "abstract": "An animal model of sepsis was used to study recovery trajectories in mice.",
+            "authors": [
+              "Singh R"
+            ],
+            "doi": "10.1000/demo.3",
+            "identifiers": {},
+            "journal": "Lab Anim Sci",
+            "pmid": null,
+            "publication_date": "2021-06-01",
+            "record_key": "10.1000/demo.3",
+            "source": "openalex",
+            "title": "Readmission prediction in a murine sepsis model",
+            "url": null
+          },
+          "title_only": false
+        },
+        "status": "completed"
+      },
+      {
+        "decided_by": "human",
+        "decision_of_record": {
+          "approved": true,
+          "decision": "exclude",
+          "evidence_reference": null,
+          "free_text_reason": null,
+          "gate_id": "<uuid>",
+          "note": "demo reviewer decision",
+          "reviewer": "demo-reviewer",
+          "standardized_reason": "wrong_publication_type",
+          "workflow_version": 1
+        },
+        "independence": "replicated_single_evaluator",
+        "priority": 0.0,
+        "record": {
+          "abstract": null,
+          "authors": [
+            "Dube K"
+          ],
+          "doi": "10.1000/demo.4",
+          "identifiers": {},
+          "journal": "BMJ Open",
+          "pmid": null,
+          "publication_date": "2024-01-10",
+          "source": "crossref",
+          "title": "Protocol: AI-based readmission risk tools in primary care",
+          "url": null
+        },
+        "record_id": "10.1000/demo.4",
+        "review": {
+          "agent_decision_a": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population",
+              "outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "uncertain",
+            "evidence_span": null,
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "abstract is missing",
+            "record_key": "10.1000/demo.4",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "insufficient evidence",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "agent_decision_b": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population",
+              "outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "uncertain",
+            "evidence_span": null,
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "abstract is missing",
+            "record_key": "10.1000/demo.4",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "insufficient evidence",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "agent_decision_c": {
+            "absence_exclusion": false,
+            "absent": null,
+            "agent": "screening_agent",
+            "criteria_evaluated": [
+              "population",
+              "outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "uncertain",
+            "evidence_span": null,
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "human_decision": null,
+            "model_version": "mock-v1",
+            "not_established": null,
+            "provenance_references": [],
+            "rationale": "abstract is missing",
+            "record_key": "10.1000/demo.4",
+            "timestamp": "<timestamp>",
+            "title_only": false,
+            "uncertainty": "insufficient evidence",
+            "usage": null,
+            "verification": {
+              "reason": "evidence span is grounded in the immutable record",
+              "requires_human": false,
+              "valid": true
+            }
+          },
+          "automated_consensus": {
+            "agreement": "3/3 agreement",
+            "dissenting_votes": [],
+            "independent": false,
+            "note": "One model made all three assessments (three viewpoints from one model); agreement is not independent evidence.",
+            "recommendation": "uncertain",
+            "unanimous": true,
+            "votes": {
+              "exclude": 0,
+              "include": 0,
+              "uncertain": 3
+            }
+          },
+          "criteria_snapshot": {
+            "core": [],
+            "exclusion": [
+              "Animal or synthetic-only data",
+              "No readmission outcome",
+              "Protocol or abstract without results"
+            ],
+            "fulltext_only": [],
+            "inclusion": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ]
+          },
+          "evaluator_independence": "replicated_single_evaluator",
+          "human_final_decision": {
+            "approved": true,
+            "decision": "exclude",
+            "evidence_reference": null,
+            "free_text_reason": null,
+            "gate_id": "<uuid>",
+            "note": "demo reviewer decision",
+            "reviewer": "demo-reviewer",
+            "standardized_reason": "wrong_publication_type",
+            "workflow_version": 1
+          },
+          "record_key": "10.1000/demo.4",
+          "record_snapshot": {
+            "abstract": null,
+            "authors": [
+              "Dube K"
+            ],
+            "doi": "10.1000/demo.4",
+            "identifiers": {},
+            "journal": "BMJ Open",
+            "pmid": null,
+            "publication_date": "2024-01-10",
+            "record_key": "10.1000/demo.4",
+            "source": "crossref",
+            "title": "Protocol: AI-based readmission risk tools in primary care",
+            "url": null
+          },
+          "title_only": false
+        },
+        "status": "completed"
+      }
+    ],
+    "conflicts": [],
+    "counts": {
+      "completed": 4,
+      "pending": 0
+    },
+    "criteria": {
+      "exclusion": [
+        "Animal or synthetic-only data",
+        "No readmission outcome",
+        "Protocol or abstract without results"
+      ],
+      "inclusion": [
+        "Human adult participants",
+        "Machine-learning prediction model",
+        "Reports a readmission outcome"
+      ]
+    },
+    "dashboard": {
+      "eligibility": {
+        "pending": 0,
+        "total": 2
+      },
+      "extraction": {
+        "pending": 0,
+        "total": 2
+      },
+      "risk_of_bias": {
+        "pending": 0,
+        "total": 2
+      },
+      "screening": {
+        "pending": 0,
+        "total": 4
+      },
+      "synthesis": {
+        "status": "complete"
+      }
+    },
+    "decision_counts": {
+      "awaiting": 0,
+      "exclude": 2,
+      "include": 2,
+      "not_retrieved": 0
+    },
+    "exclusion_reasons": [
+      "wrong_population",
+      "wrong_intervention",
+      "wrong_outcome",
+      "wrong_study_design",
+      "wrong_data_source",
+      "wrong_publication_type",
+      "insufficient_information",
+      "full_text_unavailable",
+      "duplicate",
+      "other"
+    ],
+    "items": [],
+    "multi_reviewer": false,
+    "pending_for_you": [],
+    "pending_gate": null,
+    "phase": "screening",
+    "phase_label": "Title / abstract screening",
+    "review_id": "demo-readmission-review",
+    "reviewer": "demo-reviewer",
+    "reviewers": [
+      "demo-reviewer"
+    ],
+    "status": "completed",
+    "workflow_version": 1
+  },
+  "content_type": "application/json",
+  "route": "/api/queue?phase=screening",
+  "status": 200
+}

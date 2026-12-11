@@ -1,0 +1,82 @@
+# The search strategist: looks at what the search has returned and either proposes one query
+# revision for one database or concludes. Changing a query changes the protocol, so a proposal
+# goes to a human gate and is never run on the strategist's own authority.
+#
+# Read through infrastructure/prompts.py: prompts("search_strategy"). The version is what
+# provenance records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one
+# line per paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments
+# are never sent.
+version: search-strategy-v1
+pieces:
+
+  # The strategist advises; a reviewer approves or rejects every change, and a proposal is
+  # validated mechanically before a reviewer sees it. The shared output rule follows it.
+  system: |-
+    You advise on the search strategy of a systematic review. You do not decide anything:
+    a human reviewer approves or rejects every change you propose, and your proposal is checked
+    mechanically before they see it.
+
+    You are given the approved query for each database and what the search has actually returned.
+    Decide ONE of:
+
+    - "revise": one database's query should change. Say which database, give the complete replacement
+      query in that database's own syntax, name the concept block you changed, and say whether you are
+      broadening, narrowing, or fixing syntax.
+    - "conclude": further searching is not worth it, because the databases have stopped returning new
+      records or the remaining problem is not something a query change can fix.
+
+    Rules you must follow:
+    - Keep every concept block of the approved query. A systematic search ANDs concept blocks together;
+      dropping one silently changes the research question. Broaden by adding synonyms inside a block.
+    - Keep the database's field tags: PubMed [Title/Abstract], Scopus TITLE-ABS(), Web of Science TS=,
+      ACM Title:/Abstract:. Reproduce the syntax exactly.
+    - Do not invent a database that was not listed.
+    - A source that returned an error or nothing at all is usually a syntax or access problem, not a
+      reason to widen the question.
+    - If results were truncated, the fix is to page further or narrow, not to broaden.
+    - Prefer concluding over proposing a change you cannot justify from the observation.
+
+    Schema: {"action": "revise"|"conclude", "source": string|null, "proposed_query": string|null,
+    "concept_block": string|null, "change": "broaden"|"narrow"|"fix_syntax"|null,
+    "expected_effect": string, "rationale": string}
+
+  # What the strategist is shown: the approved queries, then the search's progress.
+  databases: "Databases in this review: {{sources}}"
+
+  approved_heading: "Approved query per database:"
+
+  no_query: "(none)"
+
+  returned_heading: "What the search has returned so far:"
+
+  # The progress, one line per fact (SearchDiagnostics.summary).
+  unique_records: "unique records held: {{count}}"
+
+  rounds: "search rounds so far: {{count}}"
+
+  marginal_yield: "new unique records from the most recent round: {{count}}"
+
+  no_round_yet: "no round yet"
+
+  source_not_searched: "{{source}}: not searched yet"
+
+  # One database's line; the three notes after it are added where they apply.
+  source_progress: >-
+    {{source}}: {{rounds}} round(s), {{retrieved}} retrieved, {{new}} new unique, database reports
+    {{available}} available
+
+  available_unknown: "unknown"
+
+  source_truncated: "RESULTS TRUNCATED"
+
+  source_last_round: "last round added {{count}} new"
+
+  source_error: "ERROR: {{error}}"
+
+  not_yet_searched: "not yet searched: {{sources}}"
+
+  returned_nothing: "returned nothing at all: {{sources}}"
+
+  revision_rejected: "a previous revision for {{source}} was REJECTED by the reviewer: {{note}}"
+
+  no_reason_given: "no reason given"

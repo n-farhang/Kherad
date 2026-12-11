@@ -1,0 +1,1139 @@
+{
+  "body": {
+    "duplicate_candidates": [],
+    "eligibility": {
+      "agent_decision_a": {
+        "agent": "fulltext_eligibility_agent",
+        "criteria_evaluated": [
+          "Human adult participants",
+          "Machine-learning prediction model",
+          "Reports a readmission outcome"
+        ],
+        "criterion_judgements": null,
+        "deciding_criterion": null,
+        "decision": "include",
+        "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+        "evidence": [
+          {
+            "criterion": "eligibility",
+            "location": "document start",
+            "span": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData",
+            "units": null,
+            "value": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData"
+          }
+        ],
+        "exclusion_reason": null,
+        "focus": "",
+        "free_text_reason": null,
+        "model_version": "fulltext-v1",
+        "not_established": null,
+        "rationale": "Eligibility evidence is present in the full text.",
+        "report_id": "10.1000/demo.1",
+        "uncertainty": "low",
+        "verification": {
+          "grounded": 1,
+          "normalised_criteria": [],
+          "reason": "all evidence spans occur in the document",
+          "total": 1,
+          "ungrounded_criteria": [],
+          "valid": true
+        }
+      },
+      "agent_decision_b": {
+        "agent": "fulltext_eligibility_agent",
+        "criteria_evaluated": [
+          "Human adult participants",
+          "Machine-learning prediction model",
+          "Reports a readmission outcome"
+        ],
+        "criterion_judgements": null,
+        "deciding_criterion": null,
+        "decision": "include",
+        "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+        "evidence": [
+          {
+            "criterion": "eligibility",
+            "location": "document start",
+            "span": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData",
+            "units": null,
+            "value": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData"
+          }
+        ],
+        "exclusion_reason": null,
+        "focus": "",
+        "free_text_reason": null,
+        "model_version": "fulltext-v1",
+        "not_established": null,
+        "rationale": "Eligibility evidence is present in the full text.",
+        "report_id": "10.1000/demo.1",
+        "uncertainty": "low",
+        "verification": {
+          "grounded": 1,
+          "normalised_criteria": [],
+          "reason": "all evidence spans occur in the document",
+          "total": 1,
+          "ungrounded_criteria": [],
+          "valid": true
+        }
+      },
+      "agent_decision_c": {
+        "agent": "fulltext_eligibility_agent",
+        "criteria_evaluated": [
+          "Human adult participants",
+          "Machine-learning prediction model",
+          "Reports a readmission outcome"
+        ],
+        "criterion_judgements": null,
+        "deciding_criterion": null,
+        "decision": "include",
+        "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+        "evidence": [
+          {
+            "criterion": "eligibility",
+            "location": "document start",
+            "span": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData",
+            "units": null,
+            "value": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData"
+          }
+        ],
+        "exclusion_reason": null,
+        "focus": "",
+        "free_text_reason": null,
+        "model_version": "fulltext-v1",
+        "not_established": null,
+        "rationale": "Eligibility evidence is present in the full text.",
+        "report_id": "10.1000/demo.1",
+        "uncertainty": "low",
+        "verification": {
+          "grounded": 1,
+          "normalised_criteria": [],
+          "reason": "all evidence spans occur in the document",
+          "total": 1,
+          "ungrounded_criteria": [],
+          "valid": true
+        }
+      },
+      "automated_consensus": {
+        "agreement": "3/3 agreement",
+        "dissenting_votes": [],
+        "independent": false,
+        "note": "One model made all three assessments (three viewpoints from one model); agreement is not independent evidence.",
+        "recommendation": "include",
+        "unanimous": true,
+        "votes": {
+          "exclude": 0,
+          "include": 3,
+          "uncertain": 0
+        }
+      },
+      "criteria_snapshot": {
+        "exclusion": [
+          "Animal or synthetic-only data",
+          "No readmission outcome",
+          "Protocol or abstract without results"
+        ],
+        "inclusion": [
+          "Human adult participants",
+          "Machine-learning prediction model",
+          "Reports a readmission outcome"
+        ]
+      },
+      "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+      "document_identity": null,
+      "evaluator_independence": "replicated_single_evaluator",
+      "full_text_available": true,
+      "human_final_decision": {
+        "approved": true,
+        "decision": "include",
+        "evidence_reference": null,
+        "free_text_reason": null,
+        "gate_id": "<uuid>",
+        "note": "eligible on full text",
+        "reviewer": "demo-reviewer",
+        "standardized_reason": null,
+        "workflow_version": 1
+      },
+      "protocol_presented": {
+        "exclusion": [
+          "Animal or synthetic-only data",
+          "No readmission outcome",
+          "Protocol or abstract without results"
+        ],
+        "glossary": [],
+        "inclusion": [
+          "Human adult participants",
+          "Machine-learning prediction model",
+          "Reports a readmission outcome"
+        ],
+        "notes": [],
+        "prompt_overrides": {},
+        "research_question": "Among adults, how accurate are machine-learning models for predicting hospital readmission?"
+      },
+      "report_id": "10.1000/demo.1",
+      "text_coverage": {
+        "chars_read": 408,
+        "chars_total": 408,
+        "complete": true,
+        "left_out": [],
+        "parts": 1
+      }
+    },
+    "events": [
+      {
+        "action": "screen_title_abstract",
+        "agent": "production_review_orchestrator",
+        "confidence": 0.5,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "agent",
+        "model_version": "heuristic-placeholder (no LLM credentials configured)",
+        "parent_event": "<id>",
+        "prompt_version": "heuristic",
+        "sequence": 11,
+        "stage": "screening",
+        "status_after": null,
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": "title_abstract_screening",
+        "uncertainty": "3/3 agreement"
+      },
+      {
+        "action": "human_review_requested",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "checkpoint",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 15,
+        "stage": "screening",
+        "status_after": "awaiting_human_screening",
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "evidence_human_review",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": "include",
+          "free_text_reason": null,
+          "note": "demo reviewer decision",
+          "standardized_reason": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "demo reviewer decision",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 16,
+        "stage": null,
+        "status_after": null,
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "human_decision_applied",
+        "agent": "human",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": "include"
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "demo reviewer decision",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 17,
+        "stage": "screening",
+        "status_after": "running",
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "retrieve_full_text",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "agent",
+        "model_version": "heuristic-placeholder (no LLM credentials configured)",
+        "parent_event": "<id>",
+        "prompt_version": "heuristic",
+        "sequence": 30,
+        "stage": "retrieval",
+        "status_after": null,
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": "fulltext_retriever",
+        "uncertainty": null
+      },
+      {
+        "action": "assess_fulltext_eligibility",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "agent",
+        "model_version": "heuristic-placeholder (no LLM credentials configured)",
+        "parent_event": "<id>",
+        "prompt_version": "heuristic",
+        "sequence": 32,
+        "stage": "eligibility",
+        "status_after": null,
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": "fulltext_eligibility",
+        "uncertainty": "3/3 agreement"
+      },
+      {
+        "action": "human_review_requested",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "checkpoint",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 33,
+        "stage": "eligibility",
+        "status_after": "awaiting_human_eligibility",
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "evidence_human_review",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": "include",
+          "free_text_reason": null,
+          "note": "eligible on full text",
+          "standardized_reason": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "eligible on full text",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 34,
+        "stage": null,
+        "status_after": null,
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "human_decision_applied",
+        "agent": "human",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": "include"
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "eligible on full text",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 35,
+        "stage": "eligibility",
+        "status_after": "running",
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "extract_evidence",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "agent",
+        "model_version": "heuristic-placeholder (no LLM credentials configured)",
+        "parent_event": "<id>",
+        "prompt_version": "heuristic",
+        "sequence": 36,
+        "stage": "extraction",
+        "status_after": null,
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": "structured_extraction",
+        "uncertainty": null
+      },
+      {
+        "action": "assess_risk_of_bias",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "agent",
+        "model_version": "heuristic-placeholder (no LLM credentials configured)",
+        "parent_event": "<id>",
+        "prompt_version": "heuristic",
+        "sequence": 46,
+        "stage": "risk_of_bias",
+        "status_after": null,
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": "risk_of_bias_assessment",
+        "uncertainty": "assessment contains uncertain domains"
+      },
+      {
+        "action": "human_review_requested",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "checkpoint",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 47,
+        "stage": "risk_of_bias",
+        "status_after": "awaiting_human_risk_bias",
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "risk_bias_human_review",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": "some_concerns",
+          "free_text_reason": null,
+          "note": "Adjudicated",
+          "standardized_reason": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "Adjudicated",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 48,
+        "stage": "risk_of_bias",
+        "status_after": null,
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "human_decision_applied",
+        "agent": "human",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": "some_concerns"
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "Adjudicated",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 49,
+        "stage": "risk_of_bias",
+        "status_after": "running",
+        "target_id": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      }
+    ],
+    "extraction": {
+      "agent": "extraction_agent",
+      "conflicts": [],
+      "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+      "extraction_form": "fields",
+      "fields": [
+        {
+          "confidence": 0.8,
+          "evidence_span": "Population: adults admitted to three tertiary hospitals",
+          "field": "Population",
+          "location": "text",
+          "normalized_value": null,
+          "units": null,
+          "value": "adults admitted to three tertiary hospitals",
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "confidence": 0.8,
+          "evidence_span": "Sample size: 41000",
+          "field": "Sample size",
+          "location": "text",
+          "normalized_value": null,
+          "units": null,
+          "value": 41000.0,
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "confidence": 0.8,
+          "evidence_span": "Model: gradient boosting",
+          "field": "Model",
+          "location": "text",
+          "normalized_value": null,
+          "units": null,
+          "value": "gradient boosting",
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "confidence": 0.8,
+          "evidence_span": "Outcome: 30-day unplanned readmission",
+          "field": "Outcome",
+          "location": "text",
+          "normalized_value": null,
+          "units": null,
+          "value": "30-day unplanned readmission",
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "confidence": 0.8,
+          "evidence_span": "AUROC: 0.81",
+          "field": "AUROC",
+          "location": "text",
+          "normalized_value": null,
+          "units": null,
+          "value": 0.81,
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "confidence": 0.8,
+          "evidence_span": "AUROC_se: 0.02",
+          "field": "AUROC_se",
+          "location": "text",
+          "normalized_value": null,
+          "units": null,
+          "value": 0.02,
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "confidence": 0.8,
+          "evidence_span": "Study design: prediction model",
+          "field": "Study design",
+          "location": "text",
+          "normalized_value": null,
+          "units": null,
+          "value": "prediction model",
+          "verification": {
+            "valid": true
+          }
+        }
+      ],
+      "model_version": "extraction-v1",
+      "report_id": "10.1000/demo.1",
+      "schema_snapshot": [
+        "Population",
+        "Sample size",
+        "Model",
+        "Outcome",
+        "AUROC",
+        "AUROC_se",
+        "Study design"
+      ],
+      "structured": null
+    },
+    "independence": {
+      "eligibility": "replicated_single_evaluator",
+      "screening": "replicated_single_evaluator"
+    },
+    "occurrences": [
+      {
+        "query": "((machine learning OR artificial intelligence) AND readmission) AND (2020/01/01[dp] : 2024/12/31[dp])",
+        "rank": 5,
+        "raw_identifier": null,
+        "record_key": "10.1000/demo.1",
+        "searched_at": "<timestamp>",
+        "source": "openalex"
+      },
+      {
+        "query": "((machine learning OR artificial intelligence) AND readmission) AND (2020/01/01[dp] : 2024/12/31[dp])",
+        "rank": 1,
+        "raw_identifier": null,
+        "record_key": "10.1000/demo.1",
+        "searched_at": "<timestamp>",
+        "source": "pubmed"
+      }
+    ],
+    "pipeline": {
+      "doi": "10.1000/demo.1",
+      "eligibility": {
+        "agreement": "3/3 agreement",
+        "ai_recommendation": "include",
+        "decided_by": "human",
+        "decision": "include",
+        "human_decision": "include",
+        "reason": null,
+        "reviewer": "demo-reviewer",
+        "status": "human_decided"
+      },
+      "extraction": {
+        "conflicts": 0,
+        "fields": 7,
+        "rows": 0
+      },
+      "has_abstract": true,
+      "pmid": "1001",
+      "record_id": "10.1000/demo.1",
+      "retrieval": {
+        "available": true,
+        "failure_reason": null,
+        "source": "supplied_artifact",
+        "verification": "accepted as supplied by the reviewer, but only 408 characters of text, shorter than a full text usually is",
+        "verified": false
+      },
+      "risk_of_bias": {
+        "adjudicated": true,
+        "auto_adjudicated": false,
+        "framework": "ai_prediction",
+        "uncertain_domains": 2
+      },
+      "screening": {
+        "agreement": "3/3 agreement",
+        "ai_recommendation": "include",
+        "decided_by": "human",
+        "decision": "include",
+        "human_decision": "include",
+        "reason": null,
+        "reviewer": "demo-reviewer",
+        "status": "human_decided"
+      },
+      "source": "pubmed",
+      "stage": "risk_of_bias",
+      "title": "Machine learning prediction of 30-day hospital readmission in adults",
+      "year": "2023"
+    },
+    "record": {
+      "abstract": "We trained gradient boosting models on electronic health records of 41,000 adult patients to predict 30-day readmission. The model achieved an AUROC of 0.81 in external validation.",
+      "authors": [
+        "Alvarez M",
+        "Chen L"
+      ],
+      "doi": "10.1000/demo.1",
+      "identifiers": {},
+      "journal": "J Med Inform",
+      "pmid": "1001",
+      "publication_date": "2023-04-01",
+      "source": "pubmed",
+      "title": "Machine learning prediction of 30-day hospital readmission in adults",
+      "url": null
+    },
+    "record_id": "10.1000/demo.1",
+    "retrieval": {
+      "artifact_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+      "artifact_path": "<tmp>/10.1000_demo.1.txt",
+      "attempts": [
+        {
+          "content_type": null,
+          "locator": "<tmp>/10.1000_demo.1.txt",
+          "outcome": "obtained",
+          "reason": "accepted as supplied by the reviewer, but only 408 characters of text, shorter than a full text usually is",
+          "route": "supplied_artifact",
+          "size": 408
+        }
+      ],
+      "available": true,
+      "copy_note": "supplied by the reviewer",
+      "document_details": null,
+      "failure_reason": null,
+      "identity": null,
+      "licence": null,
+      "source": "supplied_artifact",
+      "text_available": true,
+      "text_chars": 408,
+      "text_note": "plain text",
+      "text_path": "<tmp>/10.1000_demo.1.txt",
+      "verification": "accepted as supplied by the reviewer, but only 408 characters of text, shorter than a full text usually is",
+      "verified": false
+    },
+    "risk_of_bias": {
+      "agent": "risk_of_bias_agent",
+      "assessments": {
+        "ai_prediction": {
+          "agent": "risk_of_bias_agent",
+          "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+          "final_adjudication": {
+            "automated": false,
+            "domain_judgments": {
+              "reporting": "low"
+            },
+            "gate_id": "<uuid>",
+            "note": "Adjudicated",
+            "overall_judgment": "some_concerns",
+            "reviewer": "demo-reviewer"
+          },
+          "framework": "ai_prediction",
+          "framework_version": "1.0",
+          "items": [
+            {
+              "domain": "data_leakage",
+              "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+              "judgment": "some_concerns",
+              "location": "full text",
+              "rationale": "The report mentions data leakage; a reviewer must judge adequacy.",
+              "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+              "uncertainty": "moderate",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "domain": "validation",
+              "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+              "judgment": "some_concerns",
+              "location": "full text",
+              "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+              "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+              "uncertainty": "moderate",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "domain": "overfitting",
+              "evidence_span": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+              "judgment": "some_concerns",
+              "location": "full text",
+              "rationale": "The report mentions overfitting; a reviewer must judge adequacy.",
+              "reported_information": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+              "uncertainty": "moderate",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "domain": "outcome_definition",
+              "evidence_span": null,
+              "judgment": "unclear",
+              "location": null,
+              "rationale": "outcome definition was not reported.",
+              "reported_information": null,
+              "uncertainty": "high",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "domain": "calibration",
+              "evidence_span": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+              "judgment": "some_concerns",
+              "location": "full text",
+              "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+              "reported_information": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+              "uncertainty": "moderate",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "domain": "generalizability",
+              "evidence_span": null,
+              "judgment": "unclear",
+              "location": null,
+              "rationale": "generalizability was not reported.",
+              "reported_information": null,
+              "uncertainty": "high",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "domain": "reporting",
+              "evidence_span": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+              "judgment": "some_concerns",
+              "location": "full text",
+              "rationale": "The report mentions reporting; a reviewer must judge adequacy.",
+              "reported_information": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+              "uncertainty": "moderate",
+              "verification": {
+                "valid": true
+              }
+            }
+          ],
+          "model_version": "rob-v1",
+          "report_id": "10.1000/demo.1",
+          "sources": [
+            "journal article"
+          ],
+          "truncated": false
+        }
+      },
+      "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+      "final_adjudication": {
+        "automated": false,
+        "domain_judgments": {
+          "reporting": "low"
+        },
+        "gate_id": "<uuid>",
+        "note": "Adjudicated",
+        "overall_judgment": "some_concerns",
+        "reviewer": "demo-reviewer"
+      },
+      "framework": "ai_prediction",
+      "framework_version": "1.0",
+      "items": [
+        {
+          "domain": "data_leakage",
+          "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+          "judgment": "some_concerns",
+          "location": "full text",
+          "rationale": "The report mentions data leakage; a reviewer must judge adequacy.",
+          "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+          "uncertainty": "moderate",
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "domain": "validation",
+          "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+          "judgment": "some_concerns",
+          "location": "full text",
+          "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+          "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+          "uncertainty": "moderate",
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "domain": "overfitting",
+          "evidence_span": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+          "judgment": "some_concerns",
+          "location": "full text",
+          "rationale": "The report mentions overfitting; a reviewer must judge adequacy.",
+          "reported_information": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+          "uncertainty": "moderate",
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "domain": "outcome_definition",
+          "evidence_span": null,
+          "judgment": "unclear",
+          "location": null,
+          "rationale": "outcome definition was not reported.",
+          "reported_information": null,
+          "uncertainty": "high",
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "domain": "calibration",
+          "evidence_span": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+          "judgment": "some_concerns",
+          "location": "full text",
+          "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+          "reported_information": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+          "uncertainty": "moderate",
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "domain": "generalizability",
+          "evidence_span": null,
+          "judgment": "unclear",
+          "location": null,
+          "rationale": "generalizability was not reported.",
+          "reported_information": null,
+          "uncertainty": "high",
+          "verification": {
+            "valid": true
+          }
+        },
+        {
+          "domain": "reporting",
+          "evidence_span": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+          "judgment": "some_concerns",
+          "location": "full text",
+          "rationale": "The report mentions reporting; a reviewer must judge adequacy.",
+          "reported_information": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+          "uncertainty": "moderate",
+          "verification": {
+            "valid": true
+          }
+        }
+      ],
+      "model_version": "rob-v1",
+      "not_applicable": [],
+      "report_id": "10.1000/demo.1",
+      "sources": [
+        "journal article"
+      ],
+      "truncated": false
+    },
+    "screening": {
+      "agent_decision_a": {
+        "absence_exclusion": false,
+        "absent": null,
+        "agent": "screening_agent",
+        "criteria_evaluated": [
+          "population",
+          "outcome"
+        ],
+        "criterion_judgements": null,
+        "deciding_criterion": null,
+        "decision": "include",
+        "evidence_span": "We trained gradient boosting models on electronic health records of 41,000 adult patients to predict 30-day readmission.",
+        "exclusion_reason": null,
+        "focus": "",
+        "free_text_reason": null,
+        "human_decision": null,
+        "model_version": "mock-v1",
+        "not_established": null,
+        "provenance_references": [],
+        "rationale": "abstract describes the target population and outcome",
+        "record_key": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "title_only": false,
+        "uncertainty": "low",
+        "usage": null,
+        "verification": {
+          "reason": "evidence span is grounded in the immutable record",
+          "requires_human": false,
+          "valid": true
+        }
+      },
+      "agent_decision_b": {
+        "absence_exclusion": false,
+        "absent": null,
+        "agent": "screening_agent",
+        "criteria_evaluated": [
+          "population",
+          "outcome"
+        ],
+        "criterion_judgements": null,
+        "deciding_criterion": null,
+        "decision": "include",
+        "evidence_span": "We trained gradient boosting models on electronic health records of 41,000 adult patients to predict 30-day readmission.",
+        "exclusion_reason": null,
+        "focus": "",
+        "free_text_reason": null,
+        "human_decision": null,
+        "model_version": "mock-v1",
+        "not_established": null,
+        "provenance_references": [],
+        "rationale": "abstract describes the target population and outcome",
+        "record_key": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "title_only": false,
+        "uncertainty": "low",
+        "usage": null,
+        "verification": {
+          "reason": "evidence span is grounded in the immutable record",
+          "requires_human": false,
+          "valid": true
+        }
+      },
+      "agent_decision_c": {
+        "absence_exclusion": false,
+        "absent": null,
+        "agent": "screening_agent",
+        "criteria_evaluated": [
+          "population",
+          "outcome"
+        ],
+        "criterion_judgements": null,
+        "deciding_criterion": null,
+        "decision": "include",
+        "evidence_span": "We trained gradient boosting models on electronic health records of 41,000 adult patients to predict 30-day readmission.",
+        "exclusion_reason": null,
+        "focus": "",
+        "free_text_reason": null,
+        "human_decision": null,
+        "model_version": "mock-v1",
+        "not_established": null,
+        "provenance_references": [],
+        "rationale": "abstract describes the target population and outcome",
+        "record_key": "10.1000/demo.1",
+        "timestamp": "<timestamp>",
+        "title_only": false,
+        "uncertainty": "low",
+        "usage": null,
+        "verification": {
+          "reason": "evidence span is grounded in the immutable record",
+          "requires_human": false,
+          "valid": true
+        }
+      },
+      "automated_consensus": {
+        "agreement": "3/3 agreement",
+        "dissenting_votes": [],
+        "independent": false,
+        "note": "One model made all three assessments (three viewpoints from one model); agreement is not independent evidence.",
+        "recommendation": "include",
+        "unanimous": true,
+        "votes": {
+          "exclude": 0,
+          "include": 3,
+          "uncertain": 0
+        }
+      },
+      "criteria_snapshot": {
+        "core": [],
+        "exclusion": [
+          "Animal or synthetic-only data",
+          "No readmission outcome",
+          "Protocol or abstract without results"
+        ],
+        "fulltext_only": [],
+        "inclusion": [
+          "Human adult participants",
+          "Machine-learning prediction model",
+          "Reports a readmission outcome"
+        ]
+      },
+      "evaluator_independence": "replicated_single_evaluator",
+      "human_final_decision": {
+        "approved": true,
+        "decision": "include",
+        "evidence_reference": null,
+        "free_text_reason": null,
+        "gate_id": "<uuid>",
+        "note": "demo reviewer decision",
+        "reviewer": "demo-reviewer",
+        "standardized_reason": null,
+        "workflow_version": 1
+      },
+      "record_key": "10.1000/demo.1",
+      "record_snapshot": {
+        "abstract": "We trained gradient boosting models on electronic health records of 41,000 adult patients to predict 30-day readmission. The model achieved an AUROC of 0.81 in external validation.",
+        "authors": [
+          "Alvarez M",
+          "Chen L"
+        ],
+        "doi": "10.1000/demo.1",
+        "identifiers": {},
+        "journal": "J Med Inform",
+        "pmid": "1001",
+        "publication_date": "2023-04-01",
+        "record_key": "10.1000/demo.1",
+        "source": "pubmed",
+        "title": "Machine learning prediction of 30-day hospital readmission in adults",
+        "url": null
+      },
+      "title_only": false
+    },
+    "searches": [
+      {
+        "batch_id": "<id>",
+        "created_at": "<timestamp>",
+        "date_from": "2020-01-01",
+        "date_to": "2024-12-31",
+        "error": null,
+        "kind": "systematic",
+        "method": "api",
+        "note": null,
+        "query": "((machine learning OR artificial intelligence) AND readmission) AND (2020/01/01[dp] : 2024/12/31[dp])",
+        "rank": 5,
+        "retrieved": 5,
+        "run_id": "<id>",
+        "searched_at": "<timestamp>",
+        "seq": 1,
+        "source": "pubmed",
+        "status": "completed",
+        "updates_batch": null
+      },
+      {
+        "batch_id": "<id>",
+        "created_at": "<timestamp>",
+        "date_from": "2020-01-01",
+        "date_to": "2024-12-31",
+        "error": null,
+        "kind": "systematic",
+        "method": "api",
+        "note": null,
+        "query": "((machine learning OR artificial intelligence) AND readmission) AND (2020/01/01[dp] : 2024/12/31[dp])",
+        "rank": 1,
+        "retrieved": 5,
+        "run_id": "<id>",
+        "searched_at": "<timestamp>",
+        "seq": 1,
+        "source": "pubmed",
+        "status": "completed",
+        "updates_batch": null
+      }
+    ],
+    "supplied_upload": null
+  },
+  "content_type": "application/json",
+  "route": "/api/records/{record}",
+  "status": 200
+}

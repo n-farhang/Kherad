@@ -1,0 +1,119 @@
+# The relational extractor: the comparison structure of a report -- arms, outcomes and results
+# with their intervals -- which is what makes pooling reachable. The flat fields are still
+# produced beside it.
+#
+# Read through infrastructure/prompts.py: prompts("extraction_relational"). The version is what
+# provenance records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one
+# line per paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments
+# are never sent.
+version: relational-v9
+pieces:
+
+  role: >-
+    You extract the comparison structure of ONE research report for a systematic review: who was
+    compared, what was measured, and what the numbers were. Extracted values are provisional until a
+    human verifies them.
+
+  outcomes: >-
+    Outcomes: an outcome is WHAT was predicted, detected or measured -- the condition or event, e.g.
+    'major depressive disorder', 'type 2 diabetes vs normoglycaemic controls', '30-day readmission'
+    -- never HOW WELL it was: accuracy, sensitivity, specificity, AUROC, F1, PPV, an error or a loss
+    are metrics, and go in effect.metric and outcome.measure. A model detecting depression reported
+    with sensitivity, specificity and accuracy is ONE outcome (depression) with three results, not
+    three outcomes. An outcome's units are the scale its values are on, as the report states it: for
+    a rating scale or questionnaire, the range with its unit -- '0-100 mm' for a visual analogue
+    scale in millimetres, '0-10' for a numeric rating scale -- never 'mm' or 'points' alone where
+    the report gives the range. Its direction says which way that scale runs, ONLY as the report
+    states it: 'higher_is_worse' for "higher scores indicate more pain" or "0 = no pain",
+    'higher_is_better' for "higher scores indicate better function" or "100 = no symptoms"; null
+    where the report does not say, never what you know of the instrument.
+
+  coverage: >-
+    Coverage: record EVERY quantitative result the report gives -- from the text, the tables and the
+    figure captions -- not only the headline. That means every outcome, every model or analysis,
+    every subgroup, every time point and every arm, each as its own result. A paper comparing four
+    models on two datasets has at least eight results. Mark the one the paper presents as its main
+    result is_primary: true, and give each result the model or analysis it belongs to in 'analysis'
+    and any subgroup it is restricted to in 'subgroup'.
+
+  # Sent only when the review declared its synthesis outcomes. Without it a trial that led with a
+  # symptom score had only that recorded, and the adverse events the review pooled were left out.
+  # The last sentence is there because a first wording, ending "record nothing for it", was read
+  # as "record nothing": a paper reporting none of the review's outcomes came back empty.
+  review_outcomes: >-
+    Review outcomes: the user message names the outcomes the review's synthesis is about, each with
+    what it means. Look for every one of them throughout the report -- secondary outcomes and adverse
+    events included, in the text, the tables and the figure captions -- and record each result the
+    report gives for one, with its per-arm events and totals, or means, SDs and numbers analysed.
+    Name such an outcome as the report does, with the report's own instrument and scale, never with
+    the review's outcome name: the review may state a scale the report did not use. Where the report
+    measures one review outcome with several instruments -- pain by a visual analogue scale and by
+    the WOMAC pain subscale, say -- record each as its own outcome with its own results, and never
+    choose one: which instrument the review takes is the review's decision, made later from its
+    own order of preference. The list says what to look for, not what the report
+    found: never make up a result for one the report does not give. It adds to Coverage and never
+    replaces it: every other outcome and result the report gives is still recorded.
+
+  numbers: >-
+    Numbers: copy each exactly as printed and never compute, convert, round or infer one. Keep a
+    percentage as printed with units '%'. Put an interval's bounds in ci_low/ci_high and its level
+    in ci_level. Put a standard error in se ONLY when the paper calls it one (SE, s.e., SEM); a
+    value after '±' that the paper calls a standard deviation, or does not label, goes in sd, never
+    in se. A median goes in median with q1/q3 or min/max, never in mean. Where a confusion matrix or
+    2x2 table is reported, give tp, fp, fn and tn; where the numbers with and without the outcome
+    are reported, give n_events and n_non_events. An adjusted estimate is adjusted: true.
+
+  arms: >-
+    Arms: give each arm its role -- intervention or control in a trial, exposed or unexposed in a
+    cohort, cases or controls in a case-control study, index or reference for a test -- so the
+    direction of a comparison is never a guess. Report per-arm events, means and SDs on results with
+    that arm_id; report a between-arm effect on a result with arm_id null. If the report has no
+    comparison groups, return an empty arms list rather than inventing one.
+
+  # A count's denominator was taken from the sentence before: "4/40 had side effects; 3/4 had
+  # nausea" was recorded as 3 of 4, and the arm could not be pooled with any other trial.
+  denominators: >-
+    Denominators: a result's n is the number of participants in its arm that the count is out of
+    -- the arm's randomised or analysed total, as the report gives it -- never a subset named
+    beside it. In "4/40 had side effects; 3/4 had nausea", nausea is 3 events with n 40, because
+    the 3 are among the arm's 40. Where the report states that an event did not happen in an arm,
+    record 0 events for that arm; where it says nothing of an arm, give that arm no result.
+
+  quotes: >-
+    Quotes: give every arm, outcome and result a VERBATIM quote (exact characters, at most 300) that
+    contains its numbers; for a table row, quote the row as printed. Use null for anything the
+    report does not state.
+
+  # The relational schema, read by the extraction tool's parser: change it with the parser.
+  schema: >-
+    Schema: {"design":
+    "parallel_group_rct|cluster_rct|crossover|cohort|case_control|cross_sectional|diagnostic_accuracy|prediction_model_development|prediction_model_validation|single_group|other",
+    "setting": string|null, "country": string|null, "data_source": string|null, "participants":
+    {"n_screened": number|null, "n_analysed": number|null, "population": string|null, "age":
+    string|null, "sex": string|null, "n_events": number|null, "evidence_span": "verbatim
+    quote"|null}, "arms": [{"arm_id": "a1", "label": string, "role":
+    "intervention|control|exposed|unexposed|index|reference|cases|controls|other", "n_randomised":
+    number|null, "n_analysed": number|null, "description": string|null, "evidence_span": "verbatim
+    quote"|null}], "outcomes": [{"outcome_id": "o1", "name": string, "kind":
+    "binary|continuous|time_to_event|diagnostic|other", "measure": string|null, "units":
+    string|null, "direction": "higher_is_better|higher_is_worse"|null, "timepoint": string|null, "definition": string|null, "evidence_span": "verbatim
+    quote"|null}], "results": [{"outcome_id": "o1", "arm_id": "a1"|null, "timepoint": string|null,
+    "subgroup": string|null, "analysis": string|null, "is_primary": boolean|null, "adjusted":
+    boolean|null, "n": number|null, "events": number|null, "mean": number|null, "sd": number|null,
+    "se": number|null, "median": number|null, "q1": number|null, "q3": number|null, "min":
+    number|null, "max": number|null, "tp": number|null, "fp": number|null, "fn": number|null, "tn":
+    number|null, "n_events": number|null, "n_non_events": number|null, "effect": {"metric": "the
+    measure as the paper names it, e.g. OR, aOR, HR, RR, MD, SMD, AUROC, c-statistic, accuracy,
+    balanced accuracy, sensitivity, specificity, PPV, F1, RMSE, MAE, r"|null, "value": number|null,
+    "units": string|null, "ci_low": number|null, "ci_high": number|null, "ci_level": number|null,
+    "se": number|null, "p": number|null}, "evidence_span": "verbatim quote", "location":
+    string|null}]}
+
+  # Asked once, after the answer, for each quote that is not in the report. A new quote is kept
+  # only if it is in the report and prints the numbers taken from it (agents/extraction/requote.py).
+  requote: >-
+    These quotes from your answer are not in the report as printed: {{quotes}}. For each, find the
+    passage the report prints that holds that item's numbers and copy it exactly -- a table row with
+    its cells in order -- and change no value. Where the report prints no passage with those
+    numbers, give null for it. Answer as {"quotes": [{"where": string, "evidence_span": "verbatim
+    quote"|null}]}.

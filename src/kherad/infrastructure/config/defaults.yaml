@@ -1,0 +1,357 @@
+# What KHERAD knows about the world outside it, and the values a deployment may change.
+#
+# Read once, validated against infrastructure/config/models.py, and reached through
+# config() (what is in this file) and settings() (this file's `runtime` values with the
+# environment over them). Nothing else in the package opens it.
+#
+# No secret is ever written here. A key, token or contact address lives in the environment
+# (or .env, which is gitignored); this file holds the NAME of the variable it is read from.
+
+http:
+  # What every request this package makes says it is, and how long it waits.
+  user_agent: "KHERAD/1.0 (systematic review tool)"
+  connect_timeout: 5
+  read_timeout: 30
+  # A full text is one large file, not an answer: it gets longer to arrive.
+  download_read_timeout: 60
+
+# Each website or API, once. Routes, databases and lookups below name the service they use,
+# so an address is written in one place however many things call it.
+# {name} in an endpoint is filled by the code that calls it.
+services:
+  ncbi_eutils:
+    label: PubMed (NCBI E-utilities)
+    endpoints:
+      esearch: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi
+      esummary: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi
+      efetch: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi
+  europe_pmc:
+    label: Europe PMC
+    endpoints:
+      search: https://www.ebi.ac.uk/europepmc/webservices/rest/search
+      fulltext: https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML
+  openalex:
+    label: OpenAlex
+    site: https://api.openalex.org
+    endpoints:
+      works: https://api.openalex.org/works
+      work_by_doi: https://api.openalex.org/works/doi:{doi}
+    # Optional: a key lifts the shared daily budget; a contact address is OpenAlex's own terms.
+    credentials: {api_key: OPENALEX_API_KEY, email: OPENALEX_EMAIL}
+  crossref:
+    label: Crossref
+    endpoints:
+      works: https://api.crossref.org/works
+      work: https://api.crossref.org/works/{doi}
+  semantic_scholar:
+    label: Semantic Scholar
+    endpoints:
+      search: https://api.semanticscholar.org/graph/v1/paper/search
+  arxiv:
+    label: arXiv
+    site: https://arxiv.org
+    endpoints:
+      # Public and keyless. arXiv asks callers to leave three seconds between requests.
+      search: https://export.arxiv.org/api/query
+      pdf: https://arxiv.org/pdf/{arxiv_id}
+  ieee_xplore:
+    label: IEEE Xplore
+    site: https://developer.ieee.org
+    endpoints:
+      search: https://ieeexploreapi.ieee.org/api/v1/search/articles
+    credentials: {api_key: IEEE_API_KEY}
+  elsevier:
+    label: Elsevier
+    site: https://dev.elsevier.com
+    endpoints:
+      scopus_search: https://api.elsevier.com/content/search/scopus
+      article_by_doi: https://api.elsevier.com/content/article/doi/{doi}
+    credentials: {api_key: ELSEVIER_API_KEY, scopus_key: SCOPUS_API_KEY}
+  springer_nature:
+    label: Springer Nature
+    endpoints:
+      openaccess_jats: https://api.springernature.com/openaccess/jats
+    credentials: {api_key: SPRINGER_API_KEY}
+  wiley:
+    label: Wiley
+    endpoints:
+      tdm_article: https://api.wiley.com/onlinelibrary/tdm/v1/articles/{doi}
+    credentials: {token: WILEY_TDM_TOKEN}
+  core:
+    label: CORE
+    endpoints:
+      search: https://api.core.ac.uk/v3/search/works
+    credentials: {api_key: CORE_API_KEY}
+  unpaywall:
+    label: Unpaywall
+    endpoints:
+      work: https://api.unpaywall.org/v2/{doi}
+    # Unpaywall asks for a contact address rather than a key.
+    credentials: {email: UNPAYWALL_EMAIL}
+  clinicaltrials_gov:
+    label: ClinicalTrials.gov
+    site: https://clinicaltrials.gov/data-api/api
+    endpoints:
+      # A trial's record, its current version, by registration number. Public and keyless:
+      # what is sent is the number the paper itself prints.
+      study: https://clinicaltrials.gov/api/v2/studies/{nct}
+
+fulltext:
+  # The ways a full text can be had. `access` is whose copy it is: the reviewer's own file,
+  # an open copy, or what a publisher's licence entitles the deployment's key to. A route
+  # with a `credential` is offered only when that variable is set. `licence` and `note` are
+  # what an attempt through the route records.
+  routes:
+    supplied_artifact:
+      label: Files you supplied
+      access: supplied
+      note: supplied by the reviewer
+    europe_pmc_oa:
+      label: Europe PMC (open access)
+      access: open
+      service: europe_pmc
+      licence: open access
+      note: Europe PMC OA subset
+    pmc_oa:
+      # The same articles from NCBI, which also serves the author manuscripts deposited under
+      # funders' public-access policies, and answers when Europe PMC's full-text service does not.
+      label: PubMed Central (NCBI)
+      access: open
+      service: ncbi_eutils
+      licence: open access or author manuscript (PubMed Central)
+      note: PubMed Central full text, as NCBI serves it for text mining
+    arxiv_oa:
+      # A paper posted to arXiv is open there whatever its publisher's page allows, and its
+      # number is on the record: nothing is looked up, the address follows from the number.
+      label: arXiv
+      access: open
+      service: arxiv
+      licence: arXiv non-exclusive distribution licence, or the licence the authors chose
+      note: the preprint as posted to arXiv, which may differ from the published version
+    springer_oa:
+      label: Springer Nature (open access)
+      access: open
+      service: springer_nature
+      credential: SPRINGER_API_KEY
+      licence: open access (Springer Nature)
+    core_oa:
+      label: CORE (open access)
+      access: open
+      service: core
+      credential: CORE_API_KEY
+      licence: open access (CORE)
+    unpaywall_oa:
+      label: Unpaywall
+      access: open
+      service: unpaywall
+      credential: UNPAYWALL_EMAIL
+      licence: open access
+    openalex_oa:
+      label: OpenAlex (open access)
+      access: open
+      service: openalex
+      licence: open access
+    elsevier_api:
+      label: Elsevier / ScienceDirect
+      access: licensed
+      service: elsevier
+      credential: ELSEVIER_API_KEY
+      licence: publisher API (Elsevier)
+      note: entitlement depends on the key
+    wiley_tdm:
+      label: Wiley (text mining)
+      access: licensed
+      service: wiley
+      credential: WILEY_TDM_TOKEN
+      licence: publisher API (Wiley TDM)
+      note: entitlement depends on the token
+
+search:
+  # The databases a protocol may name. `live` ones are searched from here; the rest are
+  # import-only: run the query in the database's own interface and import the export.
+  sources:
+    pubmed: {label: PubMed, live: true, service: ncbi_eutils}
+    europe_pmc: {label: Europe PMC, live: true, service: europe_pmc}
+    openalex: {label: OpenAlex, live: true, service: openalex}
+    crossref: {label: Crossref, live: true, service: crossref}
+    semantic_scholar: {label: Semantic Scholar, live: true, service: semantic_scholar}
+    arxiv: {label: arXiv, live: true, service: arxiv}
+    ieee_xplore: {label: IEEE Xplore, live: true, service: ieee_xplore, credential: IEEE_API_KEY}
+    scopus: {label: Scopus, live: true, service: elsevier, credential: SCOPUS_API_KEY}
+    acm_dl:
+      label: ACM Digital Library
+      live: false
+      note: No public search API. Export from the ACM DL and import the file.
+      reason: the ACM Digital Library publishes no public search API
+    web_of_science:
+      label: Web of Science
+      live: false
+      note: Licensed API only, and its Starter tier omits abstracts. Export and import the file.
+      reason: the Web of Science API requires a Clarivate licence and its Starter tier returns no abstracts
+    embase:
+      label: Embase
+      live: false
+      note: Licensed. Export and import the file.
+      reason: Embase requires an Elsevier licence
+    cochrane_library:
+      label: Cochrane Library
+      live: false
+      note: No public search API. Export and import the file.
+      reason: the Cochrane Library publishes no public search API
+
+llm:
+  # What one call gets unless the deployment says otherwise (KHERAD_LLM_MAX_OUTPUT_TOKENS,
+  # KHERAD_LLM_TIMEOUT): sized for a local non-reasoning model answering one record.
+  default_output_tokens: 1200
+  default_timeout: 90
+  # Output budget for a hosted reasoning model: its thinking is billed against the same
+  # allowance as its answer, so what suits a local non-reasoning model is used up before
+  # the answer starts. A reasoning model on a hard full text can think for minutes.
+  reasoning_output_tokens: 16000
+  hosted_output_tokens: 4000
+  reasoning_timeout: 300
+  # Who a review's models can come from. `key_env` is the variable holding the key (none
+  # for the workspace's own endpoint, whose key and address are KHERAD_LLM_API_KEY and
+  # KHERAD_LLM_BASE_URL). `self_hosted` servers are asked whether they are up.
+  providers:
+    local:
+      label: This workspace's local model server (Ollama, vLLM, LM Studio)
+      self_hosted: true
+    # An OpenAI-compatible gateway run on this machine, in front of models served elsewhere.
+    9router:
+      label: 9router (gateway on this machine)
+      key_env: NINEROUTER_API_KEY
+      base_url: http://localhost:20128/v1
+      base_url_env: NINEROUTER_BASE_URL
+      self_hosted: true
+      offer_env: NINEROUTER_MODELS
+      offer_default: "*free*"
+    # Explicit, not empty: the openai SDK falls back to OPENAI_BASE_URL, which in this
+    # workspace may point at the local endpoint.
+    openai:
+      label: OpenAI
+      key_env: OPENAI_API_KEY
+      base_url: https://api.openai.com/v1
+      reasons_by_default: true
+    anthropic:
+      label: Anthropic
+      key_env: ANTHROPIC_API_KEY
+      reasons_by_default: true
+    google:
+      label: Google Gemini
+      key_env: GEMINI_API_KEY
+      base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+      reasons_by_default: true
+    openrouter:
+      label: OpenRouter
+      key_env: OPENROUTER_API_KEY
+      base_url: https://openrouter.ai/api/v1
+  # The models offered for each provider. An offer, not a limit: a review may name any model
+  # a provider serves. A snapshot of September 2026; provider lists move faster than this
+  # file, so check a provider's own list before relying on an entry.
+  catalogue:
+    # --- the workspace's own endpoint
+    - {provider: local, model: "muse-glimmer-spec:latest", label: Meta Muse Glimmer 30B, reasoning: true,
+       note: "the model this workspace was set up with; runs on the local GPU"}
+    - {provider: local, model: "gpt-oss:120b", label: gpt-oss 120B, reasoning: true, context_tokens: 128000,
+       note: "OpenAI's open-weight reasoning model, Apache 2.0; about 65 GB of GPU memory"}
+    - {provider: local, model: "gpt-oss:20b", label: gpt-oss 20B, reasoning: true, context_tokens: 128000,
+       note: "the small open-weight reasoning model; fits a 16 GB GPU"}
+    - {provider: local, model: "qwen3:32b", label: Qwen3 32B (thinking), reasoning: true, context_tokens: 40000,
+       note: "a different model family from the two above, for independent screeners"}
+    - {provider: local, model: "deepseek-r1:70b", label: DeepSeek-R1 70B distill, reasoning: true,
+       context_tokens: 128000, note: "a third open reasoning family"}
+    # --- OpenAI
+    - {provider: openai, model: gpt-5.5, label: GPT-5.5, reasoning: true,
+       note: "OpenAI's flagship; $5 / $30 per million tokens"}
+    - {provider: openai, model: gpt-5.4, label: GPT-5.4, reasoning: true,
+       note: "the everyday model; $2.50 / $15 per million tokens"}
+    - {provider: openai, model: gpt-5.4-mini, label: GPT-5.4 mini, reasoning: true,
+       note: "cheap high-volume screening; $0.75 / $4.50 per million tokens"}
+    # --- Anthropic
+    - {provider: anthropic, model: claude-opus-5, label: Claude Opus 5, reasoning: true, context_tokens: 1000000,
+       note: "for eligibility, extraction and risk of bias; $5 / $25 per million tokens"}
+    - {provider: anthropic, model: claude-opus-5-5, label: Claude Opus 5.5, reasoning: true, context_tokens: 1000000,
+       note: "the newest Opus; $4 / $20 per million tokens"}
+    - {provider: anthropic, model: claude-sonnet-5, label: Claude Sonnet 5, reasoning: true, context_tokens: 1000000,
+       note: "for screening at volume; $2 / $10 per million tokens"}
+    - {provider: anthropic, model: claude-fable-5-1, label: Claude Fable 5.1, reasoning: true, context_tokens: 1000000,
+       note: "Anthropic's most capable model; $10 / $50 per million tokens"}
+    - {provider: anthropic, model: claude-haiku-4-5, label: Claude Haiku 4.5, reasoning: false, context_tokens: 200000,
+       note: "fast and cheap, no thinking; $1 / $5 per million tokens"}
+    - {provider: anthropic, model: claude-haiku-5-5, label: Claude Haiku 5.5, reasoning: true, context_tokens: 1000000,
+       note: "the newest Haiku, for screening at volume; $0.10 / $0.50 per million tokens up to a 100K prompt"}
+    # --- Google
+    - {provider: google, model: gemini-3.1-pro-preview, label: Gemini 3.1 Pro (preview), reasoning: true,
+       context_tokens: 1000000, note: "Google's Pro-line reasoning model"}
+    - {provider: google, model: gemini-3.8-flash, label: Gemini 3.8 Flash, reasoning: true, context_tokens: 1000000,
+       note: "fast reasoning with a 1M context"}
+    # --- OpenRouter: one key, many open-weight families
+    - {provider: openrouter, model: deepseek/deepseek-r1, label: DeepSeek-R1, reasoning: true,
+       note: "open reasoning model, hosted"}
+    - {provider: openrouter, model: qwen/qwen3-next-80b-a3b-thinking, label: Qwen3-Next 80B Thinking, reasoning: true,
+       note: "open reasoning model, hosted"}
+    - {provider: openrouter, model: openai/gpt-oss-120b, label: gpt-oss 120B, reasoning: true, context_tokens: 128000,
+       note: "the open-weight model, without a local GPU"}
+
+# What a deployment may change, each with the variable that changes it (settings.py reads
+# them). A value the environment gives that does not fit is an error that names the
+# variable; nothing falls back silently.
+runtime:
+  fulltext:
+    network: false                  # KHERAD_FULLTEXT_NETWORK=1, or a contact address for Unpaywall
+    eligibility_max_chars: 100000   # KHERAD_ELIGIBILITY_MAX_CHARS; about 25k tokens per request
+    eligibility_min_chars: 20000    # the least one request may carry, whatever the variable says
+  search:
+    automated: true                 # KHERAD_AUTOMATED_SEARCH=0 turns it off
+  agentic:
+    enabled: false                  # KHERAD_AGENTIC=1
+    temperature: 1.0                # KHERAD_AGENTIC_TEMPERATURE
+    max_turns: 8                    # KHERAD_AGENTIC_MAX_TURNS
+    max_assessments: 2              # KHERAD_AGENTIC_MAX_ASSESSMENTS
+    max_seconds: 900                # KHERAD_AGENTIC_MAX_SECONDS
+    max_tokens: 32000               # KHERAD_AGENTIC_MAX_TOKENS
+    max_context_chars: 60000
+  planner:
+    temperature: 1.0                # KHERAD_PLANNER_TEMPERATURE: the planner samples
+    timeout: 60                     # KHERAD_PLANNER_TIMEOUT
+  vision:
+    tables: false                   # KHERAD_VISION_TABLES=1
+    max_pages: 12                   # KHERAD_VISION_MAX_PAGES: pages with tables or figures, per report
+  ocr:
+    mistral_model: mistral-ocr-latest   # the model KHERAD_OCR=mistral reads a scanned PDF with
+    whole: false                    # KHERAD_OCR_ALL=1: every page of every PDF read by OCR, the text layer set aside
+  panel:
+    external_concurrency: 1         # KHERAD_EXTERNAL_CONCURRENCY: calls one external provider gets at once
+    parallel_records: 1             # KHERAD_SCREENING_PARALLEL_RECORDS: records whose three screeners are asked at once
+    parallel_groups: 1              # KHERAD_EXTRACTION_PARALLEL_GROUPS: analysis groups a targeted extraction asks of one report at once
+  paths:
+    data_dir: data/reviews          # KHERAD_DATA_DIR
+    env_file: .env
+  workspace:
+    # Where the workspace listens unless told otherwise (--host, --port). Loopback: reaching
+    # it from another machine is a decision to take on the command line, with a token.
+    host: 127.0.0.1
+    port: 8080
+
+# What the workspace's settings page lists as present or missing. Names and descriptions
+# only: a value never leaves the environment.
+credentials:
+  - {name: KHERAD_LLM_MODEL, purpose: evaluators, description: "the model the screening, eligibility, extraction and risk-of-bias agents run on"}
+  - {name: KHERAD_LLM_API_KEY, purpose: evaluators, description: "API key for that model's server; leave unset for a local Ollama, vLLM or LM Studio"}
+  - {name: KHERAD_LLM_BASE_URL, purpose: evaluators, description: "OpenAI-compatible server, e.g. http://127.0.0.1:11434/v1"}
+  - {name: OPENAI_API_KEY, purpose: evaluators, description: "OpenAI models (GPT-5.x) chosen for a review's roles"}
+  - {name: ANTHROPIC_API_KEY, purpose: evaluators, description: "Anthropic models (Claude) chosen for a review's roles"}
+  - {name: GEMINI_API_KEY, purpose: evaluators, description: "Google Gemini models chosen for a review's roles"}
+  - {name: OPENROUTER_API_KEY, purpose: evaluators, description: "OpenRouter-hosted models (DeepSeek, Qwen, gpt-oss) chosen for a review's roles"}
+  - {name: NINEROUTER_API_KEY, purpose: evaluators, description: "9router, an OpenAI-compatible gateway on this machine, beside the local model server"}
+  - {name: NINEROUTER_BASE_URL, purpose: evaluators, description: "9router's address if not http://localhost:20128/v1"}
+  - {name: NINEROUTER_MODELS, purpose: evaluators, description: "which 9router models to offer, as patterns; its free ones (*free*) when unset"}
+  - {name: ELSEVIER_API_KEY, purpose: full text, description: "ScienceDirect article retrieval and Scopus search"}
+  - {name: SPRINGER_API_KEY, purpose: full text, description: "Springer Nature open-access full text"}
+  - {name: WILEY_TDM_TOKEN, purpose: full text, description: "Wiley text-and-data-mining article downloads"}
+  - {name: CORE_API_KEY, purpose: full text, description: "CORE, an aggregator of open-access full text"}
+  - {name: UNPAYWALL_EMAIL, purpose: full text, description: "Unpaywall requires a contact address rather than a key"}
+  - {name: IEEE_API_KEY, purpose: search, description: "IEEE Xplore metadata search"}
+  - {name: SCOPUS_API_KEY, purpose: search, description: "Scopus search, if separate from the Elsevier key"}
+  - {name: KHERAD_FULLTEXT_NETWORK, purpose: full text, description: "set to 1 to allow retrieval over the network at all"}

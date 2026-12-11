@@ -1,0 +1,506 @@
+{
+  "body": {
+    "actions": [],
+    "active_stage": null,
+    "active_stage_label": null,
+    "all_items": [
+      {
+        "decided_by": "human",
+        "decision_of_record": {
+          "approved": true,
+          "decision": "include",
+          "evidence_reference": null,
+          "free_text_reason": null,
+          "gate_id": "<uuid>",
+          "note": "eligible on full text",
+          "reviewer": "demo-reviewer",
+          "standardized_reason": null,
+          "workflow_version": 1
+        },
+        "independence": "replicated_single_evaluator",
+        "priority": 2.0,
+        "record": {
+          "abstract": "We trained gradient boosting models on electronic health records of 41,000 adult patients to predict 30-day readmission. The model achieved an AUROC of 0.81 in external validation.",
+          "authors": [
+            "Alvarez M",
+            "Chen L"
+          ],
+          "doi": "10.1000/demo.1",
+          "identifiers": {},
+          "journal": "J Med Inform",
+          "pmid": "1001",
+          "publication_date": "2023-04-01",
+          "source": "pubmed",
+          "title": "Machine learning prediction of 30-day hospital readmission in adults",
+          "url": null
+        },
+        "record_id": "10.1000/demo.1",
+        "retrieval": {
+          "available": true,
+          "details_reading": null,
+          "document_details": null,
+          "identity": null,
+          "source": "supplied_artifact",
+          "verification": "accepted as supplied by the reviewer, but only 408 characters of text, shorter than a full text usually is",
+          "verified": false
+        },
+        "review": {
+          "agent_decision_a": {
+            "agent": "fulltext_eligibility_agent",
+            "criteria_evaluated": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+            "evidence": [
+              {
+                "criterion": "eligibility",
+                "location": "document start",
+                "span": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData",
+                "units": null,
+                "value": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData"
+              }
+            ],
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "model_version": "fulltext-v1",
+            "not_established": null,
+            "rationale": "Eligibility evidence is present in the full text.",
+            "report_id": "10.1000/demo.1",
+            "uncertainty": "low",
+            "verification": {
+              "grounded": 1,
+              "normalised_criteria": [],
+              "reason": "all evidence spans occur in the document",
+              "total": 1,
+              "ungrounded_criteria": [],
+              "valid": true
+            }
+          },
+          "agent_decision_b": {
+            "agent": "fulltext_eligibility_agent",
+            "criteria_evaluated": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+            "evidence": [
+              {
+                "criterion": "eligibility",
+                "location": "document start",
+                "span": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData",
+                "units": null,
+                "value": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData"
+              }
+            ],
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "model_version": "fulltext-v1",
+            "not_established": null,
+            "rationale": "Eligibility evidence is present in the full text.",
+            "report_id": "10.1000/demo.1",
+            "uncertainty": "low",
+            "verification": {
+              "grounded": 1,
+              "normalised_criteria": [],
+              "reason": "all evidence spans occur in the document",
+              "total": 1,
+              "ungrounded_criteria": [],
+              "valid": true
+            }
+          },
+          "agent_decision_c": {
+            "agent": "fulltext_eligibility_agent",
+            "criteria_evaluated": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+            "evidence": [
+              {
+                "criterion": "eligibility",
+                "location": "document start",
+                "span": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData",
+                "units": null,
+                "value": "Population: adults admitted to three tertiary hospitals\nSample size: 41000\nModel: gradient boosting\nOutcome: 30-day unplanned readmission\nAUROC: 0.81\nAUROC_se: 0.02\nStudy design: prediction model\nData"
+              }
+            ],
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "model_version": "fulltext-v1",
+            "not_established": null,
+            "rationale": "Eligibility evidence is present in the full text.",
+            "report_id": "10.1000/demo.1",
+            "uncertainty": "low",
+            "verification": {
+              "grounded": 1,
+              "normalised_criteria": [],
+              "reason": "all evidence spans occur in the document",
+              "total": 1,
+              "ungrounded_criteria": [],
+              "valid": true
+            }
+          },
+          "automated_consensus": {
+            "agreement": "3/3 agreement",
+            "dissenting_votes": [],
+            "independent": false,
+            "note": "One model made all three assessments (three viewpoints from one model); agreement is not independent evidence.",
+            "recommendation": "include",
+            "unanimous": true,
+            "votes": {
+              "exclude": 0,
+              "include": 3,
+              "uncertain": 0
+            }
+          },
+          "criteria_snapshot": {
+            "exclusion": [
+              "Animal or synthetic-only data",
+              "No readmission outcome",
+              "Protocol or abstract without results"
+            ],
+            "inclusion": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ]
+          },
+          "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+          "document_identity": null,
+          "evaluator_independence": "replicated_single_evaluator",
+          "full_text_available": true,
+          "human_final_decision": {
+            "approved": true,
+            "decision": "include",
+            "evidence_reference": null,
+            "free_text_reason": null,
+            "gate_id": "<uuid>",
+            "note": "eligible on full text",
+            "reviewer": "demo-reviewer",
+            "standardized_reason": null,
+            "workflow_version": 1
+          },
+          "protocol_presented": {
+            "exclusion": [
+              "Animal or synthetic-only data",
+              "No readmission outcome",
+              "Protocol or abstract without results"
+            ],
+            "glossary": [],
+            "inclusion": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ],
+            "notes": [],
+            "prompt_overrides": {},
+            "research_question": "Among adults, how accurate are machine-learning models for predicting hospital readmission?"
+          },
+          "report_id": "10.1000/demo.1",
+          "text_coverage": {
+            "chars_read": 408,
+            "chars_total": 408,
+            "complete": true,
+            "left_out": [],
+            "parts": 1
+          }
+        },
+        "status": "completed"
+      },
+      {
+        "decided_by": "human",
+        "decision_of_record": {
+          "approved": true,
+          "decision": "include",
+          "evidence_reference": null,
+          "free_text_reason": null,
+          "gate_id": "<uuid>",
+          "note": "eligible on full text",
+          "reviewer": "demo-reviewer",
+          "standardized_reason": null,
+          "workflow_version": 1
+        },
+        "independence": "replicated_single_evaluator",
+        "priority": 2.0,
+        "record": {
+          "abstract": "A recurrent neural network predicted readmission among 9,800 adults with heart failure; discrimination was moderate (AUROC 0.74) and calibration was not reported.",
+          "authors": [
+            "Okafor B"
+          ],
+          "doi": "10.1000/demo.2",
+          "identifiers": {},
+          "journal": "Cardiol Digital",
+          "pmid": "1002",
+          "publication_date": "2022-11-15",
+          "source": "pubmed",
+          "title": "Deep learning for readmission risk after heart failure hospitalisation",
+          "url": null
+        },
+        "record_id": "10.1000/demo.2",
+        "retrieval": {
+          "available": true,
+          "details_reading": null,
+          "document_details": null,
+          "identity": null,
+          "source": "supplied_artifact",
+          "verification": "accepted as supplied by the reviewer, but only 272 characters of text, shorter than a full text usually is",
+          "verified": false
+        },
+        "review": {
+          "agent_decision_a": {
+            "agent": "fulltext_eligibility_agent",
+            "criteria_evaluated": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "document_hash": "98213b9ec7e2c66ed3d8198cf57382cfc8c8d3af4e0b1f46598bd30995c966f4",
+            "evidence": [],
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "model_version": "fulltext-v1",
+            "not_established": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ],
+            "rationale": "Required eligibility information was not located.",
+            "report_id": "10.1000/demo.2",
+            "uncertainty": "required evidence not found",
+            "verification": {
+              "grounded": 0,
+              "normalised_criteria": [],
+              "reason": "all evidence spans occur in the document",
+              "total": 0,
+              "ungrounded_criteria": [],
+              "valid": true
+            }
+          },
+          "agent_decision_b": {
+            "agent": "fulltext_eligibility_agent",
+            "criteria_evaluated": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "document_hash": "98213b9ec7e2c66ed3d8198cf57382cfc8c8d3af4e0b1f46598bd30995c966f4",
+            "evidence": [],
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "model_version": "fulltext-v1",
+            "not_established": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ],
+            "rationale": "Required eligibility information was not located.",
+            "report_id": "10.1000/demo.2",
+            "uncertainty": "required evidence not found",
+            "verification": {
+              "grounded": 0,
+              "normalised_criteria": [],
+              "reason": "all evidence spans occur in the document",
+              "total": 0,
+              "ungrounded_criteria": [],
+              "valid": true
+            }
+          },
+          "agent_decision_c": {
+            "agent": "fulltext_eligibility_agent",
+            "criteria_evaluated": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ],
+            "criterion_judgements": null,
+            "deciding_criterion": null,
+            "decision": "include",
+            "document_hash": "98213b9ec7e2c66ed3d8198cf57382cfc8c8d3af4e0b1f46598bd30995c966f4",
+            "evidence": [],
+            "exclusion_reason": null,
+            "focus": "",
+            "free_text_reason": null,
+            "model_version": "fulltext-v1",
+            "not_established": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ],
+            "rationale": "Required eligibility information was not located.",
+            "report_id": "10.1000/demo.2",
+            "uncertainty": "required evidence not found",
+            "verification": {
+              "grounded": 0,
+              "normalised_criteria": [],
+              "reason": "all evidence spans occur in the document",
+              "total": 0,
+              "ungrounded_criteria": [],
+              "valid": true
+            }
+          },
+          "automated_consensus": {
+            "agreement": "3/3 agreement",
+            "dissenting_votes": [],
+            "independent": false,
+            "note": "One model made all three assessments (three viewpoints from one model); agreement is not independent evidence.",
+            "recommendation": "include",
+            "unanimous": true,
+            "votes": {
+              "exclude": 0,
+              "include": 3,
+              "uncertain": 0
+            }
+          },
+          "criteria_snapshot": {
+            "exclusion": [
+              "Animal or synthetic-only data",
+              "No readmission outcome",
+              "Protocol or abstract without results"
+            ],
+            "inclusion": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ]
+          },
+          "document_hash": "98213b9ec7e2c66ed3d8198cf57382cfc8c8d3af4e0b1f46598bd30995c966f4",
+          "document_identity": null,
+          "evaluator_independence": "replicated_single_evaluator",
+          "full_text_available": true,
+          "human_final_decision": {
+            "approved": true,
+            "decision": "include",
+            "evidence_reference": null,
+            "free_text_reason": null,
+            "gate_id": "<uuid>",
+            "note": "eligible on full text",
+            "reviewer": "demo-reviewer",
+            "standardized_reason": null,
+            "workflow_version": 1
+          },
+          "protocol_presented": {
+            "exclusion": [
+              "Animal or synthetic-only data",
+              "No readmission outcome",
+              "Protocol or abstract without results"
+            ],
+            "glossary": [],
+            "inclusion": [
+              "Human adult participants",
+              "Machine-learning prediction model",
+              "Reports a readmission outcome"
+            ],
+            "notes": [],
+            "prompt_overrides": {},
+            "research_question": "Among adults, how accurate are machine-learning models for predicting hospital readmission?"
+          },
+          "report_id": "10.1000/demo.2",
+          "text_coverage": {
+            "chars_read": 272,
+            "chars_total": 272,
+            "complete": true,
+            "left_out": [],
+            "parts": 1
+          }
+        },
+        "status": "completed"
+      }
+    ],
+    "conflicts": [],
+    "counts": {
+      "completed": 2,
+      "pending": 0
+    },
+    "criteria": {
+      "exclusion": [
+        "Animal or synthetic-only data",
+        "No readmission outcome",
+        "Protocol or abstract without results"
+      ],
+      "inclusion": [
+        "Human adult participants",
+        "Machine-learning prediction model",
+        "Reports a readmission outcome"
+      ]
+    },
+    "dashboard": {
+      "eligibility": {
+        "pending": 0,
+        "total": 2
+      },
+      "extraction": {
+        "pending": 0,
+        "total": 2
+      },
+      "risk_of_bias": {
+        "pending": 0,
+        "total": 2
+      },
+      "screening": {
+        "pending": 0,
+        "total": 4
+      },
+      "synthesis": {
+        "status": "complete"
+      }
+    },
+    "decision_counts": {
+      "awaiting": 0,
+      "exclude": 0,
+      "include": 2,
+      "not_retrieved": 0
+    },
+    "exclusion_reasons": [
+      "wrong_population",
+      "wrong_intervention",
+      "wrong_outcome",
+      "wrong_study_design",
+      "wrong_data_source",
+      "wrong_publication_type",
+      "insufficient_information",
+      "full_text_unavailable",
+      "duplicate",
+      "other"
+    ],
+    "items": [],
+    "multi_reviewer": false,
+    "pending_for_you": [],
+    "pending_gate": null,
+    "phase": "eligibility",
+    "phase_label": "Full-text eligibility",
+    "review_id": "demo-readmission-review",
+    "reviewer": "demo-reviewer",
+    "reviewers": [
+      "demo-reviewer"
+    ],
+    "status": "completed",
+    "workflow_version": 1
+  },
+  "content_type": "application/json",
+  "route": "/api/queue?phase=eligibility",
+  "status": 200
+}

@@ -1,0 +1,143 @@
+{
+  "body": {
+    "events": [
+      {
+        "action": "human_decision_applied",
+        "agent": "human",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "Review complete",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 67,
+        "stage": "completion",
+        "status_after": "completed",
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "complete_review",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": null,
+          "free_text_reason": null,
+          "note": "Review complete",
+          "standardized_reason": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "Review complete",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 66,
+        "stage": "completion",
+        "status_after": null,
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "human_review_requested",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": null,
+        "event_id": "<id>",
+        "human": null,
+        "kind": "checkpoint",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 65,
+        "stage": "completion",
+        "status_after": "awaiting_human",
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "human_decision_applied",
+        "agent": "human",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "PRISMA counts reconcile",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 64,
+        "stage": "reporting",
+        "status_after": "running",
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      },
+      {
+        "action": "report_complete",
+        "agent": "production_review_orchestrator",
+        "confidence": null,
+        "decision": {
+          "approved": true,
+          "decision": null,
+          "free_text_reason": null,
+          "note": "PRISMA counts reconcile",
+          "standardized_reason": null
+        },
+        "event_id": "<id>",
+        "human": {
+          "approved": true,
+          "automated": false,
+          "note": "PRISMA counts reconcile",
+          "reviewer": "demo-reviewer"
+        },
+        "kind": "human",
+        "model_version": null,
+        "parent_event": "<id>",
+        "prompt_version": null,
+        "sequence": 63,
+        "stage": "reporting",
+        "status_after": null,
+        "target_id": null,
+        "timestamp": "<timestamp>",
+        "tool": null,
+        "uncertainty": null
+      }
+    ],
+    "total": 67
+  },
+  "content_type": "application/json",
+  "route": "/api/events?limit=5",
+  "status": 200
+}

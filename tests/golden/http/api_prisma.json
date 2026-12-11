@@ -1,0 +1,1785 @@
+{
+  "body": {
+    "counts": {
+      "duplicate_occurrences": 1,
+      "identified_from_databases": 5,
+      "identified_from_hand_search": 0,
+      "other_records_screened": 0,
+      "other_reports_assessed": 0,
+      "other_reports_awaiting_classification": 0,
+      "other_reports_excluded": 0,
+      "other_reports_included": 0,
+      "other_reports_not_retrieved": 0,
+      "other_reports_sought": 0,
+      "other_title_abstract_excluded": 0,
+      "records_awaiting_screening": 0,
+      "records_identified": 5,
+      "records_requiring_full_text": 2,
+      "records_screened": 4,
+      "reports_assessed": 2,
+      "reports_awaiting_assessment": 0,
+      "reports_awaiting_classification": 0,
+      "reports_excluded": 0,
+      "reports_included": 2,
+      "reports_not_retrieved": 0,
+      "studies_included": 2,
+      "title_abstract_excluded": 2,
+      "unique_from_databases": 4,
+      "unique_from_hand_search": 0,
+      "unique_records": 4
+    },
+    "full_text_exclusion_reasons": {},
+    "narrative": {
+      "markdown": "## Study selection\n\nThe searches identified 5 records. After 1 duplicate were removed, 4 records remained, and 4 were screened on title and abstract; 2 were excluded at this stage. Of the 2 reports sought for retrieval, 0 could not be retrieved and 2 were assessed in full text; 0 were excluded. In total, 2 studies (2 reports) met the eligibility criteria and were included (Figure 1).\n\n## Study characteristics\n\nThe 2 included studies were published between 2022 and 2023. They comprised 2 prediction model studies. Where reported (2 of 2 studies), they analysed 50,800 participants in total (median 25,400 per study, range 9,800 to 41,000).\n\n[Okafor, 2022 [1]](https://doi.org/10.1000/demo.2) (prediction model study) studied adults with heart failure (n = 9,800), for 30-day readmission. [Alvarez et al., 2023 [2]](https://doi.org/10.1000/demo.1) (prediction model study) studied adults admitted to three tertiary hospitals (n = 41,000), for 30-day unplanned readmission.\n\n## Risk of bias in studies\n\nRisk of bias was assessed in 2 reports with domains adapted from PROBAST (Wolff RF, Moons KGM, Riley RD, et al. PROBAST: a tool to assess the risk of bias and applicability of prediction model studies. Ann Intern Med 2019;170(1):51-58; Collins GS, Dhiman P, Andaur Navarro CL, et al. Protocol for PROBAST-AI. BMJ Open 2021;11(7):e048008.), each study being assessed separately under every instrument that fits its design. The adapted instruments are not the published tools: for PROBAST, seven domains of its own (data leakage, validation, overfitting, outcome definition, calibration, generalisability, reporting) for PROBAST's four (participants, predictors, outcome, analysis), judged low, some concerns, high or unclear on each domain's name, without its signalling questions or algorithm, and without its applicability judgements. Their judgements are not comparable with assessments made with the published tools. Each domain was judged by one AI assessor, not by two independent assessors as the Cochrane Handbook asks of risk-of-bias assessment. Each assessor quoted the passage of the report each answer or judgement rested on, and every quotation was checked against the full text. A judgement whose quotation was not found, or a favourable RoB 2 answer given without one, was flagged for a reviewer, and the check could raise a domain's judgement but never lower it. A reviewer adjudicated 2 assessments.\n\nUnder PROBAST (adapted), of 2 studies assessed, 2 with some concerns overall; the domains most often rated at high or unclear risk, or with some concerns, were data leakage (2), validation (2) and overfitting (2). No study was judged at high risk of bias overall.\n\n## Results of syntheses\n\nThe extracted results formed 2 comparisons of an outcome with a metric, across 2 outcomes. None could be pooled by meta-analysis, so all are described by the median and range of their estimates, following the Synthesis Without Meta-analysis (SWiM) guideline, with the reason each was not pooled.\n\nOther results came from single studies. [Okafor, 2022 [1]](https://doi.org/10.1000/demo.2) reported AUROC 0.74 for 30-day readmission. [Alvarez et al., 2023 [2]](https://doi.org/10.1000/demo.1) reported AUROC 0.81 for 30-day unplanned readmission.\n\n## Interpretation\n\nAcross 2 included studies, no comparison had enough independent studies with a standard error to be pooled, so the evidence is summarised descriptively. 2 outcome-metric combinations rested on a single study, which limits what can be concluded about it.\n\nThe certainty of the evidence was not graded (GRADE), and small-study effects and reporting biases were not formally assessed. Screening, data extraction and risk-of-bias assessment were assisted by language models: every extracted value and judgement carries the quotation it was taken from where the report has one, checked against the full text, and the decisions of record are the reviewers'. Grouping of differently worded outcomes into one comparison was a judgement shown to and approved by the reviewer at the synthesis stage.\n\n## References\n\n1. Okafor, 2022. Deep learning for readmission risk after heart failure hospitalisation. Cardiol Digital. https://doi.org/10.1000/demo.2\n2. Alvarez et al., 2023. Machine learning prediction of 30-day hospital readmission in adults. J Med Inform. https://doi.org/10.1000/demo.1",
+      "note": "Written from the review's own records, without a model: every number is read from the extraction, synthesis or risk-of-bias record that holds it. Edit it as a draft.",
+      "references": [
+        {
+          "journal": "Cardiol Digital",
+          "label": "Okafor, 2022",
+          "n": 1,
+          "study": "10.1000/demo.2",
+          "title": "Deep learning for readmission risk after heart failure hospitalisation",
+          "url": "https://doi.org/10.1000/demo.2",
+          "year": "2022"
+        },
+        {
+          "journal": "J Med Inform",
+          "label": "Alvarez et al., 2023",
+          "n": 2,
+          "study": "10.1000/demo.1",
+          "title": "Machine learning prediction of 30-day hospital readmission in adults",
+          "url": "https://doi.org/10.1000/demo.1",
+          "year": "2023"
+        }
+      ],
+      "review_id": "demo-readmission-review",
+      "sections": [
+        {
+          "heading": "Study selection",
+          "key": "selection",
+          "paragraphs": [
+            [
+              {
+                "text": "The searches identified 5 records. After 1 duplicate were removed, 4 records remained, and 4 were screened on title and abstract; 2 were excluded at this stage. Of the 2 reports sought for retrieval, 0 could not be retrieved and 2 were assessed in full text; 0 were excluded. In total, 2 studies (2 reports) met the eligibility criteria and were included (Figure 1)."
+              }
+            ]
+          ]
+        },
+        {
+          "heading": "Study characteristics",
+          "key": "characteristics",
+          "paragraphs": [
+            [
+              {
+                "text": "The 2 included studies were published between 2022 and 2023. They comprised 2 prediction model studies. Where reported (2 of 2 studies), they analysed 50,800 participants in total (median 25,400 per study, range 9,800 to 41,000)."
+              }
+            ],
+            [
+              {
+                "href": "https://doi.org/10.1000/demo.2",
+                "text": "Okafor, 2022 [1]"
+              },
+              {
+                "text": " (prediction model study) studied adults with heart failure (n = 9,800), for 30-day readmission."
+              },
+              {
+                "text": " "
+              },
+              {
+                "href": "https://doi.org/10.1000/demo.1",
+                "text": "Alvarez et al., 2023 [2]"
+              },
+              {
+                "text": " (prediction model study) studied adults admitted to three tertiary hospitals (n = 41,000), for 30-day unplanned readmission."
+              }
+            ]
+          ]
+        },
+        {
+          "heading": "Risk of bias in studies",
+          "key": "bias",
+          "paragraphs": [
+            [
+              {
+                "text": "Risk of bias was assessed in 2 reports with domains adapted from PROBAST (Wolff RF, Moons KGM, Riley RD, et al. PROBAST: a tool to assess the risk of bias and applicability of prediction model studies. Ann Intern Med 2019;170(1):51-58; Collins GS, Dhiman P, Andaur Navarro CL, et al. Protocol for PROBAST-AI. BMJ Open 2021;11(7):e048008.), each study being assessed separately under every instrument that fits its design. The adapted instruments are not the published tools: for PROBAST, seven domains of its own (data leakage, validation, overfitting, outcome definition, calibration, generalisability, reporting) for PROBAST's four (participants, predictors, outcome, analysis), judged low, some concerns, high or unclear on each domain's name, without its signalling questions or algorithm, and without its applicability judgements. Their judgements are not comparable with assessments made with the published tools. Each domain was judged by one AI assessor, not by two independent assessors as the Cochrane Handbook asks of risk-of-bias assessment. Each assessor quoted the passage of the report each answer or judgement rested on, and every quotation was checked against the full text. A judgement whose quotation was not found, or a favourable RoB 2 answer given without one, was flagged for a reviewer, and the check could raise a domain's judgement but never lower it. A reviewer adjudicated 2 assessments."
+              }
+            ],
+            [
+              {
+                "text": "Under PROBAST (adapted), of 2 studies assessed, 2 with some concerns overall; the domains most often rated at high or unclear risk, or with some concerns, were data leakage (2), validation (2) and overfitting (2). No study was judged at high risk of bias overall."
+              }
+            ]
+          ]
+        },
+        {
+          "heading": "Results of syntheses",
+          "key": "syntheses",
+          "paragraphs": [
+            [
+              {
+                "text": "The extracted results formed 2 comparisons of an outcome with a metric, across 2 outcomes. None could be pooled by meta-analysis, so all are described by the median and range of their estimates, following the Synthesis Without Meta-analysis (SWiM) guideline, with the reason each was not pooled."
+              }
+            ],
+            [
+              {
+                "text": "Other results came from single studies. "
+              },
+              {
+                "href": "https://doi.org/10.1000/demo.2",
+                "text": "Okafor, 2022 [1]"
+              },
+              {
+                "text": " reported AUROC 0.74 for 30-day readmission."
+              },
+              {
+                "text": " "
+              },
+              {
+                "href": "https://doi.org/10.1000/demo.1",
+                "text": "Alvarez et al., 2023 [2]"
+              },
+              {
+                "text": " reported AUROC 0.81 for 30-day unplanned readmission."
+              }
+            ]
+          ]
+        },
+        {
+          "heading": "Interpretation",
+          "key": "interpretation",
+          "paragraphs": [
+            [
+              {
+                "text": "Across 2 included studies, no comparison had enough independent studies with a standard error to be pooled, so the evidence is summarised descriptively. 2 outcome-metric combinations rested on a single study, which limits what can be concluded about it."
+              }
+            ],
+            [
+              {
+                "text": "The certainty of the evidence was not graded (GRADE), and small-study effects and reporting biases were not formally assessed. Screening, data extraction and risk-of-bias assessment were assisted by language models: every extracted value and judgement carries the quotation it was taken from where the report has one, checked against the full text, and the decisions of record are the reviewers'. Grouping of differently worded outcomes into one comparison was a judgement shown to and approved by the reviewer at the synthesis stage."
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "Study selection\n\nThe searches identified 5 records. After 1 duplicate were removed, 4 records remained, and 4 were screened on title and abstract; 2 were excluded at this stage. Of the 2 reports sought for retrieval, 0 could not be retrieved and 2 were assessed in full text; 0 were excluded. In total, 2 studies (2 reports) met the eligibility criteria and were included (Figure 1).\n\nStudy characteristics\n\nThe 2 included studies were published between 2022 and 2023. They comprised 2 prediction model studies. Where reported (2 of 2 studies), they analysed 50,800 participants in total (median 25,400 per study, range 9,800 to 41,000).\n\nOkafor, 2022 [1] (prediction model study) studied adults with heart failure (n = 9,800), for 30-day readmission. Alvarez et al., 2023 [2] (prediction model study) studied adults admitted to three tertiary hospitals (n = 41,000), for 30-day unplanned readmission.\n\nRisk of bias in studies\n\nRisk of bias was assessed in 2 reports with domains adapted from PROBAST (Wolff RF, Moons KGM, Riley RD, et al. PROBAST: a tool to assess the risk of bias and applicability of prediction model studies. Ann Intern Med 2019;170(1):51-58; Collins GS, Dhiman P, Andaur Navarro CL, et al. Protocol for PROBAST-AI. BMJ Open 2021;11(7):e048008.), each study being assessed separately under every instrument that fits its design. The adapted instruments are not the published tools: for PROBAST, seven domains of its own (data leakage, validation, overfitting, outcome definition, calibration, generalisability, reporting) for PROBAST's four (participants, predictors, outcome, analysis), judged low, some concerns, high or unclear on each domain's name, without its signalling questions or algorithm, and without its applicability judgements. Their judgements are not comparable with assessments made with the published tools. Each domain was judged by one AI assessor, not by two independent assessors as the Cochrane Handbook asks of risk-of-bias assessment. Each assessor quoted the passage of the report each answer or judgement rested on, and every quotation was checked against the full text. A judgement whose quotation was not found, or a favourable RoB 2 answer given without one, was flagged for a reviewer, and the check could raise a domain's judgement but never lower it. A reviewer adjudicated 2 assessments.\n\nUnder PROBAST (adapted), of 2 studies assessed, 2 with some concerns overall; the domains most often rated at high or unclear risk, or with some concerns, were data leakage (2), validation (2) and overfitting (2). No study was judged at high risk of bias overall.\n\nResults of syntheses\n\nThe extracted results formed 2 comparisons of an outcome with a metric, across 2 outcomes. None could be pooled by meta-analysis, so all are described by the median and range of their estimates, following the Synthesis Without Meta-analysis (SWiM) guideline, with the reason each was not pooled.\n\nOther results came from single studies. Okafor, 2022 [1] reported AUROC 0.74 for 30-day readmission. Alvarez et al., 2023 [2] reported AUROC 0.81 for 30-day unplanned readmission.\n\nInterpretation\n\nAcross 2 included studies, no comparison had enough independent studies with a standard error to be pooled, so the evidence is summarised descriptively. 2 outcome-metric combinations rested on a single study, which limits what can be concluded about it.\n\nThe certainty of the evidence was not graded (GRADE), and small-study effects and reporting biases were not formally assessed. Screening, data extraction and risk-of-bias assessment were assisted by language models: every extracted value and judgement carries the quotation it was taken from where the report has one, checked against the full text, and the decisions of record are the reviewers'. Grouping of differently worded outcomes into one comparison was a judgement shown to and approved by the reviewer at the synthesis stage.\n\nReferences\n\n1. Okafor, 2022. Deep learning for readmission risk after heart failure hospitalisation. Cardiol Digital. https://doi.org/10.1000/demo.2\n2. Alvarez et al., 2023. Machine learning prediction of 30-day hospital readmission in adults. J Med Inform. https://doi.org/10.1000/demo.1"
+    },
+    "other_full_text_exclusion_reasons": {},
+    "other_title_abstract_exclusion_reasons": {},
+    "reconciliation_errors": [],
+    "report": {
+      "automated_approvals": [],
+      "automation": [
+        {
+          "actions": 1,
+          "agent": "production_review_orchestrator",
+          "first": "<timestamp>",
+          "last": "<timestamp>",
+          "model_version": "heuristic-placeholder (no LLM credentials configured)",
+          "prompt_version": "heuristic",
+          "tool": "deduplication"
+        },
+        {
+          "actions": 4,
+          "agent": "production_review_orchestrator",
+          "first": "<timestamp>",
+          "last": "<timestamp>",
+          "model_version": "heuristic-placeholder (no LLM credentials configured)",
+          "prompt_version": "heuristic",
+          "tool": "title_abstract_screening"
+        },
+        {
+          "actions": 2,
+          "agent": "production_review_orchestrator",
+          "first": "<timestamp>",
+          "last": "<timestamp>",
+          "model_version": "heuristic-placeholder (no LLM credentials configured)",
+          "prompt_version": "heuristic",
+          "tool": "fulltext_retriever"
+        },
+        {
+          "actions": 2,
+          "agent": "production_review_orchestrator",
+          "first": "<timestamp>",
+          "last": "<timestamp>",
+          "model_version": "heuristic-placeholder (no LLM credentials configured)",
+          "prompt_version": "heuristic",
+          "tool": "fulltext_eligibility"
+        },
+        {
+          "actions": 2,
+          "agent": "production_review_orchestrator",
+          "first": "<timestamp>",
+          "last": "<timestamp>",
+          "model_version": "heuristic-placeholder (no LLM credentials configured)",
+          "prompt_version": "heuristic",
+          "tool": "structured_extraction"
+        },
+        {
+          "actions": 1,
+          "agent": "production_review_orchestrator",
+          "first": "<timestamp>",
+          "last": "<timestamp>",
+          "model_version": "heuristic-placeholder (no LLM credentials configured)",
+          "prompt_version": "heuristic",
+          "tool": "study_linking"
+        },
+        {
+          "actions": 2,
+          "agent": "production_review_orchestrator",
+          "first": "<timestamp>",
+          "last": "<timestamp>",
+          "model_version": "heuristic-placeholder (no LLM credentials configured)",
+          "prompt_version": "heuristic",
+          "tool": "risk_of_bias_assessment"
+        },
+        {
+          "actions": 1,
+          "agent": "production_review_orchestrator",
+          "first": "<timestamp>",
+          "last": "<timestamp>",
+          "model_version": "heuristic-placeholder (no LLM credentials configured)",
+          "prompt_version": "heuristic",
+          "tool": "evidence_synthesis"
+        }
+      ],
+      "counts": {
+        "duplicate_occurrences": 1,
+        "identified_from_databases": 5,
+        "identified_from_hand_search": 0,
+        "other_records_screened": 0,
+        "other_reports_assessed": 0,
+        "other_reports_awaiting_classification": 0,
+        "other_reports_excluded": 0,
+        "other_reports_included": 0,
+        "other_reports_not_retrieved": 0,
+        "other_reports_sought": 0,
+        "other_title_abstract_excluded": 0,
+        "records_awaiting_screening": 0,
+        "records_identified": 5,
+        "records_requiring_full_text": 2,
+        "records_screened": 4,
+        "reports_assessed": 2,
+        "reports_awaiting_assessment": 0,
+        "reports_awaiting_classification": 0,
+        "reports_excluded": 0,
+        "reports_included": 2,
+        "reports_not_retrieved": 0,
+        "studies_included": 2,
+        "title_abstract_excluded": 2,
+        "unique_from_databases": 4,
+        "unique_from_hand_search": 0,
+        "unique_records": 4
+      },
+      "environments": [
+        {
+          "automated_steps": 15,
+          "environment": {
+            "code": {
+              "git_commit": "golden",
+              "git_dirty": false,
+              "kherad_version": "golden",
+              "platform": "golden",
+              "python": "golden"
+            },
+            "heuristic_evaluators": true,
+            "models": [],
+            "switches": {
+              "agentic": false,
+              "automated_search": true,
+              "ocr": null
+            }
+          },
+          "fingerprint": "fa1e8cb5c21261a3",
+          "from": "<timestamp>"
+        }
+      ],
+      "evidence_tables": [
+        {
+          "fields": [
+            {
+              "confidence": 0.8,
+              "evidence_span": "Population: adults admitted to three tertiary hospitals",
+              "field": "Population",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": "adults admitted to three tertiary hospitals",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "Sample size: 41000",
+              "field": "Sample size",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": 41000.0,
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "Model: gradient boosting",
+              "field": "Model",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": "gradient boosting",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "Outcome: 30-day unplanned readmission",
+              "field": "Outcome",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": "30-day unplanned readmission",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "AUROC: 0.81",
+              "field": "AUROC",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": 0.81,
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "AUROC_se: 0.02",
+              "field": "AUROC_se",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": 0.02,
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "Study design: prediction model",
+              "field": "Study design",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": "prediction model",
+              "verification": {
+                "valid": true
+              }
+            }
+          ],
+          "report_id": "10.1000/demo.1",
+          "risk_of_bias": {
+            "agent": "risk_of_bias_agent",
+            "assessments": {
+              "ai_prediction": {
+                "agent": "risk_of_bias_agent",
+                "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+                "final_adjudication": {
+                  "automated": false,
+                  "domain_judgments": {
+                    "reporting": "low"
+                  },
+                  "gate_id": "<uuid>",
+                  "note": "Adjudicated",
+                  "overall_judgment": "some_concerns",
+                  "reviewer": "demo-reviewer"
+                },
+                "framework": "ai_prediction",
+                "framework_version": "1.0",
+                "items": [
+                  {
+                    "domain": "data_leakage",
+                    "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions data leakage; a reviewer must judge adequacy.",
+                    "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "validation",
+                    "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                    "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "overfitting",
+                    "evidence_span": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions overfitting; a reviewer must judge adequacy.",
+                    "reported_information": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "outcome_definition",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "outcome definition was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "calibration",
+                    "evidence_span": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                    "reported_information": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "generalizability",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "generalizability was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "reporting",
+                    "evidence_span": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions reporting; a reviewer must judge adequacy.",
+                    "reported_information": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  }
+                ],
+                "model_version": "rob-v1",
+                "report_id": "10.1000/demo.1",
+                "sources": [
+                  "journal article"
+                ],
+                "truncated": false
+              }
+            },
+            "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+            "final_adjudication": {
+              "automated": false,
+              "domain_judgments": {
+                "reporting": "low"
+              },
+              "gate_id": "<uuid>",
+              "note": "Adjudicated",
+              "overall_judgment": "some_concerns",
+              "reviewer": "demo-reviewer"
+            },
+            "framework": "ai_prediction",
+            "framework_version": "1.0",
+            "items": [
+              {
+                "domain": "data_leakage",
+                "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions data leakage; a reviewer must judge adequacy.",
+                "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "validation",
+                "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "overfitting",
+                "evidence_span": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions overfitting; a reviewer must judge adequacy.",
+                "reported_information": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "outcome_definition",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "outcome definition was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "calibration",
+                "evidence_span": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                "reported_information": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "generalizability",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "generalizability was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "reporting",
+                "evidence_span": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions reporting; a reviewer must judge adequacy.",
+                "reported_information": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              }
+            ],
+            "model_version": "rob-v1",
+            "not_applicable": [],
+            "report_id": "10.1000/demo.1",
+            "sources": [
+              "journal article"
+            ],
+            "truncated": false
+          },
+          "synthesis_group": "group-2"
+        },
+        {
+          "fields": [
+            {
+              "confidence": 0.8,
+              "evidence_span": "Population: adults with heart failure",
+              "field": "Population",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": "adults with heart failure",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "Sample size: 9800",
+              "field": "Sample size",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": 9800.0,
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "Model: recurrent neural network",
+              "field": "Model",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": "recurrent neural network",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "Outcome: 30-day readmission",
+              "field": "Outcome",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": "30-day readmission",
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "AUROC: 0.74",
+              "field": "AUROC",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": 0.74,
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "AUROC_se: 0.03",
+              "field": "AUROC_se",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": 0.03,
+              "verification": {
+                "valid": true
+              }
+            },
+            {
+              "confidence": 0.8,
+              "evidence_span": "Study design: prediction model",
+              "field": "Study design",
+              "location": "text",
+              "normalized_value": null,
+              "units": null,
+              "value": "prediction model",
+              "verification": {
+                "valid": true
+              }
+            }
+          ],
+          "report_id": "10.1000/demo.2",
+          "risk_of_bias": {
+            "agent": "risk_of_bias_agent",
+            "assessments": {
+              "ai_prediction": {
+                "agent": "risk_of_bias_agent",
+                "document_hash": "98213b9ec7e2c66ed3d8198cf57382cfc8c8d3af4e0b1f46598bd30995c966f4",
+                "final_adjudication": {
+                  "automated": false,
+                  "domain_judgments": {
+                    "reporting": "low"
+                  },
+                  "gate_id": "<uuid>",
+                  "note": "Adjudicated",
+                  "overall_judgment": "some_concerns",
+                  "reviewer": "demo-reviewer"
+                },
+                "framework": "ai_prediction",
+                "framework_version": "1.0",
+                "items": [
+                  {
+                    "domain": "data_leakage",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "data leakage was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "validation",
+                    "evidence_span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                    "reported_information": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "overfitting",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "overfitting was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "outcome_definition",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "outcome definition was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "calibration",
+                    "evidence_span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                    "reported_information": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "generalizability",
+                    "evidence_span": "nternal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions generalizability; a reviewer must judge adequacy.",
+                    "reported_information": "nternal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "reporting",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "reporting was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  }
+                ],
+                "model_version": "rob-v1",
+                "report_id": "10.1000/demo.2",
+                "sources": [
+                  "journal article"
+                ],
+                "truncated": false
+              }
+            },
+            "document_hash": "98213b9ec7e2c66ed3d8198cf57382cfc8c8d3af4e0b1f46598bd30995c966f4",
+            "final_adjudication": {
+              "automated": false,
+              "domain_judgments": {
+                "reporting": "low"
+              },
+              "gate_id": "<uuid>",
+              "note": "Adjudicated",
+              "overall_judgment": "some_concerns",
+              "reviewer": "demo-reviewer"
+            },
+            "framework": "ai_prediction",
+            "framework_version": "1.0",
+            "items": [
+              {
+                "domain": "data_leakage",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "data leakage was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "validation",
+                "evidence_span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                "reported_information": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "overfitting",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "overfitting was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "outcome_definition",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "outcome definition was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "calibration",
+                "evidence_span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                "reported_information": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "generalizability",
+                "evidence_span": "nternal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions generalizability; a reviewer must judge adequacy.",
+                "reported_information": "nternal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "reporting",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "reporting was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              }
+            ],
+            "model_version": "rob-v1",
+            "not_applicable": [],
+            "report_id": "10.1000/demo.2",
+            "sources": [
+              "journal article"
+            ],
+            "truncated": false
+          },
+          "synthesis_group": "group-1"
+        }
+      ],
+      "full_text_exclusion_reasons": {},
+      "human_decisions": {
+        "eligibility": 2,
+        "screening": 4
+      },
+      "missing_fields": [
+        "report-to-study grouping: 2 included report(s) are each counted as one study; record links if any study is described by more than one report",
+        "recall validation: no known-relevant records were declared, so this review cannot state what its search and screening missed"
+      ],
+      "recall_validation": {
+        "measured": false,
+        "misses": [],
+        "note": "no known-relevant records were declared in the protocol, so this review makes no claim about what its search and screening missed",
+        "outcomes": {},
+        "seed_trace": [],
+        "seeds": 0
+      },
+      "reconciliation_errors": [],
+      "search": {
+        "dates": {
+          "from": "2020-01-01",
+          "to": "2024-12-31"
+        },
+        "history": [
+          {
+            "batch_id": "<id>",
+            "known_records": 0,
+            "method": "api",
+            "new_records": 4,
+            "pages": 1,
+            "query": "((machine learning OR artificial intelligence) AND readmission) AND (2020/01/01[dp] : 2024/12/31[dp])",
+            "retrieved": 5,
+            "run_id": "<id>",
+            "searched_at": "<timestamp>",
+            "source": "pubmed",
+            "total_available": 5,
+            "truncated": false
+          }
+        ],
+        "last_query": "(machine learning OR artificial intelligence) AND readmission",
+        "sources": [
+          "pubmed"
+        ],
+        "sufficiency_basis": "human_approval",
+        "truncated": false
+      },
+      "stored_counts": {
+        "duplicate_occurrences": 1,
+        "identified_from_databases": 5,
+        "identified_from_hand_search": 0,
+        "records_identified": 5,
+        "records_requiring_full_text": 2,
+        "records_screened": 4,
+        "reports_assessed": 2,
+        "reports_awaiting_classification": 0,
+        "reports_excluded": 0,
+        "reports_included": 2,
+        "reports_not_retrieved": 0,
+        "retrieval_attempts": 2,
+        "studies_included": 2,
+        "title_abstract_excluded": 2,
+        "unique_by_source": {
+          "crossref": 1,
+          "openalex": 2,
+          "pubmed": 2
+        },
+        "unique_from_databases": 4,
+        "unique_from_hand_search": 0,
+        "unique_records": 4
+      },
+      "synthesis": {
+        "additional_findings": [],
+        "analysis_settings": {
+          "authorised": false,
+          "group_by": [
+            "outcome",
+            "metric",
+            "time_horizon"
+          ],
+          "hksj": true,
+          "min_studies": 2,
+          "outcomes": [],
+          "pool_prevalence_dependent": false,
+          "random_effects": true,
+          "subgroups": [
+            "population"
+          ],
+          "tau2_estimator": "REML"
+        },
+        "decision_rationale": "No synthesis outcomes were declared, so every outcome the studies reported forms groups. Each group is one outcome measured with one metric, after harmonising how studies named them. Results measured on training data, or with a metric the synthesis does not recognise, are listed apart. A group is pooled when meta-analysis is authorised, the metric does not depend on prevalence, and at least two independent studies give an estimate with a standard error and a verified quote; otherwise it is described.",
+        "declared_outcomes": [],
+        "groups": [
+          {
+            "analysis": {
+              "descriptive": {
+                "direction": {
+                  "above_null": 1,
+                  "at_null": 0,
+                  "below_null": 0,
+                  "null": 0.5
+                },
+                "k": 1,
+                "max": 0.74,
+                "median": 0.74,
+                "min": 0.74
+              },
+              "excluded": [],
+              "forest": [
+                {
+                  "interval": [
+                    0.6770747625000021,
+                    0.7943872055077996
+                  ],
+                  "labels": {
+                    "metric": null,
+                    "outcome": "30-day readmission",
+                    "population": "adults with heart failure",
+                    "task": null,
+                    "time_horizon": null
+                  },
+                  "measure_id": "10.1000/demo.2#1",
+                  "report_id": "10.1000/demo.2",
+                  "reported_interval": null,
+                  "se_source": "reported, delta method",
+                  "study_id": "10.1000/demo.2",
+                  "value": 0.74,
+                  "weight_percent": null
+                }
+              ],
+              "k_poolable": 1,
+              "k_studies": 1,
+              "metric": "auroc",
+              "metric_label": "AUROC / c-statistic",
+              "notes": [],
+              "pooled": null,
+              "pooling_scale": "logit",
+              "reason": "meta-analysis is not authorised in the synthesis strategy",
+              "set_aside": [],
+              "status": "described"
+            },
+            "comparable": false,
+            "dimensions": {
+              "metric": "auroc",
+              "outcome": "30-day readmission",
+              "time_horizon": "not reported"
+            },
+            "group_id": "group-1",
+            "measure_ids": [
+              "10.1000/demo.2#1"
+            ],
+            "outcome_labels": [
+              "30-day readmission"
+            ],
+            "rationale": "meta-analysis is not authorised in the synthesis strategy",
+            "report_ids": [
+              "10.1000/demo.2"
+            ],
+            "study_ids": [
+              "10.1000/demo.2"
+            ]
+          },
+          {
+            "analysis": {
+              "descriptive": {
+                "direction": {
+                  "above_null": 1,
+                  "at_null": 0,
+                  "below_null": 0,
+                  "null": 0.5
+                },
+                "k": 1,
+                "max": 0.81,
+                "median": 0.81,
+                "min": 0.81
+              },
+              "excluded": [],
+              "forest": [
+                {
+                  "interval": [
+                    0.7676883388253197,
+                    0.8461497135058045
+                  ],
+                  "labels": {
+                    "metric": null,
+                    "outcome": "30-day unplanned readmission",
+                    "population": "adults admitted to three tertiary hospitals",
+                    "task": null,
+                    "time_horizon": null
+                  },
+                  "measure_id": "10.1000/demo.1#1",
+                  "report_id": "10.1000/demo.1",
+                  "reported_interval": null,
+                  "se_source": "reported, delta method",
+                  "study_id": "10.1000/demo.1",
+                  "value": 0.81,
+                  "weight_percent": null
+                }
+              ],
+              "k_poolable": 1,
+              "k_studies": 1,
+              "metric": "auroc",
+              "metric_label": "AUROC / c-statistic",
+              "notes": [],
+              "pooled": null,
+              "pooling_scale": "logit",
+              "reason": "meta-analysis is not authorised in the synthesis strategy",
+              "set_aside": [],
+              "status": "described"
+            },
+            "comparable": false,
+            "dimensions": {
+              "metric": "auroc",
+              "outcome": "30-day unplanned readmission",
+              "time_horizon": "not reported"
+            },
+            "group_id": "group-2",
+            "measure_ids": [
+              "10.1000/demo.1#1"
+            ],
+            "outcome_labels": [
+              "30-day unplanned readmission"
+            ],
+            "rationale": "meta-analysis is not authorised in the synthesis strategy",
+            "report_ids": [
+              "10.1000/demo.1"
+            ],
+            "study_ids": [
+              "10.1000/demo.1"
+            ]
+          }
+        ],
+        "harmonisation": {
+          "categories": {
+            "outcome": [
+              {
+                "category": "30-day readmission",
+                "members": [
+                  "30-day readmission"
+                ],
+                "rationale": "the same words once case, punctuation and articles are folded"
+              },
+              {
+                "category": "30-day unplanned readmission",
+                "members": [
+                  "30-day unplanned readmission"
+                ],
+                "rationale": "the same words once case, punctuation and articles are folded"
+              }
+            ],
+            "population": [
+              {
+                "category": "adults admitted to three tertiary hospitals",
+                "members": [
+                  "adults admitted to three tertiary hospitals"
+                ],
+                "rationale": "the same words once case, punctuation and articles are folded"
+              },
+              {
+                "category": "adults with heart failure",
+                "members": [
+                  "adults with heart failure"
+                ],
+                "rationale": "the same words once case, punctuation and articles are folded"
+              }
+            ],
+            "time_horizon": []
+          },
+          "mapping": {
+            "outcome": {
+              "30-day readmission": "30-day readmission",
+              "30-day unplanned readmission": "30-day unplanned readmission"
+            },
+            "population": {
+              "adults admitted to three tertiary hospitals": "adults admitted to three tertiary hospitals",
+              "adults with heart failure": "adults with heart failure"
+            },
+            "time_horizon": {}
+          },
+          "method": "lexical",
+          "model_version": "lexical-harmoniser-v1",
+          "notes": []
+        },
+        "method": "descriptive_quantitative",
+        "notes": [],
+        "outcome_selection": {
+          "by": "none",
+          "reason": "no model is configured to choose the outcomes, so every outcome reported forms groups"
+        },
+        "paired_accuracy": {},
+        "result": {
+          "method": "descriptive_quantitative",
+          "n": 2,
+          "set_aside": 0,
+          "source_reports": [
+            "10.1000/demo.1",
+            "10.1000/demo.2"
+          ],
+          "values": [
+            {
+              "assumptions": [
+                "a reported standard error carried to the logit scale by the delta method"
+              ],
+              "blocking": [],
+              "ci_level": 95.0,
+              "evidence_span": "AUROC: 0.81",
+              "exclusions": [],
+              "field": "AUROC",
+              "labels": {
+                "metric": null,
+                "outcome": "30-day unplanned readmission",
+                "population": "adults admitted to three tertiary hospitals",
+                "task": null,
+                "time_horizon": null
+              },
+              "lower_ci": null,
+              "measure_id": "10.1000/demo.1#1",
+              "metric_label": "AUROC / c-statistic",
+              "n": null,
+              "normalized_metric": "auroc",
+              "normalized_value": 0.81,
+              "origin": "field:AUROC",
+              "original_metric": "AUROC",
+              "original_value": 0.81,
+              "p_value": null,
+              "pooled_value": 1.4500101755059986,
+              "pooling_scale": "logit",
+              "prevalence_dependent": false,
+              "quote_carries_value": true,
+              "report_id": "10.1000/demo.1",
+              "reported_interval": null,
+              "se_source": "reported, delta method",
+              "source_location": "text",
+              "standard_error": 0.12995451591942825,
+              "study_id": "10.1000/demo.1",
+              "transformation": "as reported",
+              "units": null,
+              "upper_ci": null,
+              "verified": true
+            },
+            {
+              "assumptions": [
+                "a reported standard error carried to the logit scale by the delta method"
+              ],
+              "blocking": [],
+              "ci_level": 95.0,
+              "evidence_span": "AUROC: 0.74",
+              "exclusions": [],
+              "field": "AUROC",
+              "labels": {
+                "metric": null,
+                "outcome": "30-day readmission",
+                "population": "adults with heart failure",
+                "task": null,
+                "time_horizon": null
+              },
+              "lower_ci": null,
+              "measure_id": "10.1000/demo.2#1",
+              "metric_label": "AUROC / c-statistic",
+              "n": null,
+              "normalized_metric": "auroc",
+              "normalized_value": 0.74,
+              "origin": "field:AUROC",
+              "original_metric": "AUROC",
+              "original_value": 0.74,
+              "p_value": null,
+              "pooled_value": 1.0459685551826876,
+              "pooling_scale": "logit",
+              "prevalence_dependent": false,
+              "quote_carries_value": true,
+              "report_id": "10.1000/demo.2",
+              "reported_interval": null,
+              "se_source": "reported, delta method",
+              "source_location": "text",
+              "standard_error": 0.1559251559251559,
+              "study_id": "10.1000/demo.2",
+              "transformation": "as reported",
+              "units": null,
+              "upper_ci": null,
+              "verified": true
+            }
+          ]
+        },
+        "risk_of_bias": {
+          "10.1000/demo.1": {
+            "agent": "risk_of_bias_agent",
+            "assessments": {
+              "ai_prediction": {
+                "agent": "risk_of_bias_agent",
+                "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+                "final_adjudication": {
+                  "automated": false,
+                  "domain_judgments": {
+                    "reporting": "low"
+                  },
+                  "gate_id": "<uuid>",
+                  "note": "Adjudicated",
+                  "overall_judgment": "some_concerns",
+                  "reviewer": "demo-reviewer"
+                },
+                "framework": "ai_prediction",
+                "framework_version": "1.0",
+                "items": [
+                  {
+                    "domain": "data_leakage",
+                    "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions data leakage; a reviewer must judge adequacy.",
+                    "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "validation",
+                    "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                    "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "overfitting",
+                    "evidence_span": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions overfitting; a reviewer must judge adequacy.",
+                    "reported_information": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "outcome_definition",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "outcome definition was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "calibration",
+                    "evidence_span": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                    "reported_information": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "generalizability",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "generalizability was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "reporting",
+                    "evidence_span": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions reporting; a reviewer must judge adequacy.",
+                    "reported_information": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  }
+                ],
+                "model_version": "rob-v1",
+                "report_id": "10.1000/demo.1",
+                "sources": [
+                  "journal article"
+                ],
+                "truncated": false
+              }
+            },
+            "document_hash": "cd7234fc40d1586ae61e4b8145fe489f11e7e56e59c1b7cb68f44e5ca18450ca",
+            "final_adjudication": {
+              "automated": false,
+              "domain_judgments": {
+                "reporting": "low"
+              },
+              "gate_id": "<uuid>",
+              "note": "Adjudicated",
+              "overall_judgment": "some_concerns",
+              "reviewer": "demo-reviewer"
+            },
+            "framework": "ai_prediction",
+            "framework_version": "1.0",
+            "items": [
+              {
+                "domain": "data_leakage",
+                "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions data leakage; a reviewer must judge adequacy.",
+                "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "validation",
+                "evidence_span": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                "reported_information": "Data leakage was prevented by temporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Rep",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "overfitting",
+                "evidence_span": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions overfitting; a reviewer must judge adequacy.",
+                "reported_information": "validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "outcome_definition",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "outcome definition was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "calibration",
+                "evidence_span": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                "reported_information": "emporal splitting. External validation was performed in a second health system. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "generalizability",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "generalizability was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "reporting",
+                "evidence_span": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions reporting; a reviewer must judge adequacy.",
+                "reported_information": "tem. Calibration slope was 0.96. Overfitting was mitigated with early stopping. Reporting followed TRIPOD.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              }
+            ],
+            "model_version": "rob-v1",
+            "not_applicable": [],
+            "report_id": "10.1000/demo.1",
+            "sources": [
+              "journal article"
+            ],
+            "truncated": false
+          },
+          "10.1000/demo.2": {
+            "agent": "risk_of_bias_agent",
+            "assessments": {
+              "ai_prediction": {
+                "agent": "risk_of_bias_agent",
+                "document_hash": "98213b9ec7e2c66ed3d8198cf57382cfc8c8d3af4e0b1f46598bd30995c966f4",
+                "final_adjudication": {
+                  "automated": false,
+                  "domain_judgments": {
+                    "reporting": "low"
+                  },
+                  "gate_id": "<uuid>",
+                  "note": "Adjudicated",
+                  "overall_judgment": "some_concerns",
+                  "reviewer": "demo-reviewer"
+                },
+                "framework": "ai_prediction",
+                "framework_version": "1.0",
+                "items": [
+                  {
+                    "domain": "data_leakage",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "data leakage was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "validation",
+                    "evidence_span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                    "reported_information": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "overfitting",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "overfitting was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "outcome_definition",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "outcome definition was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "calibration",
+                    "evidence_span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                    "reported_information": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "generalizability",
+                    "evidence_span": "nternal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "judgment": "some_concerns",
+                    "location": "full text",
+                    "rationale": "The report mentions generalizability; a reviewer must judge adequacy.",
+                    "reported_information": "nternal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                    "uncertainty": "moderate",
+                    "verification": {
+                      "valid": true
+                    }
+                  },
+                  {
+                    "domain": "reporting",
+                    "evidence_span": null,
+                    "judgment": "unclear",
+                    "location": null,
+                    "rationale": "reporting was not reported.",
+                    "reported_information": null,
+                    "uncertainty": "high",
+                    "verification": {
+                      "valid": true
+                    }
+                  }
+                ],
+                "model_version": "rob-v1",
+                "report_id": "10.1000/demo.2",
+                "sources": [
+                  "journal article"
+                ],
+                "truncated": false
+              }
+            },
+            "document_hash": "98213b9ec7e2c66ed3d8198cf57382cfc8c8d3af4e0b1f46598bd30995c966f4",
+            "final_adjudication": {
+              "automated": false,
+              "domain_judgments": {
+                "reporting": "low"
+              },
+              "gate_id": "<uuid>",
+              "note": "Adjudicated",
+              "overall_judgment": "some_concerns",
+              "reviewer": "demo-reviewer"
+            },
+            "framework": "ai_prediction",
+            "framework_version": "1.0",
+            "items": [
+              {
+                "domain": "data_leakage",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "data leakage was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "validation",
+                "evidence_span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions validation; a reviewer must judge adequacy.",
+                "reported_information": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "overfitting",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "overfitting was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "outcome_definition",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "outcome definition was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "calibration",
+                "evidence_span": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions calibration; a reviewer must judge adequacy.",
+                "reported_information": "Internal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "generalizability",
+                "evidence_span": "nternal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "judgment": "some_concerns",
+                "location": "full text",
+                "rationale": "The report mentions generalizability; a reviewer must judge adequacy.",
+                "reported_information": "nternal validation only. Calibration was not assessed. Insufficient evidence on generalizability.",
+                "uncertainty": "moderate",
+                "verification": {
+                  "valid": true
+                }
+              },
+              {
+                "domain": "reporting",
+                "evidence_span": null,
+                "judgment": "unclear",
+                "location": null,
+                "rationale": "reporting was not reported.",
+                "reported_information": null,
+                "uncertainty": "high",
+                "verification": {
+                  "valid": true
+                }
+              }
+            ],
+            "model_version": "rob-v1",
+            "not_applicable": [],
+            "report_id": "10.1000/demo.2",
+            "sources": [
+              "journal article"
+            ],
+            "truncated": false
+          }
+        },
+        "validation_issues": []
+      },
+      "title_only_screened": 0
+    },
+    "report_approved": true,
+    "search": {
+      "dates": {
+        "from": "2020-01-01",
+        "to": "2024-12-31"
+      },
+      "last_query": "(machine learning OR artificial intelligence) AND readmission",
+      "sources": [
+        "pubmed"
+      ]
+    },
+    "stored_counts": {
+      "duplicate_occurrences": 1,
+      "identified_from_databases": 5,
+      "identified_from_hand_search": 0,
+      "records_identified": 5,
+      "records_requiring_full_text": 2,
+      "records_screened": 4,
+      "reports_assessed": 2,
+      "reports_awaiting_classification": 0,
+      "reports_excluded": 0,
+      "reports_included": 2,
+      "reports_not_retrieved": 0,
+      "retrieval_attempts": 2,
+      "studies_included": 2,
+      "title_abstract_excluded": 2,
+      "unique_by_source": {
+        "crossref": 1,
+        "openalex": 2,
+        "pubmed": 2
+      },
+      "unique_from_databases": 4,
+      "unique_from_hand_search": 0,
+      "unique_records": 4
+    },
+    "title_abstract_exclusion_reasons": {
+      "wrong_population": 1,
+      "wrong_publication_type": 1
+    }
+  },
+  "content_type": "application/json",
+  "route": "/api/prisma",
+  "status": 200
+}

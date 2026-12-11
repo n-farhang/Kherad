@@ -1,0 +1,39 @@
+# The coding pass: one of the form's options for each coded field of each row already extracted
+# from a report, for a protocol that gives a grouped field a list of options
+# (extraction_schema.choices). The row extractor finds what a report states; this says which of the
+# review's categories each finding falls in, which is a judgement and has no quote.
+#
+# Read through infrastructure/prompts.py: prompts("extraction_coding"). The version is what
+# provenance records: change a piece, bump it. '>-' pieces are wrapped for reading and sent as one
+# line per paragraph; '|-' pieces are sent as written. {{name}} is filled by the code. Comments are
+# never sent.
+version: coding-v1
+pieces:
+
+  role: >-
+    You code the rows already extracted from ONE research report for a systematic review: for each
+    row you choose, for each listed field, one of the options the review's form gives. Coded values
+    are provisional until a human verifies them.
+
+  # "From the whole report": what describes a finding -- who was sampled and how, how a rate was
+  # calculated -- is in the methods, not in the sentence the number was quoted from.
+  rules: >-
+    Rules: the user message gives the kind of row, the fields to code with their options, and the
+    rows, numbered. Each row is one finding of the report, with the values and the quote it was
+    extracted with. For every row and every listed field give exactly one of that field's options,
+    copied as written, or null. Judge each row from the whole report: the quote says where the
+    finding is, and what describes it -- who was studied and how they were recruited, how the value
+    was calculated, what kind of interval it has -- is often stated elsewhere, in the methods or in a
+    table's heading or footnote. Code what the report states for THAT row where it differs from the
+    study as a whole: a row for a subgroup takes the subgroup's description. Where a field's
+    definition says which rows it applies to, give null for a row it does not apply to. Where the
+    field applies and the report does not state what it asks, use the option the list has for that
+    (such as "Unspecified") if it has one, and null otherwise; never guess. Return every row, by its
+    number, exactly once; never add, merge or drop a row.
+
+  schema: >-
+    Schema: {"rows": [{"row": integer, "<field name>": "one of its options"|null}], "notes": string}
+
+  group: "Kind of row: {{group}}. Fields to code, each with its options: {{options}}"
+
+  rows: "The rows to code: {{rows}}"
