@@ -3,7 +3,9 @@
 </p>
 
 # Kherad: An Evidence-Grounded Agentic Framework for Human-in-the-Loop Systematic Reviews
+
 https://github.com/user-attachments/assets/46ea64fa-ea57-43b7-95b6-f5fabf3cfde9
+
 Kherad is an open-source, locally deployable agentic framework for systematic
 reviews, from literature search to meta-analysis and PRISMA 2020 reporting. It
 supports both proprietary and local language models, lets researchers place
