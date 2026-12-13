@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/n-farhang/Kherad/main/ui/kherad.gif" alt="Kherad logo" width="180">
-</p>
-
 # Kherad: An Evidence-Grounded Agentic Framework for Human-in-the-Loop Systematic Reviews
 
 https://github.com/user-attachments/assets/46ea64fa-ea57-43b7-95b6-f5fabf3cfde9
